@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>현장지휘관 자격인증제 전면 개편 TF 착수회의 결과보고</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#0E1317;
+  --graphite:#39434E;
+  --steel:#6B7784;
+  --mist:#DDE4EA;
+  --wash:#F2F5F8;
+  --paper:#FFFFFF;
+  --signal:#C8102E;
+  --amber:#B4741A;
+  --sea:#155E75;
+  --line:#C9D3DC;
+  --mono:'JetBrains Mono','SFMono-Regular',Consolas,'D2Coding',monospace;
+  --sans:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Malgun Gothic','맑은 고딕',sans-serif;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  font-family:var(--sans);
+  background:var(--wash);
+  color:var(--ink);
+  line-height:1.72;
+  font-size:16px;
+  letter-spacing:-0.01em;
+}
+.sheet{
+  max-width:1080px;
+  margin:0 auto;
+  background:var(--paper);
+  border-left:1px solid var(--line);
+  border-right:1px solid var(--line);
+  min-height:100vh;
+}
+.pad{padding:0 clamp(20px,5vw,64px);}
+
+/* ---------- header ---------- */
+header{
+  background:var(--ink);
+  color:#fff;
+  padding:clamp(28px,5vw,52px) clamp(20px,5vw,64px) clamp(24px,4vw,40px);
+  position:relative;
+  overflow:hidden;
+}
+header::after{
+  content:"";
+  position:absolute;left:0;right:0;bottom:0;height:4px;
+  background:linear-gradient(90deg,var(--signal) 0 33.33%,#8A9AA8 33.33% 66.66%,var(--sea) 66.66% 100%);
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:#94A6B4;
+  margin:0 0 14px;
+}
+h1{
+  font-size:clamp(25px,4.4vw,40px);
+  line-height:1.24;
+  font-weight:800;
+  margin:0 0 6px;
+  letter-spacing:-0.035em;
+}
+.subtitle{
+  font-size:clamp(14px,2vw,17px);
+  color:#B9C6D1;
+  font-weight:400;
+  margin:0 0 26px;
+}
+.meta{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px;
+  background:#243039;
+  border:1px solid #243039;
+}
+.meta div{background:#161D23;padding:12px 14px;}
+.meta dt{
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+  color:#7E8F9C;margin:0 0 4px;
+}
+.meta dd{margin:0;font-size:14px;color:#E7EDF2;font-weight:600;line-height:1.5;}
+
+/* ---------- sections ---------- */
+section{padding:clamp(30px,4.5vw,52px) 0 6px;}
+section + section{border-top:1px solid var(--mist);}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap;}
+.sec-num{
+  font-family:var(--mono);font-size:12px;font-weight:700;
+  color:var(--signal);letter-spacing:.1em;
+  border:1px solid var(--signal);border-radius:2px;
+  padding:2px 7px;flex-shrink:0;
+}
+h2{font-size:clamp(19px,2.8vw,25px);font-weight:800;margin:0;letter-spacing:-0.03em;}
+.sec-note{font-size:13px;color:var(--steel);margin:0;flex-basis:100%;}
+h3{font-size:16px;font-weight:700;margin:26px 0 10px;letter-spacing:-0.02em;}
+p{margin:0 0 12px;}
+
+/* ---------- pillars ---------- */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}
+.pillar{border:1px solid var(--line);border-top:3px solid var(--ink);padding:18px 18px 16px;background:var(--paper);}
+.pillar h4{margin:0 0 8px;font-size:15px;font-weight:700;}
+.pillar p{font-size:14px;color:var(--graphite);margin:0;}
+.pillar .k{font-family:var(--mono);font-size:11px;color:var(--steel);letter-spacing:.14em;display:block;margin-bottom:8px;}
+
+/* ---------- tracks (signature) ---------- */
+.tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--ink);}
+.track{padding:0;border-right:1px solid var(--mist);}
+.track:last-child{border-right:0;}
+.track-top{padding:14px 16px;color:#fff;}
+.t1 .track-top{background:var(--sea);}
+.t2 .track-top{background:var(--graphite);}
+.t3 .track-top{background:var(--signal);}
+.track-top .stage{font-family:var(--mono);font-size:10px;letter-spacing:.18em;opacity:.8;display:block;}
+.track-top .name{font-size:18px;font-weight:800;letter-spacing:-0.02em;}
+.track-top .rank{font-size:12px;opacity:.85;display:block;margin-top:2px;}
+.track-body{padding:16px;font-size:13.5px;color:var(--graphite);}
+.track-body ul{margin:0;padding-left:16px;}
+.track-body li{margin-bottom:7px;}
+.track-body .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--steel);display:block;margin:14px 0 6px;}
+.track-body .lbl:first-child{margin-top:0;}
+
+/* ---------- issue cards ---------- */
+.issue{border:1px solid var(--line);margin-bottom:14px;background:var(--paper);}
+.issue-h{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:14px 16px;border-bottom:1px solid var(--mist);background:#FBFCFD;
+}
+.issue-h .idx{font-family:var(--mono);font-size:12px;color:var(--steel);font-weight:700;padding-top:2px;}
+.issue-h h4{margin:0;font-size:16px;font-weight:700;flex:1;letter-spacing:-0.02em;}
+.issue-b{padding:14px 16px 4px;}
+.issue-b ul{margin:0 0 10px;padding-left:18px;}
+.issue-b li{margin-bottom:7px;font-size:14.5px;color:var(--graphite);}
+.issue-b li strong{color:var(--ink);}
+
+.tag{
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;font-weight:700;
+  padding:3px 7px;border-radius:2px;white-space:nowrap;flex-shrink:0;
+}
+.t-fix{background:#0E1317;color:#fff;}
+.t-dir{background:#155E75;color:#fff;}
+.t-open{background:#FFF4E0;color:var(--amber);border:1px solid #E7C68C;}
+.t-ext{background:#FDE8EC;color:var(--signal);border:1px solid #F0BCC6;}
+
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--steel);margin:0 0 20px;align-items:center;}
+.legend span.tag{margin-right:5px;}
+
+/* ---------- timeline ---------- */
+.tl{border-left:2px solid var(--mist);margin-left:6px;padding-left:0;}
+.tl-row{display:grid;grid-template-columns:112px 1fr;gap:16px;padding:0 0 18px 20px;position:relative;}
+.tl-row::before{
+  content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;
+  border-radius:50%;background:var(--paper);border:2px solid var(--graphite);
+}
+.tl-row.hot::before{background:var(--signal);border-color:var(--signal);}
+.tl-when{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--signal);padding-top:3px;letter-spacing:.02em;}
+.tl-what strong{display:block;font-size:15px;margin-bottom:2px;}
+.tl-what span{font-size:13.5px;color:var(--graphite);}
+
+/* ---------- table ---------- */
+table{width:100%;border-collapse:collapse;font-size:14px;}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;}
+th{background:var(--ink);color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.02em;}
+tbody tr:nth-child(even){background:#FAFCFD;}
+td .who{font-weight:600;}
+caption{caption-side:bottom;text-align:left;font-size:12.5px;color:var(--steel);padding-top:8px;}
+
+/* ---------- callout ---------- */
+.callout{
+  border:1px solid var(--ink);border-left:6px solid var(--signal);
+  background:#FCFDFE;padding:20px 22px;margin:6px 0 10px;
+}
+.callout h3{margin-top:0;}
+.callout ol{margin:0;padding-left:20px;}
+.callout li{margin-bottom:9px;font-size:14.5px;color:var(--graphite);}
+.callout li strong{color:var(--ink);}
+
+.quote{
+  border-left:3px solid var(--mist);padding:2px 0 2px 16px;margin:14px 0;
+  font-size:14.5px;color:var(--graphite);
+}
+.quote em{font-style:normal;color:var(--ink);font-weight:600;}
+
+.opinion{background:var(--wash);border:1px dashed var(--steel);padding:18px 20px;}
+.opinion h3{margin-top:0;}
+.opinion ul{margin:0;padding-left:18px;}
+.opinion li{margin-bottom:9px;font-size:14.5px;color:var(--graphite);}
+
+footer{
+  background:var(--ink);color:#93A4B1;font-size:12.5px;
+  padding:22px clamp(20px,5vw,64px) 30px;margin-top:40px;line-height:1.7;
+}
+footer strong{color:#DCE5EC;}
+
+@media (max-width:760px){
+  .tracks{grid-template-columns:1fr;}
+  .track{border-right:0;border-bottom:1px solid var(--mist);}
+  .tl-row{grid-template-columns:1fr;gap:4px;}
+  .meta{grid-template-columns:repeat(2,1fr);}
+}
+@media print{
+  body{background:#fff;font-size:11pt;}
+  .sheet{border:0;max-width:none;}
+  header{background:#0E1317 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .issue,.track,.callout,table{break-inside:avoid;}
+  section{break-inside:auto;}
+}
+@media (prefers-reduced-motion:no-preference){
+  .issue,.pillar{transition:box-shadow .18s ease;}
+  .issue:hover,.pillar:hover{box-shadow:0 2px 14px rgba(14,19,23,.09);}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header>
+  <p class="eyebrow">TF Kick-off / Field Commander Certification</p>
+  <h1>현장지휘관 자격인증제<br>전면 개편 TF 착수회의 결과보고</h1>
+  <p class="subtitle">계급 4단계 → 직무 3단계 전환 · 인증평가 운영체계 전면 정비</p>
+  <dl class="meta">
+    <div><dt>회 의 명</dt><dd>자격인증제 개편 TF 착수회의</dd></div>
+    <div><dt>일 시</dt><dd>2026. 7. (착수)</dd></div>
+    <div><dt>T F 구 성</dt><dd>총 16명<br>(시·도 교수 13, 소방청 2, 총괄 1)</dd></div>
+    <div><dt>운 영 기 간</dt><dd>2026. 8. ~ 12. (5개월)</dd></div>
+    <div><dt>시 행 목 표</dt><dd>2027. 1. 1.</dd></div>
+    <div><dt>부산 참석</dt><dd>서종근 교수<br>(운영규정·제도정비 분과)</dd></div>
+  </dl>
+</header>
+
+<div class="pad">
+
+<!-- 1 -->
+<section>
+  <div class="sec-head">
+    <span class="sec-num">01</span>
+    <h2>추진 배경과 개편 목적</h2>
+    <p class="sec-note">현장지휘관 직무 구분이 모호하고 인증평가 간 차별성이 부족하다는 문제의식에서 출발. 교육 비효율 개선과 인증 수용력 확대가 동시 과제.</p>
+  </div>
+  <div class="pillars">
+    <div class="pillar">
+      <h4><span class="k">체 계</span>직무 중심 3단계 전환</h4>
+      <p>계급별 4단계(초급·중급·고급·전략)를 직무 중심 3단계(선착대장·지휘대장·통제단장)로 전면 개편. 교육과정 및 인증 가이드라인 재수립.</p>
+    </div>
+    <div class="pillar">
+      <h4><span class="k">정 비</span>운영체계 동시 개정</h4>
+      <p>교육 커리큘럼, 운영매뉴얼, 표준교재, 평가표, 평가표 표준해설서, 운영규정(훈령)을 하나의 개정 패키지로 동시 추진.</p>
+    </div>
+    <div class="pillar">
+      <h4><span class="k">수용력</span>1일 평가인원 2배 확대</h4>
+      <p>직무 연관성이 낮은 평가방법은 과감히 제외하고 절차를 간소화하여, 현행 1일 4~5명 → <strong>8~10명</strong> 수준으로 확대.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section>
+  <div class="sec-head">
+    <span class="sec-num">02</span>
+    <h2>직무 3단계 설계 방향</h2>
+    <p class="sec-note">직무별로 "무엇을 평가할 것인가"를 다르게 규정하는 것이 이번 개편의 핵심. 아래는 회의에서 형성된 방향이며 분과 검토로 확정된다.</p>
+  </div>
+  <div class="tracks">
+    <div class="track t1">
+      <div class="track-top">
+        <span class="stage">STAGE 01</span>
+        <span class="name">선착대장</span>
+        <span class="rank">소방위 ~ 소방경 (매뉴얼상 경 이하)</span>
+      </div>
+      <div class="track-body">
+        <span class="lbl">평가 핵심</span>
+        <ul>
+          <li>최초 상황평가 및 전파(최초상황보고)</li>
+          <li>추가 소방력 필요 판단 및 요청</li>
+          <li>공격 / 방어 전략 선택과 근거</li>
+          <li>주어진 소방력의 우선순위 배치·임무부여</li>
+          <li>지휘대장 도착 시 상황 인계보고</li>
+        </ul>
+        <span class="lbl">축소·제외 검토</span>
+        <ul>
+          <li>전진지휘 강제 요소</li>
+          <li>5~6개대 통제 → <strong>진압 3개대</strong> 수준</li>
+          <li>면접평가 미적용(초급 기준 유지)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="track t2">
+      <div class="track-top">
+        <span class="stage">STAGE 02</span>
+        <span class="name">지휘대장</span>
+        <span class="rank">소방경 ~ 소방령 (중급＋고급 통합)</span>
+      </div>
+      <div class="track-body">
+        <span class="lbl">평가 구성(안)</span>
+        <ul>
+          <li>딜레마 상황지 작성 20분 <em>(존치 쟁점)</em></li>
+          <li>VR(가상환경) 실기 20분</li>
+          <li>언론브리핑 3분 <em>(존치 쟁점)</em></li>
+          <li>질의응답＋면접 통합 15분 내</li>
+        </ul>
+        <span class="lbl">역량 정의</span>
+        <ul>
+          <li>지휘 조직의 유지 및 확장 능력</li>
+          <li>상황판단회의는 여건상 미적용</li>
+          <li>심리평가관 폐지 → 면접 10점 흡수</li>
+        </ul>
+      </div>
+    </div>
+    <div class="track t3">
+      <div class="track-top">
+        <span class="stage">STAGE 03</span>
+        <span class="name">통제단장</span>
+        <span class="rank">중앙소방학교 운영 (기존 전략과정)</span>
+      </div>
+      <div class="track-body">
+        <span class="lbl">최대 난제</span>
+        <ul>
+          <li>인증평가 미시행 → 운영 노하우 부재</li>
+          <li>VR 단독 평가 불가 → <strong>상황극 필요</strong><br>(각 부 참모·언론 역할 배치)</li>
+        </ul>
+        <span class="lbl">과정 설계</span>
+        <ul>
+          <li>1주 → <strong>2주 정상화</strong></li>
+          <li>7일 교육 + 3일 인증평가 연계 검토</li>
+          <li>고급 과정의 유효 요소 발췌 활용</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section>
+  <div class="sec-head">
+    <span class="sec-num">03</span>
+    <h2>쟁점별 논의 결과</h2>
+    <p class="sec-note">태그는 회의 종료 시점의 상태 표시.</p>
+  </div>
+  <div class="legend">
+    <span><span class="tag t-fix">확정</span>회의에서 결론</span>
+    <span><span class="tag t-dir">방향</span>총괄 제시 방향, 분과 구체화</span>
+    <span><span class="tag t-open">미결</span>이견 존재, 추가 검토</span>
+    <span><span class="tag t-ext">외부변수</span>교육훈련담당관실 소관</span>
+  </div>
+
+  <div class="issue">
+    <div class="issue-h"><span class="idx">01</span><h4>교육 대상·우선순위 — 계급이냐 직무냐</h4><span class="tag t-ext">외부변수</span></div>
+    <div class="issue-b">
+      <ul>
+        <li>통보된 방침: <strong>2027. 1~6월 소방령</strong> 우선, <strong>이후 2년간 소방경</strong> 대상. 지휘대장 과정으로 일원화.</li>
+        <li>결과적으로 <strong>선착대장 과정은 약 2년간 미운영</strong>, 소방위 대기인원 적체 우려가 제기됨.</li>
+        <li>반론 논리: "지휘대장 교육을 이수한 사람이 선착대장 역할을 못 한다면 그것은 교육의 실패" → 상위 직무 이수자는 하위 직무 수행 가능으로 정리.</li>
+        <li>현장 관점 의견: 실제 최초 대응은 안전센터장·직할센터 팀장 → 계급 순이 아닌 <strong>현장 보직자 우선</strong> 편성 필요.</li>
+        <li>정리: 매뉴얼상 선착대장을 소방경 이하로 열어두는 것과, 신속추진 방침에 따른 교육 순서는 <strong>별개 사안으로 구분</strong>하여 설계한다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="issue">
+    <div class="issue-h"><span class="idx">02</span><h4>원격교육 전환과 실습시간 확보</h4><span class="tag t-open">미결</span></div>
+    <div class="issue-b">
+      <ul>
+        <li>지휘대장 과정 2주 중 <strong>1주를 원격</strong>으로 전환, 원격 운영·관리는 지방학교가 아닌 <strong>중앙 총괄</strong> 방향.</li>
+        <li>용어 구분: <em>사이버</em>(근무 중 수강) ≠ <em>원격</em>(집합 대체, 실시간 강의 재택 수강).</li>
+        <li>실습 축소 우려 — 실습 6일 운영 시 역량이 확연히 향상되나, 이론 1주+실습 1주 구조에서는 실질 <strong>4일</strong>에 그침. 반복 횟수가 곧 실기 성적으로 직결.</li>
+        <li>이론 : 실습 = 50 : 50 비율은 일단 유지, 향후 운영매뉴얼 단계에서 실습 비중 상향 검토.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="issue">
+    <div class="issue-h"><span class="idx">03</span><h4>교육–평가 연계 및 응시 기준</h4><span class="tag t-dir">방향</span></div>
+    <div class="issue-b">
+      <ul>
+        <li>수료 기준을 "2주"가 아닌 <strong>시간 기준</strong>(예: 선착대장 30h / 지휘대장 이상 50~60h)으로 규정 → 조기 이수 후 목·금 <strong>인증평가 즉시 연계</strong> 가능하도록 훈령 개정.</li>
+        <li>권역이 흐트러지는 상황에 대비, <strong>"교육받은 기관에서 평가 응시"</strong> 원칙을 TF 차원에서 정하자는 의견 다수.</li>
+        <li>응시요건(현장경력): 현행 전 계급 1년 → <strong>선착대장 2년 / 지휘대장 3년</strong> 검토(노조 의견 반영, 시·도 의견 수렴 필요).</li>
+        <li>응시제한: 2회 불합격 시 3회차 제한 → 4회차 응시 방식으로 개정 재추진.</li>
+        <li>부정행위자 처리기준 및 <strong>이의제기 처리절차</strong>를 훈령에 명문화.</li>
+        <li>평가결과 통보: 불합격자에 한해 코멘트 통보하여 행정력 절감 검토.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="issue">
+    <div class="issue-h"><span class="idx">04</span><h4>평가 요소 존폐 — 딜레마 상황지 · 언론브리핑</h4><span class="tag t-open">미결</span></div>
+    <div class="issue-b">
+      <ul>
+        <li><strong>형평성 문제의 구조</strong>: 중급·고급이 지휘대장으로 통합되는 순간, 이미 이수한 두 집단의 교육 이력이 서로 다른데 평가는 동일해진다. 고급 이수자는 딜레마를 배우지 않았고, 중급 이수자는 언론브리핑을 실습하지 않았다.</li>
+        <li>대안 논리 1(제외): 교육하지 않은 요소는 평가에서 뺀다 → <strong>공통분모만 남김</strong>.</li>
+        <li>대안 논리 2(존치): 언론브리핑은 현장에서 마이크가 지휘관에게 넘어올 개연성이 높은 실질 역량. 제외 시 인증교육이 <strong>"VR만 돌리는 과정"</strong>으로 하향평준화된다는 강한 반론.</li>
+        <li>딜레마 상황지는 면접의 <strong>질문 소재</strong>로서 실효가 있다는 총괄 의견. 반면 "정답이 정해진 틀"이라는 현장 지적도 병존.</li>
+        <li>결론: 존치 여부는 <strong>해당 분과에서 안을 만들어 시·도 의견수렴 단계에서 재검토</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="issue">
+    <div class="issue-h"><span class="idx">05</span><h4>심리평가관 운영</h4><span class="tag t-dir">방향</span></div>
+    <div class="issue-b">
+      <ul>
+        <li>전국 동시 평가 시 심리 전문가 섭외 자체가 불가능(선점 시 타 시·도 확보 불가). 평가 성향 편중(공격↔방어 일관된 반대 지적) 및 응시자 반발 사례도 보고됨.</li>
+        <li>방향: 심리평가관을 <strong>지휘대장까지 제외</strong>하고, 스트레스 관리·침착성 등 심리 요소는 <strong>실기평가표 내 면접항목</strong>으로 흡수.</li>
+        <li>배점: <strong>실기(가상환경) 90점 + 면접(질의응답·심리) 10점</strong> 구조 제안.</li>
+        <li>전략(통제단장) 과정에 한해 1명 참여 유지 검토.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="issue">
+    <div class="issue-h"><span class="idx">06</span><h4>평가위원 구성 및 채점 신뢰성</h4><span class="tag t-open">미결</span></div>
+    <div class="issue-b">
+      <ul>
+        <li>실기 평가위원 <strong>3명 유지</strong>(예산 절감 + 인원 확대 병행).</li>
+        <li>자격 요건: 현행 "동일계급 이상" → <strong>"해당 직무 자격 보유자"</strong>로 완화(예: 지휘대장 자격 보유 소방경이 소방령을 평가 가능).</li>
+        <li>채점 신뢰성 확보 두 가지 안 —<br>
+          ⓐ 3인 평균 대비 편차가 큰 위원의 점수를 제외하고 나머지 2인 평균 적용<br>
+          ⓑ <strong>평균 합격점 이상 또는 평가위원 과반이 합격점 부여 시 합격</strong></li>
+        <li>배점 척도: 상·중·하 3단계는 구간이 좁아 변별력 부족 → <strong>5단계 또는 1~10점 정수 배점</strong>으로 전환 검토. 극단 점수 부여 시 사유 기재 병행.</li>
+        <li>만점·합격선: 200점·80점 만점 혼재 → <strong>100점 만점 통일</strong>, 합격선 60점 조정 검토(타 자격과의 형평성 의견 있음).</li>
+        <li>평가 진행 관련: 무전 응대 요원(상황부여 요원)의 역할 미숙이 응시자 실기에 영향 → 질의응답이 <strong>소명 기회</strong>로 기능한다는 점 확인. 반대로 면접관이 평가 자리에서 교육을 하거나 압박을 주는 사례도 지적.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="issue">
+    <div class="issue-h"><span class="idx">07</span><h4>자격 통합에 따른 경과조치</h4><span class="tag t-dir">방향</span></div>
+    <div class="issue-b">
+      <ul>
+        <li>소급 부여: <strong>초급 → 선착대장</strong>, <strong>중급·고급 → 지휘대장</strong>.</li>
+        <li>문제 집단: 중급 보유자가 <strong>가점 취득 목적으로 고급 교육까지 이수</strong>한 경우, 통폐합으로 동일 자격이 되어 가점 취득 경로가 소멸.</li>
+        <li>당초 상반기 개정 + 6개월 유예 설계가 무산되어 2027년 7월 일정이 불가피 → <strong>경과조치 설계 필수</strong>.</li>
+        <li>「소방공무원 승진임용 규정」 가점(0.5점) 관련 규정도 <strong>동시 개정</strong> 필요.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="issue">
+    <div class="issue-h"><span class="idx">08</span><h4>표준교재 및 커리큘럼</h4><span class="tag t-open">미결</span></div>
+    <div class="issue-b">
+      <ul>
+        <li>표준교재 개정은 <strong>중앙소방학교 소관</strong>(교재개발과) — TF는 구성안 제시 수준.</li>
+        <li>직무별 분권 방향: 공통편 + 선착대장편 + 지휘대장편 + 통제단장편.</li>
+        <li>구성 예시 — 선착대장용: 『지휘통제절차 해설』, 『현장지휘론』, 해당 <strong>인증평가표 해설서</strong>. 통제단장용: 재난대응 실무 교재 추가.</li>
+        <li>기존 『재난대응 실무』 등은 현행 제도와 불일치가 많아 개편 필요성 지적.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section>
+  <div class="sec-head">
+    <span class="sec-num">04</span>
+    <h2>지휘 개념 정립 논의</h2>
+    <p class="sec-note">모두발언에서 제기되어 회의 말미까지 이어진 doctrinal 쟁점. 평가표 설계의 전제가 되는 부분.</p>
+  </div>
+
+  <h3>가. 지휘는 개인이 아니라 지휘팀(대)이 수행한다</h3>
+  <div class="quote">
+    <em>제기된 명제</em> — 지휘대장 1인이 모든 것을 결정하는 것이 아니라, 지휘팀이 소방력 장악 정보(도착 순서·인력·장비)를 공유하고 그 위에서 배치와 임무부여가 이루어져야 한다. 현장에서는 각 팀원이 파편적으로 자기 임무만 수행하여 "하나의 시계처럼" 유기적으로 돌아가지 않는다.
+  </div>
+  <ul>
+    <li>지휘의 기반(base) = <strong>소방력 장악</strong>, 그 위에서 배치·임무부여가 이루어지는 것이 지휘의 실체.</li>
+    <li>제기된 반론: 법령상 <strong>최종 의사결정 주체는 명확히 지휘대장</strong>이며, 조직·기능 측면을 과도하게 강조하면 "누가 결정하는가"가 흐려져 교육생이 혼란을 겪는다.</li>
+    <li>정리된 표현: <strong>"지휘는 지휘대(팀)가 함께 하는 것"</strong> — 지휘관의 책임과 결정권은 유지하되, 지휘대 직원이 지휘 조직의 일원으로 기능하도록 교육한다.</li>
+  </ul>
+
+  <h3>나. 긴급구조통제단은 확장된 소방서다</h3>
+  <ul>
+    <li>통제단의 부(部) 편성은 평상시 소방서 과(課) 조직과 사실상 동일 구조 → <strong>통제단 운영 = 소방서 운영</strong>이라는 관점에서 접근하면 실질 운영 방법을 가르칠 수 있다.</li>
+    <li>가동 시점: <strong>단장이 가동을 결정한 순간부터 통제단</strong>이며, 단원 전원이 집결해야 통제단이 되는 것이 아니다.</li>
+    <li>선착대장 도착 시점부터 지휘대 도착 전까지의 <strong>임무 부여 방법</strong>이 실제로는 가장 취약한 구간이라는 지적.</li>
+  </ul>
+
+  <h3>다. 소방서장·본부장의 현장 역할</h3>
+  <ul>
+    <li>문제 현상: 지휘권 선언 후 서장·본부장이 직접 무전기를 잡고 소방차 배치까지 세부 지시 → 유관기관 협력·자원관리 등 상위 역할이 공백.</li>
+    <li>배경 분석: ⓐ 그것이 최선이라 믿는 경우, ⓑ 과거 사고에서 <strong>"서장은 왜 무전을 하지 않았나"</strong>라는 질책을 회피하려는 심리(평택 사례 등).</li>
+    <li>지향 모델: 서장은 도착 후 지휘관으로부터 상황을 인계받아 <strong>상황판단회의를 주재</strong>하고 유관기관 협력·자원관리·대외 대응을 수행하며, <strong>현장지휘는 현장대응단장(지휘대장)이 계속</strong> 수행하도록 구체적으로 지휘한다.</li>
+    <li>모범 사례로 언급된 행동: 통제단장 도착 시 무전 고지 → 지휘권 선언 → 지휘대원 1명 호출로 상황 파악 → 상황판단회의 → <strong>회의 결과 핵심 3가지를 전 대원에게 무전 고지</strong>.</li>
+    <li>제기된 요청: 이 방향을 <strong>중앙소방학교가 먼저 표준으로 제시</strong>해 달라(본부 평가 기준과 학교 교육 방향의 불일치 해소).</li>
+  </ul>
+</section>
+
+<!-- 5 -->
+<section>
+  <div class="sec-head">
+    <span class="sec-num">05</span>
+    <h2>분과 편성 및 임무</h2>
+  </div>
+  <table>
+    <thead>
+      <tr><th style="width:20%">분과</th><th style="width:30%">구성(원문 기재)</th><th>주요 임무</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>운영규정·<br>제도정비</strong><br><span style="font-size:12px;color:#6B7784">4명</span></td>
+        <td class="who">박광석 · 안경인 · <strong>서종근</strong> · 박진섭<br><span style="font-size:12px;color:#6B7784">분과장: 박진섭</span></td>
+        <td>훈령(현장지휘관 자격인증제 운영규정) 개정안 — 3단계 인증체계, 응시요건, 응시제한 기준, 부정행위자 처리, 이의제기 절차, 평가위원 구성 요건, 실기·면접 배점, 수료 시간 기준, 결과 통보 절차, 경과조치·소급 및 승진임용 규정 가점 개정 <span style="font-size:12px;color:#6B7784">(자료 6p 1~11번 과제)</span></td>
+      </tr>
+      <tr>
+        <td><strong>선착대장</strong><br><span style="font-size:12px;color:#6B7784">3명</span></td>
+        <td class="who">이성욱 · 김태희 · 이연승</td>
+        <td>선착대장 평가표(초급 기반 간소화), 교육체계·교과편성, 표준교재 구성안</td>
+      </tr>
+      <tr>
+        <td><strong>지휘대장</strong><br><span style="font-size:12px;color:#6B7784">3명</span></td>
+        <td class="who">이현석 · 이행열 · 권오석<br><span style="font-size:12px;color:#6B7784">총괄 분과장: 이현석</span></td>
+        <td>중급＋고급 통합 평가표, 평가 요소 존폐(딜레마·언론브리핑) 판단, 1인 40분 단위 운영 배치안</td>
+      </tr>
+      <tr>
+        <td><strong>통제단장</strong><br><span style="font-size:12px;color:#6B7784">3명</span></td>
+        <td class="who">김동욱 · 배상두 · 김영덕</td>
+        <td>전략과정 기반 통제단장 평가표 신설, 상황극 방식 평가 설계, 2주 과정 커리큘럼</td>
+      </tr>
+    </tbody>
+    <caption>※ 운영매뉴얼은 전 분과 결과를 반영하여 <strong>최종 단계에서 총괄 합동 작업</strong>. 표준교재 개정은 중앙소방학교 소관.</caption>
+  </table>
+  <p style="font-size:13.5px;color:#39434E;margin-top:14px;">
+    합의된 작업 순서: <strong>평가표 우선 확정 → 운영규정·교육체계 정비 → 운영매뉴얼 최종 개정</strong>. 평가표가 확정되어야 나머지 문서의 기준이 잡힌다는 판단에 따른 것.
+    또한 결과만 공유하지 말고 <strong>진행 과정을 단톡방에서 중간 공유</strong>할 것을 요청.
+  </p>
+</section>
+
+<!-- 6 -->
+<section>
+  <div class="sec-head">
+    <span class="sec-num">06</span>
+    <h2>추진 일정</h2>
+  </div>
+  <div class="tl">
+    <div class="tl-row hot"><div class="tl-when">7월 말</div><div class="tl-what"><strong>착수회의 · 분과 편성</strong><span>과제 리스트업, 임무 분장 완료</span></div></div>
+    <div class="tl-row hot"><div class="tl-when">8월</div><div class="tl-what"><strong>분과별 초안 작성</strong><span>각 분과 임무에 따른 개별 작성 후 취합. 초안 지참이 합숙의 전제.</span></div></div>
+    <div class="tl-row hot"><div class="tl-when">8월 말<br>~ 9월 초</div><div class="tl-what"><strong>합동 페이퍼 작업 (2~3일 상설)</strong><span>1안 8. 26~28 / 2안 8. 31~9. 2 → 투표 후 <strong>8월 중순 공지</strong>. 별도로 8월 첫째 주 1박 2일 선행 작업 제안(장소: 대전 인근 검토). 개인 노트북 지참.</span></div></div>
+    <div class="tl-row"><div class="tl-when">9월</div><div class="tl-what"><strong>초안 완성 · 시·도 의견수렴</strong><span>의견 반영 후 재검토·수정</span></div></div>
+    <div class="tl-row"><div class="tl-when">10월 ~</div><div class="tl-what"><strong>시행계획 수립 및 행정절차</strong><span>소방청 주관 행정절차 진행</span></div></div>
+    <div class="tl-row"><div class="tl-when">12월</div><div class="tl-what"><strong>교육·운영기관 담당자 안내</strong><span>시행 준비</span></div></div>
+    <div class="tl-row hot"><div class="tl-when">2027. 1.</div><div class="tl-what"><strong>개편 제도 시행</strong><span>직무 중심 3단계 인증체계 적용</span></div></div>
+  </div>
+  <p style="font-size:13px;color:#6B7784;margin-top:10px;">
+    주요 제약: 8월 말~12월은 각 시·도 인증평가·훈련 일정과 중복(초급/고급 평가, 재난안전통신망 SOP 훈련 등). 전원 참석은 어렵다는 전제 하에 <strong>분과 내 자료 공유·소통으로 보완</strong>하기로 함.
+  </p>
+</section>
+
+<!-- 7 -->
+<section>
+  <div class="sec-head">
+    <span class="sec-num">07</span>
+    <h2>부산 ICTC 조치사항</h2>
+  </div>
+  <div class="callout">
+    <h3>운영규정·제도정비 분과 (서종근 교수)</h3>
+    <ol>
+      <li><strong>훈령 제417호 개정 초안</strong> — 4단계 → 3단계 인증체계 전환에 따른 조문 정비. 현행 조문 대비 신·구 조문 대조표 형태로 작성하면 합숙 작업 시 즉시 반영 가능.</li>
+      <li><strong>응시요건·응시제한 조문안</strong> — 현장경력(선착 2년 / 지휘 3년) 안, 3회차 제한 → 4회차 응시 안에 대한 조문화 및 시·도 부담 검토.</li>
+      <li><strong>수료 기준의 시간 규정화</strong> — "2주" → 시간 기준(예: 30h / 50~60h) 전환 시 교육–평가 연계 조문 설계. 부산 여건에서 실제 운영 가능한 시간값 산출 필요.</li>
+      <li><strong>부정행위·이의제기 처리절차</strong> — 훈령 명문화. 부산에서 이미 제기된 사례가 있다면 조문 근거로 정리.</li>
+      <li><strong>경과조치 설계</strong> — 중급 보유＋고급 교육 이수자의 가점 상실 문제 해소안, 「소방공무원 승진임용 규정」 가점(0.5점) 연동 개정안 동시 마련.</li>
+      <li><strong>평가위원 자격요건 완화 조문</strong> — "동일계급 이상" → "해당 직무 자격 보유자". 부산이 이미 제기한 자체평가 연계 의견(상위 성적자 자체평가 갈음, 평가 의뢰 방식)도 함께 정리하여 제출.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 8 -->
+<section>
+  <div class="sec-head">
+    <span class="sec-num">08</span>
+    <h2>지휘역량 관점 제언</h2>
+    <p class="sec-note">회의 내용에 대한 검토 의견. 공식 결정사항이 아님.</p>
+  </div>
+  <div class="opinion">
+    <ul>
+      <li><strong>평가 간소화와 역량 하향은 분리해서 설계해야 한다.</strong> 수용력 확대(4~5명 → 8~10명)는 <em>평가 시간</em>의 문제이고, 언론브리핑·상황판단회의 존폐는 <em>직무 정의</em>의 문제다. 두 논리가 섞이면 "예산 때문에 역량 기준을 낮췄다"는 비판을 피하기 어렵다. 시간이 부족하다면 평가 요소를 없애기보다 <strong>배점 비중을 낮추고 관찰 시간을 줄이는 방식</strong>이 방어 가능한 선택으로 보인다.</li>
+      <li><strong>선착대장 평가의 간소화 방향은 타당하다.</strong> 회의에서 정리된 5요소(상황평가·전파 → 추가 소방력 판단 → 공격/방어 결정 → 임무부여 → 인계보고)는 CAN 보고와 초기 지휘 사이클에 정확히 대응한다. 다만 <strong>대기 1단계 적용</strong>은 SOP상 명확한 규정이므로, "현장에서 안 지킨다"는 이유로 평가에서 빼기보다 <strong>선착대장이 후착대에 부여하는 첫 임무</strong>로 평가하는 편이 교육 효과가 크다.</li>
+      <li><strong>교육 이력 불일치에 따른 형평성 문제는 평가 요소 삭제가 아니라 사전 고지로 푸는 것이 정석이다.</strong> 개정 평가표와 표준해설서를 <strong>공고 시점에 공개</strong>하면, 미이수자도 준비 가능 상태가 되어 형평성 논란의 근거가 약해진다. 해설서를 교재 구성에 포함하기로 한 방향과도 부합한다.</li>
+      <li><strong>심리평가관 폐지 시 관찰 항목은 남겨야 한다.</strong> 스트레스 하 의사결정은 NTS의 핵심 영역이다. 면접 10점 배점에 <em>상황인식 유지 / 의사결정 지연 / 커뮤니케이션 붕괴 징후</em> 등 <strong>행동 기반 지표(behavioural marker)</strong>로 문항을 구성하면, 전문가 없이도 평가위원 간 편차를 줄일 수 있다.</li>
+      <li><strong>서장·본부장 역할 정립은 평가표만으로 해결되지 않는다.</strong> 통제단장 평가에 상황극을 도입하기로 한 만큼, <strong>"무전기를 놓고 참모를 통해 지휘하는 행동"</strong>을 명시적 채점 지표로 넣는 것이 가장 빠른 신호가 된다. 학교 교육과 본부 훈련평가 기준의 불일치는 평가지표 문구를 일치시키는 것에서 출발할 수 있다.</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <strong>정리 근거</strong> — 회의 음성기록(약 2시간 35분) 자동 전사본을 기반으로 재구성. 자동 전사 특성상 <strong>인명·수치·일부 용어는 원자료 대조 확인이 필요</strong>하며, 특히 참석자 성명 표기(권오석/권오수, 박진섭/박강섭 등)와 인원 수치는 공식 명단으로 확인 후 사용하시기 바랍니다.<br>
+  <strong>후속</strong> — 8월 중 분과 초안 작성 → 합숙 일정 투표(8월 중순 공지) → 합동 페이퍼 작업.
+</footer>
+
+</div>
+</body>
+</html>
