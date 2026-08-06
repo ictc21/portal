@@ -1,0 +1,2516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>현장지휘 역량의 형성요인과 교육 가능성 — 지휘교수 접근전략 보고서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1A1D2E;
+  --ink-2:#3D4266;
+  --ink-3:#7B82A8;
+  --paper:#F5F6FA;
+  --card:#FFFFFF;
+  --line:#E2E5F0;
+  --line-soft:#EEF0F7;
+  --navy:#5B52F5;          /* 구조 강조 = 메뉴 액센트 */
+  --tint:#EDE9FF;
+  --bg3:#EEF0F7;
+
+  --f-gene:#E84545;  --f-gene-lt:#FFEAEA;
+  --f-raise:#D4A017; --f-raise-lt:#FFF8E0;
+  --f-exp:#2D8CF0;   --f-exp-lt:#E5F2FF;
+  --f-edu:#0AB87A;   --f-edu-lt:#E0F9F1;
+
+  /* 혈액형 색 */
+  --bt-a:#E84545;
+  --bt-b:#2D8CF0;
+  --bt-o:#0AB87A;
+  --bt-ab:#5B52F5;
+
+  /* MBTI 그룹 색 */
+  --mb-analyst:#5B52F5;
+  --mb-diplomat:#2D8CF0;
+  --mb-sentinel:#0AB87A;
+  --mb-explorer:#F07A2A;
+
+  --serif:"Noto Serif KR","Apple SD Gothic Neo","Malgun Gothic",serif;
+  --sans:"IBM Plex Sans KR",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-weight:400;line-height:1.75;
+  font-size:15.5px;letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px 100px}
+
+/* ── 표제 ── */
+.masthead{
+  background:linear-gradient(145deg,#F0EEFF 0%,#E8F8F2 52%,#FFF7EC 100%);
+  color:var(--ink);border-bottom:1px solid var(--line);
+  margin:0 -22px 46px;padding:54px 22px 40px;position:relative;overflow:hidden;
+}
+.masthead::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 50% at 18% 18%,rgba(91,82,245,.09) 0,transparent 60%),
+             radial-gradient(ellipse 50% 40% at 82% 84%,rgba(10,184,122,.08) 0,transparent 60%)}
+.masthead .inner{position:relative}
+.masthead .inner{max-width:1060px;margin:0 auto}
+.eyebrow{display:inline-block;font-size:11.5px;letter-spacing:.1em;font-weight:700;color:var(--navy);
+  background:#fff;border:1.5px solid rgba(91,82,245,.22);border-radius:100px;padding:4px 14px;
+  box-shadow:0 2px 8px rgba(91,82,245,.1);margin-bottom:18px;}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(25px,4.4vw,40px);line-height:1.35;margin:0 0 14px;letter-spacing:-0.02em;}
+.subtitle{font-size:15.5px;color:var(--ink-2);font-weight:400;margin:0 0 26px;max-width:680px;line-height:1.75}
+.meta{display:flex;flex-wrap:wrap;gap:26px;border-top:1px solid rgba(91,82,245,.18);padding-top:18px;font-size:12.5px;color:var(--ink-3);}
+.meta b{display:block;color:var(--ink);font-weight:700;font-size:13px;margin-top:3px}
+
+/* ── 섹션 ── */
+section{margin:0 0 54px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:20px;border-bottom:2px solid var(--line);padding-bottom:10px}
+.sec-num{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:14px;font-weight:700;background:var(--tint);color:var(--navy);
+  box-shadow:0 2px 8px rgba(60,70,130,.10)}
+h2{font-family:var(--serif);font-size:22px;font-weight:700;margin:0;letter-spacing:-0.02em;line-height:1.4}
+h3{font-size:16.5px;font-weight:600;margin:30px 0 10px;color:var(--navy)}
+h4{font-size:14.5px;font-weight:600;margin:20px 0 6px;color:var(--ink-2)}
+p{margin:0 0 14px}
+.lead{font-size:16.5px;color:var(--ink-2);line-height:1.85}
+.card{background:var(--card);border:1px solid var(--line);padding:22px 24px;margin:18px 0}
+.pull{border:1.5px solid rgba(91,82,245,.2);border-left:4px solid var(--navy);background:var(--tint);
+  border-radius:0 10px 10px 0;padding:16px 20px;margin:20px 0;font-size:15.5px;line-height:1.75;}
+.pull strong{font-weight:600}
+.note{font-size:13.5px;color:var(--ink-3);line-height:1.7}
+ul,ol{margin:0 0 14px;padding-left:20px}
+li{margin-bottom:7px}
+li::marker{color:var(--ink-3)}
+
+/* ── 2축 프레임 ── */
+.axes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.axis{background:#fff;border:1px solid var(--line);padding:18px 20px}
+.axis .tag{display:inline-block;font-size:11px;letter-spacing:.1em;color:var(--navy);background:var(--tint);
+  padding:3px 9px;border-radius:6px;font-weight:800;margin-bottom:8px}
+.axis h4{margin:0 0 10px;font-size:15px;color:var(--navy)}
+.axis ol{margin:0;padding-left:18px;font-size:14px}
+
+/* ── 매트릭스 ── */
+.matrix{background:#fff;border:1.5px solid var(--line);border-radius:12px;margin:14px 0 10px;box-shadow:0 2px 12px rgba(60,70,130,.07)}
+.mrow{display:grid;grid-template-columns:238px repeat(4,1fr)}
+.mhead{position:-webkit-sticky;position:sticky;top:0;z-index:5;background:var(--bg3);box-shadow:inset 0 -1.5px 0 #D0D4E8,0 3px 8px rgba(60,70,130,.12)}
+.mhead > div{padding:9px 10px;font-size:11.5px;color:var(--ink-2);font-weight:800;letter-spacing:.03em;
+  border-left:1px solid #D0D4E8;line-height:1.35}
+.mhead > div:first-child{border-left:0;color:var(--ink-3);letter-spacing:.06em;border-top-left-radius:10px}
+.mhead .fk{display:flex;align-items:center;gap:6px}
+.mhead .dot{width:10px;height:10px;flex:none;border-radius:3px;box-shadow:0 0 0 2px #fff inset}
+.mhead .edu{background:var(--f-edu-lt);color:var(--f-edu);border-left-color:rgba(10,184,122,.35);
+  border-top-right-radius:10px;box-shadow:inset 0 -2.5px 0 var(--f-edu)}
+.mhead .edu .dot{box-shadow:none}
+.mgrp{grid-column:1 / -1;background:var(--tint);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:7px 12px 7px 14px;font-family:var(--serif);font-size:13px;font-weight:700;color:var(--navy);
+  box-shadow:inset 4px 0 0 var(--navy)}
+.mitem{border-top:1px solid var(--line-soft)}
+.mitem:hover{background:#F7F8FE}
+.mitem:hover .mcell.edu{background:#D6F5E9}
+.mname{padding:9px 12px;font-size:13px;line-height:1.4;color:var(--ink);font-weight:600}
+.mname em{display:block;font-style:normal;font-size:11.5px;color:var(--ink-3);margin-top:2px;line-height:1.4}
+.mcell{padding:11px 10px;border-left:1px solid var(--line-soft);display:flex;align-items:center;gap:8px}
+.mcell:nth-child(2),.mcell:nth-child(3),.mcell:nth-child(4){border-left-color:var(--line-soft)}
+.mcell.edu{background:var(--f-edu-lt);border-left-color:rgba(10,184,122,.3)}
+.trk{flex:1;height:14px;background:#E4E7F1;border-radius:4px;position:relative;overflow:hidden}
+.trk i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.num{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-3);width:24px;text-align:right;flex:none}
+.mcell.edu .num{color:var(--f-edu);font-weight:700}
+.mscale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3);padding:2px 2px 0}
+
+/* ── 요인별 집중도 패널 ── */
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 0}
+.panel{background:#fff;border:1px solid var(--line);border-top:5px solid;padding:15px 17px 14px}
+.panel.g{border-top-color:var(--f-gene)}
+.panel.r{border-top-color:var(--f-raise)}
+.panel.x{border-top-color:var(--f-exp)}
+.panel.e{border-top-color:var(--f-edu)}
+.panel h4{margin:0 0 2px;font-size:15px;color:var(--navy)}
+.panel .cap{font-size:11.5px;color:var(--ink-3);margin:0 0 11px;letter-spacing:.02em}
+.plist{margin:0 0 11px}
+.pline{display:grid;grid-template-columns:1fr 92px 24px;gap:8px;align-items:center;font-size:12.5px;margin-bottom:5px;line-height:1.35}
+.pline .lb{color:var(--ink)}
+.pline .lb b{font-weight:600}
+.ptrk{height:11px;background:#ECEEF1;position:relative}
+.ptrk i{position:absolute;left:0;top:0;bottom:0}
+.pline .pv{font-size:11.5px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.panel .rest{font-size:11.5px;color:var(--ink-3);border-top:1px dotted var(--line);padding-top:8px;margin:0 0 8px;line-height:1.6}
+.panel .read{font-size:12.5px;color:var(--ink-2);line-height:1.65;margin:0}
+.panel .read b{color:var(--navy);font-weight:600}
+.domtable td.dom{font-weight:600}
+/* ── v6 추가 ── */
+.layers{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+.layer{display:grid;grid-template-columns:118px 1fr;background:#fff;border:1px solid var(--line);border-left:6px solid}
+.layer.l1{border-left-color:var(--f-gene)}.layer.l2{border-left-color:var(--f-exp)}.layer.l3{border-left-color:var(--f-edu)}
+.layer .lh{padding:14px 14px;border-right:1px solid var(--line-soft);background:#FAFBFC}
+.layer .lh b{display:block;font-family:var(--serif);font-size:13px;font-weight:700;color:var(--navy)}
+.layer .lh span{font-size:11px;color:var(--ink-3);letter-spacing:.06em}
+.layer .lb{padding:13px 16px}
+.layer .lb h4{margin:0 0 5px;font-size:15px;color:var(--navy)}
+.layer .lb p{margin:0 0 6px;font-size:13.5px;line-height:1.65}
+.layer .lb .who{font-size:12px;color:var(--ink-3);border-top:1px dotted var(--line);padding-top:7px;margin:0}
+
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 6px}
+.bridge{background:var(--f-exp-lt);border:1.5px solid rgba(45,140,240,.22);border-left:5px solid var(--f-exp);border-radius:0 10px 10px 0;padding:15px 20px;margin:16px 0;font-size:14px;line-height:1.8}
+.bridge b{color:var(--navy)}
+.bridge ol{margin:8px 0 0;padding-left:20px}
+.bridge li{margin-bottom:6px}
+.cstep{background:#fff;border:1.5px solid var(--line);border-radius:10px;border-top:3px solid var(--navy);padding:12px 13px;position:relative;box-shadow:0 2px 12px rgba(60,70,130,.06)}
+.cstep b{display:block;font-size:14px;color:var(--navy);margin-bottom:4px}
+.cstep p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+.cstep .fail{color:#9E3B27;font-size:12px;margin-top:7px;display:block;line-height:1.55}
+
+.ax{background:#fff;border:1px solid var(--line);margin-bottom:10px;padding:14px 17px}
+.ax .axh{display:flex;align-items:baseline;gap:10px;margin-bottom:9px}
+.ax .axn{font-weight:800;font-size:11.5px;color:var(--f-gene);background:var(--f-gene-lt);padding:3px 9px;border-radius:6px;flex:none;letter-spacing:.03em}
+.ax .axh h4{margin:0;font-size:15px;color:var(--navy)}
+.poles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.pole{border:1px solid var(--line-soft);padding:9px 11px;font-size:12.5px;line-height:1.6}
+.pole b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:3px}
+.pole.L{background:#FCF4F2}.pole.R{background:#F1F6F6}
+.pole .rt{display:block;font-size:11.5px;color:var(--ink-3);margin:5px 0 0;line-height:1.55}
+.pole .rt b{display:inline;color:var(--ink-2);font-weight:600}
+.tname{font-family:var(--serif);font-size:14px;font-weight:700;color:var(--navy);display:block;margin-bottom:4px}
+.ax .q{font-size:13px;background:var(--bg3);border-left:3px solid var(--navy);border-radius:0 8px 8px 0;padding:8px 12px;margin:0 0 8px;line-height:1.6}
+.ax .fixv{font-size:12.5px;color:var(--ink-2);margin:0;line-height:1.6}
+.ax .fixv b{color:var(--navy)}
+
+.dbstep{display:grid;grid-template-columns:26px 1fr;gap:12px;margin-bottom:12px;align-items:start}
+.dbnum{width:26px;height:26px;border-radius:8px;background:var(--tint);color:var(--navy);font-size:12.5px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
+.dbstep h4{margin:0 0 3px;font-size:14.5px;color:var(--navy)}
+.dbstep p{margin:0;font-size:13.5px;line-height:1.7}
+.ban{background:var(--f-gene-lt);border:1.5px solid rgba(232,69,69,.22);border-left:4px solid var(--f-gene);border-radius:0 10px 10px 0;padding:13px 17px;font-size:13.5px;line-height:1.7;margin:12px 0}
+.ban b{color:#7E2E1D}
+@media (max-width:760px){
+  .layer{grid-template-columns:1fr}
+  .chain{grid-template-columns:1fr}
+  .poles{grid-template-columns:1fr}
+}
+
+
+/* ── 등급 ── */
+.tiers{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+.tier{background:#fff;border:1px solid var(--line);border-top:5px solid;padding:16px 18px}
+.tier.a{border-top-color:var(--f-edu)}
+.tier.b{border-top-color:var(--f-exp)}
+.tier.c{border-top-color:var(--f-raise)}
+.tier.d{border-top-color:var(--f-gene)}
+.tier .grade{font-family:var(--serif);font-size:13px;font-weight:700;letter-spacing:.08em;margin-bottom:2px}
+.tier .grade{display:inline-block;padding:2px 9px;border-radius:6px}
+.tier.a .grade{color:var(--f-edu);background:var(--f-edu-lt)}
+.tier.b .grade{color:var(--f-exp);background:var(--f-exp-lt)}
+.tier.c .grade{color:#A97C11;background:var(--f-raise-lt)}
+.tier.d .grade{color:var(--f-gene);background:var(--f-gene-lt)}
+.tier h4{margin:0 0 8px;font-size:15px;color:var(--navy)}
+.tier .items{font-size:13px;color:var(--ink-2);margin:0 0 10px;line-height:1.65}
+.tier .act{font-size:13px;border-top:1px dashed var(--line);padding-top:9px;color:var(--ink)}
+.tier .act b{color:var(--navy);font-weight:600}
+
+/* ── 표 ── */
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px;background:#fff}
+th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}
+th{background:var(--bg3);color:var(--ink-3);font-weight:800;font-size:11.5px;letter-spacing:.06em;border-bottom:1.5px solid #D0D4E8}
+/* 표 헤더 고정 — 스크롤해도 열 이름이 남는다 */
+thead th{position:-webkit-sticky;position:sticky;top:0;z-index:5;
+  box-shadow:inset 0 1px 0 var(--line), inset 0 -1.5px 0 #D0D4E8, 0 3px 8px rgba(60,70,130,.12);}
+thead th:first-child{border-top-left-radius:0}
+section, .card, .matrix, .strat, .layers, .panels{overflow:visible}
+td b{font-weight:600;color:var(--navy)}
+tbody tr:nth-child(even){background:#FAFBFF}
+tbody tr:hover td{background:#F7F8FE}
+
+/* ── 전략 ── */
+.strat{background:#fff;border:1px solid var(--line);margin:0 0 14px}
+.strat header{display:flex;gap:12px;align-items:baseline;padding:14px 20px 0}
+.strat .k{font-weight:800;font-size:11.5px;color:var(--navy);background:var(--tint);padding:3px 9px;border-radius:6px;flex:none;letter-spacing:.03em}
+.strat h3{margin:0;font-size:16.5px}
+.strat .body{padding:8px 20px 18px}
+.strat .body p:last-child{margin-bottom:0}
+.tagline{font-size:13px;color:var(--navy);font-weight:700;border-top:1px solid var(--line-soft);margin-top:12px;padding-top:10px}
+
+/* ── 로드맵 ── */
+.road{border-left:2px solid var(--line);margin:20px 0 0;padding-left:0}
+.step{position:relative;padding:0 0 22px 26px}
+.step::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;background:#fff;border:3px solid var(--navy);border-radius:50%}
+.step .when{font-size:11.5px;letter-spacing:.12em;color:var(--f-gene);font-weight:600;margin-bottom:3px}
+.step h4{margin:0 0 5px;font-size:15px;color:var(--navy)}
+.step p{margin:0;font-size:13.5px;color:var(--ink-2)}
+
+/* ── 한계 ── */
+.caveat{background:#FFF0E5;border:1.5px solid rgba(240,122,42,.24);border-radius:12px;padding:18px 22px}
+.caveat h3{margin-top:0;color:#7E2E1D}
+
+footer{margin-top:60px;border-top:1px solid var(--line);padding-top:16px;font-size:12.5px;color:var(--ink-3)}
+
+/* ════════════════════════════════════════
+   혈액형 / MBTI 패널 공통 구조
+   ════════════════════════════════════════ */
+.bt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.mb-group-title{font-family:var(--serif);font-size:13px;font-weight:700;letter-spacing:.06em;padding:7px 12px;margin:24px 0 0;color:#fff;}
+.mb-group-title.analyst{background:var(--mb-analyst)}
+.mb-group-title.diplomat{background:var(--mb-diplomat)}
+.mb-group-title.sentinel{background:var(--mb-sentinel)}
+.mb-group-title.explorer{background:var(--mb-explorer)}
+.mb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:8px 0 0}
+.type-panel{background:#fff;border:1px solid var(--line);border-top:5px solid;padding:14px 16px 14px;}
+.type-panel.bt-a{border-top-color:var(--bt-a)}
+.type-panel.bt-b{border-top-color:var(--bt-b)}
+.type-panel.bt-o{border-top-color:var(--bt-o)}
+.type-panel.bt-ab{border-top-color:var(--bt-ab)}
+.type-panel.mb-analyst{border-top-color:var(--mb-analyst)}
+.type-panel.mb-diplomat{border-top-color:var(--mb-diplomat)}
+.type-panel.mb-sentinel{border-top-color:var(--mb-sentinel)}
+.type-panel.mb-explorer{border-top-color:var(--mb-explorer)}
+.tp-badge{display:inline-block;font-family:var(--serif);font-size:22px;font-weight:700;line-height:1;margin-bottom:2px;}
+.bt-a .tp-badge{color:var(--bt-a)}
+.bt-b .tp-badge{color:var(--bt-b)}
+.bt-o .tp-badge{color:var(--bt-o)}
+.bt-ab .tp-badge{color:var(--bt-ab)}
+.mb-analyst .tp-badge{color:var(--mb-analyst)}
+.mb-diplomat .tp-badge{color:var(--mb-diplomat)}
+.mb-sentinel .tp-badge{color:var(--mb-sentinel)}
+.mb-explorer .tp-badge{color:var(--mb-explorer)}
+.tp-name{font-size:12px;color:var(--ink-3);margin:0 0 10px;line-height:1.3}
+.tp-name b{display:block;font-size:13px;color:var(--ink);font-weight:600}
+.tp-list{margin:0 0 10px}
+.tp-row{display:grid;grid-template-columns:1fr 56px 22px;gap:6px;align-items:center;font-size:11.5px;margin-bottom:4px;line-height:1.3}
+.tp-row .lb{color:var(--ink)}
+.tp-row .lb b{font-weight:600}
+.tp-bar{height:10px;background:#ECEEF1;position:relative}
+.tp-bar i{position:absolute;left:0;top:0;bottom:0}
+.tp-row .pv{font-size:11px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.tp-tags{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 6px}
+.tag-str{background:#E8F5E9;color:#1B5E20;font-size:11px;padding:2px 7px;border-radius:2px;font-weight:500}
+.tag-wk{background:#FBE9E7;color:#7E2E1D;font-size:11px;padding:2px 7px;border-radius:2px;font-weight:500}
+.tag-neu{background:#E3F2FD;color:#0D47A1;font-size:11px;padding:2px 7px;border-radius:2px;font-weight:500}
+.tp-read{font-size:11.5px;color:var(--ink-2);line-height:1.6;margin:0;border-top:1px dotted var(--line);padding-top:7px}
+.tp-read b{color:var(--navy);font-weight:600}
+.disclaimer{background:#FFF8E1;border:1px solid #F9A825;padding:12px 16px;font-size:12.5px;color:#5D4037;margin:16px 0}
+
+@media(max-width:900px){
+  .bt-grid,.mb-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .bt-grid,.mb-grid,.axes,.tiers,.panels{grid-template-columns:1fr}
+  .mrow{grid-template-columns:1fr 1fr}
+  .mhead > div:first-child{grid-column:1 / -1}
+  .mname{grid-column:1 / -1;background:#F7F8FA;border-bottom:1px solid var(--line-soft)}
+  .mcell{border-left:0;border-right:1px solid var(--line-soft)}
+  .mcell::before{content:attr(data-l);font-size:11px;color:var(--ink-3);flex:none}
+  table{font-size:12.5px}
+}
+@media print{
+  thead th{position:static;box-shadow:none}
+  .mhead{position:static;box-shadow:none}
+  thead{display:table-header-group}
+  tr{page-break-inside:avoid}
+  body{background:#fff;font-size:10.5pt}
+  .masthead{background:#F0EEFF!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar i,.tier,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section{page-break-inside:avoid}
+}
+
+
+/* ══════════════════════════════════
+   SHELL — 상단바 · 접이식 사이드바
+══════════════════════════════════ */
+:root{
+  --nav-w:258px; --top-h:52px;
+  --sb-bg:#ffffff; --sb-border:#E2E5F0; --sb-border2:#D0D4E8;
+  --sb-bg3:#EEF0F7; --sb-muted:#7B82A8; --sb-text:#3D4266;
+  --sb-accent:#5B52F5; --sb-accent-lt:#EDE9FF; --sb-green:#0AB87A;
+  --sb-shadow:0 2px 12px rgba(60,70,130,.08);
+  --ic0:#EDE9FF; --ic0f:#5B52F5;
+  --ic1:#E0F9F1; --ic1f:#0AB87A;
+  --ic2:#FFF0E5; --ic2f:#F07A2A;
+  --ic3:#E5F2FF; --ic3f:#2D8CF0;
+  --ic4:#FFF8E0; --ic4f:#D4A017;
+  --ic5:#FFEAEA; --ic5f:#E84545;
+}
+html{scroll-behavior:smooth}
+#topbar{
+  position:fixed;top:0;left:0;right:0;height:var(--top-h);
+  background:rgba(255,255,255,.93);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--sb-border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 1rem;z-index:300;box-shadow:var(--sb-shadow);
+}
+.tb-left{display:flex;align-items:center;gap:.8rem;min-width:0}
+#menu-btn{background:none;border:1.5px solid var(--sb-border2);border-radius:9px;
+  width:34px;height:34px;cursor:pointer;color:var(--sb-muted);flex:none;
+  display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .2s}
+#menu-btn:hover{border-color:var(--sb-accent);color:var(--sb-accent);background:var(--sb-accent-lt)}
+.tb-brand{font-size:12px;font-weight:800;letter-spacing:.04em;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+  background:linear-gradient(135deg,var(--sb-accent),var(--sb-green));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#prog{position:absolute;bottom:0;left:0;height:3px;width:0;
+  background:linear-gradient(90deg,var(--sb-accent),var(--sb-green));
+  transition:width .1s;border-radius:0 3px 3px 0}
+.tb-right{display:flex;align-items:center;gap:.4rem}
+.tb-badge{font-size:10.5px;font-weight:700;padding:.22rem .65rem;border-radius:100px;
+  background:var(--sb-bg3);border:1px solid var(--sb-border);color:var(--sb-muted);white-space:nowrap}
+
+#shell{display:flex;padding-top:var(--top-h);min-height:100vh}
+#sidebar{position:fixed;top:var(--top-h);left:0;bottom:0;width:var(--nav-w);
+  background:var(--sb-bg);border-right:1px solid var(--sb-border);
+  overflow-y:auto;overflow-x:hidden;z-index:200;padding:0 0 2rem;
+  transition:transform .3s cubic-bezier(.4,0,.2,1)}
+#sidebar.hidden{transform:translateX(-100%)}
+#sidebar::-webkit-scrollbar{width:7px}
+#sidebar::-webkit-scrollbar-thumb{background:var(--sb-border2);border-radius:4px}
+.sb-section{padding:1rem .8rem .4rem}
+.sb-section-label{font-size:10px;font-weight:800;letter-spacing:.14em;
+  color:var(--sb-muted);padding:0 .5rem;margin-bottom:.5rem}
+.sb-link{display:flex;align-items:center;gap:.55rem;padding:.42rem .6rem;border-radius:9px;
+  font-size:12.5px;font-weight:500;color:var(--sb-text);text-decoration:none;
+  border:1.5px solid transparent;margin-bottom:2px;white-space:nowrap;
+  transition:all .18s;font-family:var(--sans)}
+.sb-link:hover{color:var(--sb-accent);background:var(--sb-accent-lt)}
+.sb-link.active{color:var(--sb-accent);background:var(--sb-accent-lt);
+  border-color:rgba(91,82,245,.2);font-weight:700}
+.sl-icon{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;
+  justify-content:center;font-size:11px;font-weight:800;flex:none}
+.sl-tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ic-0{background:var(--ic0);color:var(--ic0f)} .ic-1{background:var(--ic1);color:var(--ic1f)}
+.ic-2{background:var(--ic2);color:var(--ic2f)} .ic-3{background:var(--ic3);color:var(--ic3f)}
+.ic-4{background:var(--ic4);color:var(--ic4f)} .ic-5{background:var(--ic5);color:var(--ic5f)}
+.sb-sub{display:none;margin:1px 0 5px}
+.sb-item.open .sb-sub{display:block}
+.sb-sub a{display:flex;gap:.35rem;padding:.28rem .6rem .28rem 2.1rem;border-radius:7px;
+  font-size:11.5px;color:var(--sb-muted);text-decoration:none;white-space:nowrap;
+  transition:all .15s;font-family:var(--sans)}
+.sb-sub a:hover{color:var(--sb-accent);background:var(--sb-accent-lt)}
+.sb-sub a.active{color:var(--sb-accent);background:var(--sb-accent-lt);font-weight:700}
+.sb-sub a .n{flex:none;font-weight:700}
+.sb-sub a .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+#main{flex:1;margin-left:var(--nav-w);max-width:calc(100% - var(--nav-w));
+  transition:margin-left .3s cubic-bezier(.4,0,.2,1),max-width .3s cubic-bezier(.4,0,.2,1)}
+#main.full{margin-left:0;max-width:100%}
+
+/* 본문(v16 문서 스타일) 좌측 배치 */
+.wrap{max-width:1120px;margin:0;padding:0 26px 90px}
+.masthead{margin:0;padding:44px 26px 34px}
+.masthead .inner{max-width:1120px;margin:0}
+section{scroll-margin-top:calc(var(--top-h) + 12px)}
+h3{scroll-margin-top:calc(var(--top-h) + 12px)}
+/* 표 헤더는 상단바 아래에 붙는다 */
+thead th{top:var(--top-h)}
+.mhead{top:var(--top-h)}
+
+@media (max-width:1180px){
+  #sidebar{transform:translateX(-100%)}
+  #sidebar.shown{transform:none}
+  #main{margin-left:0;max-width:100%}
+}
+@media (max-width:760px){
+  .wrap{padding:0 14px 70px}
+  .masthead{padding:34px 14px 26px}
+  .tb-badge{display:none}
+}
+@media print{
+  #topbar,#sidebar{display:none !important}
+  #main{margin-left:0 !important;max-width:100% !important}
+  #shell{padding-top:0}
+  thead th,.mhead{top:0}
+}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <div class="tb-left">
+    <button id="menu-btn" type="button" aria-label="목차 접기/펼치기" aria-expanded="true" title="목차 접기 (Alt+M)">&#9776;</button>
+    <span class="tb-brand">부산지휘역량강화센터 &middot; 지휘교수 서종근 검토자료</span>
+  </div>
+  <div class="tb-right">
+    <span class="tb-badge">내부 검토용</span>
+    <span class="tb-badge">소방청훈령 제417호</span>
+  </div>
+  <div id="prog"></div>
+</div>
+
+<div id="shell">
+<nav id="sidebar">
+  <div class="sb-section">
+    <div class="sb-section-label">CONTENTS</div>
+    <div id="sbList"></div>
+  </div>
+</nav>
+<div id="main">
+<div class="masthead">
+  <div class="inner">
+    <div class="eyebrow">부산지휘역량강화센터 · 지휘교수 서종근 검토자료</div>
+    <h1>현장지휘 역량의 형성요인과<br>교육 가능성에 관한 분석</h1>
+    <p class="subtitle">지식·기술·태도(KSA) 세분화 및 인지·심리적 이상현상(확증편향, 터널시야 등)을 통해 형성요인의 상대적 기여를 분해하고, 자격인증제 운영과 교육설계에 적용할 지휘교수의 접근전략을 도출한다.</p>
+    <div class="meta">
+      <div>작성 목적<b>자격인증 평가 운영상의 근본 질문에 대한 정리</b></div>
+      <div>대상 제도<b>현장지휘관 자격인증제(소방청훈령 제417호)</b></div>
+      <div>문서 성격<b>내부 검토용 · 이론적 분석</b></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- Ⅰ -->
+<section>
+  <div class="sec-head"><span class="sec-num">Ⅰ</span><h2>문제 인식 — 평가할수록 커지는 질문</h2></div>
+  <p class="lead">인증평가를 반복할수록 하나의 의문이 선명해진다. <strong>우리가 평가하고 있는 것은 교육이 만들어낸 결과인가, 아니면 응시자가 이미 가지고 온 것인가.</strong></p>
+  <p>현행 제도는 사이버교육과 집합교육을 이수하고 평가시험에 합격한 사람에게 인증평가 응시자격을 부여한다. 그러나 평가 현장에서 관찰되는 응시자 간 격차는 교육 이수 여부나 성적으로 온전히 설명되지 않는다. 특히 극도의 스트레스 상황에서 발현되는 <strong>터널시야, 확증편향 등의 인지 왜곡 현상</strong>은 단순한 지식의 부재가 아닌, 복합적인 심리·기질적 요인에 기인한다.</p>
+  <p>이 격차의 원인을 규명하지 않으면 교육이 바꿀 수 없는 것을 교육목표로 설정하거나, 교육으로 바꿀 수 있는 것을 자질 문제로 치부하는 오류가 발생한다.</p>
+  <div class="pull">
+    본 보고서의 목적은 역량을 구성요소 단위로 분해하고, <strong>스트레스 상황의 인지 왜곡(터널시야, 확증편향 등) 현상의 형성 경로를 추적</strong>하여 요소별로 교육이 개입할 수 있는 지점을 가려내는 데 있다. 그 구분이 곧 <strong>무엇을 모두에게 똑같이 가르치고 무엇을 사람마다 따로 다룰 것인지</strong>를 정하며, 이는 Ⅹ장의 교육설계로 이어진다.
+  </div>
+</section>
+
+<!-- Ⅱ -->
+<section>
+  <div class="sec-head"><span class="sec-num">Ⅱ</span><h2>분석 틀 — 두 개의 축</h2></div>
+  <p>역량을 하나의 덩어리로 놓으면 "타고남 대 훈련"이라는 소모적 논쟁을 벗어날 수 없다. 두 축으로 교차 분해한다.</p>
+  <div class="axes">
+    <div class="axis">
+      <div class="tag">축 1 · 역량의 구조 및 인지 왜곡</div>
+      <h4>KSA + 인지·심리 현상</h4>
+      <ol>
+        <li><b>지식(Knowledge)</b> — 법령·전술·상황패턴</li>
+        <li><b>기술(Skill)</b> — 절차·통신·상황인식·의사결정</li>
+        <li><b>태도(Attitude)</b> — 안전가치·책임수용·개방성·정서안정</li>
+        <li><b>인지·심리 이상현상(Cognitive Distortion)</b> — 확증편향, 터널시야, 심리적 이상현상 (스트레스 반응)</li>
+      </ol>
+    </div>
+    <div class="axis">
+      <div class="tag">축 2 · 형성의 경로</div>
+      <h4>네 가지 형성요인</h4>
+      <ol>
+        <li><b>유전·기질</b> — 정서반응성, 작업기억 용량, 성격 기질</li>
+        <li><b>성장기 훈육</b> — 규범 내면화, 권위 관계, 가치 형성</li>
+        <li><b>현장경험</b> — 누적 출동, 대형사고 경험, 실패 경험</li>
+        <li><b>교육훈련</b> — 인증교육, 시뮬레이션, 보수교육</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Ⅲ -->
+<section>
+  <div class="sec-head"><span class="sec-num">Ⅲ</span><h2>역량요소별 형성요인 기여 구조</h2></div>
+
+  <h3>Ⅲ-1. 요소별 형성 경로 (인지·심리 현상 추가)</h3>
+  <p>현장지휘 역량(KSA) 16개 요소와 <strong>인지·심리 이상현상 3개 요소(확증편향, 터널시야, 기타 심리적 이상)</strong>가 네 형성요인으로부터 받는 기여를 상대 비중으로 표시했다. 오른쪽 수치는 <strong>교육훈련 기여도</strong>이다.</p>
+
+  <div class="matrix">
+    <div class="mrow mhead">
+      <div>역량 및 심리 요소</div>
+      <div class="fk"><span class="dot" style="background:var(--f-gene)"></span>유전·기질</div>
+      <div class="fk"><span class="dot" style="background:var(--f-raise)"></span>성장기 훈육</div>
+      <div class="fk"><span class="dot" style="background:var(--f-exp)"></span>현장경험</div>
+      <div class="fk edu"><span class="dot" style="background:var(--f-edu)"></span>교육훈련</div>
+    </div>
+    <div class="mrow"><div class="mgrp">K · 지식 — 알고 있는가</div></div>
+    <div class="mrow mitem">
+      <div class="mname">K1 법령·제도 지식</div>
+      <div class="mcell" data-l="유전"><span class="trk"><i style="width:7.1%;background:var(--f-gene)"></i></span><span class="num">5</span></div>
+      <div class="mcell" data-l="성장기"><span class="trk"><i style="width:7.1%;background:var(--f-raise)"></i></span><span class="num">5</span></div>
+      <div class="mcell" data-l="경험"><span class="trk"><i style="width:28.6%;background:var(--f-exp)"></i></span><span class="num">20</span></div>
+      <div class="mcell edu" data-l="교육"><span class="trk"><i style="width:100%;background:var(--f-edu)"></i></span><span class="num">70</span></div>
+    </div>
+    <div class="mrow mitem">
+      <div class="mname">K2 전술·공학 지식</div>
+      <div class="mcell" data-l="유전"><span class="trk"><i style="width:14.3%;background:var(--f-gene)"></i></span><span class="num">10</span></div>
+      <div class="mcell" data-l="성장기"><span class="trk"><i style="width:7.1%;background:var(--f-raise)"></i></span><span class="num">5</span></div>
+      <div class="mcell" data-l="경험"><span class="trk"><i style="width:42.9%;background:var(--f-exp)"></i></span><span class="num">30</span></div>
+      <div class="mcell edu" data-l="교육"><span class="trk"><i style="width:78.6%;background:var(--f-edu)"></i></span><span class="num">55</span></div>
+    </div>
+    <div class="mrow mitem">
+      <div class="mname">K3 상황패턴 지식</div>
+      <div class="mcell" data-l="유전"><span class="trk"><i style="width:14.3%;background:var(--f-gene)"></i></span><span class="num">10</span></div>
+      <div class="mcell" data-l="성장기"><span class="trk"><i style="width:7.1%;background:var(--f-raise)"></i></span><span class="num">5</span></div>
+      <div class="mcell" data-l="경험"><span class="trk"><i style="width:78.6%;background:var(--f-exp)"></i></span><span class="num">55</span></div>
+      <div class="mcell edu" data-l="교육"><span class="trk"><i style="width:42.9%;background:var(--f-edu)"></i></span><span class="num">30</span></div>
+    </div>
+    <div class="mrow mitem">
+      <div class="mname">K4 편향 메타지식</div>
+      <div class="mcell" data-l="유전"><span class="trk"><i style="width:21.4%;background:var(--f-gene)"></i></span><span class="num">15</span></div>
+      <div class="mcell" data-l="성장기"><span class="trk"><i style="width:28.6%;background:var(--f-raise)"></i></span><span class="num">20</span></div>
+      <div class="mcell" data-l="경험"><span class="trk"><i style="width:35.7%;background:var(--f-exp)"></i></span><span class="num">25</span></div>
+      <div class="mcell edu" data-l="교육"><span class="trk"><i style="width:57.1%;background:var(--f-edu)"></i></span><span class="num">40</span></div>
+    </div>
+    <div class="mrow"><div class="mgrp">S · 기술 — 수행할 수 있는가</div></div>
+    <div class="mrow mitem">
+      <div class="mname">S1 지휘절차 수행</div>
+      <div class="mcell" data-l="유전"><span class="trk"><i style="width:7.1%;background:var(--f-gene)"></i></span><span class="num">5</span></div>
+      <div class="mcell" data-l="성장기"><span class="trk"><i style="width:7.1%;background:var(--f-raise)"></i></span><span class="num">5</span></div>
+      <div class="mcell" data-l="경험"><span class="trk"><i style="width:35.7%;background:var(--f-exp)"></i></span><span class="num">25</span></div>
+      <div class="mcell edu" data-l="교육"><span class="trk"><i style="width:92.9%;background:var(--f-edu)"></i></span><span class="num">65</span></div>
+    </div>
+    <div class="mrow mitem">
+      <div class="mname">S2 무선통신·상황보고</div>
+      <div class="mcell" data-l="유전"><span class="trk"><i style="width:14.3%;background:var(--f-gene)"></i></span><span class="num">10</span></div>
+      <div class="mcell" data-l="성장기"><span class="trk"><i style="width:21.4%;background:var(--f-raise)"></i></span><span class="num">15</span></div>
+      <div class="mcell" data-l="경험"><span class="trk"><i style="width:35.7%;background:var(--f-exp)"></i></span><span class="num">25</span></div>
+      <div class="mcell edu" data-l="교육"><span class="trk"><i style="width:71.4%;background:var(--f-edu)"></i></span><span class="num">50</span></div>
+    </div>
+    <div class="mrow mitem">
+      <div class="mname">S3 상황인식</div>
+      <div class="mcell" data-l="유전"><span class="trk"><i style="width:35.7%;background:var(--f-gene)"></i></span><span class="num">25</span></div>
+      <div class="mcell" data-l="성장기"><span class="trk"><i style="width:14.3%;background:var(--f-raise)"></i></span><span class="num">10</span></div>
+      <div class="mcell" data-l="경험"><span class="trk"><i style="width:42.9%;background:var(--f-exp)"></i></span><span class="num">30</span></div>
+      <div class="mcell edu" data-l="교육"><span class="trk"><i style="width:50%;background:var(--f-edu)"></i></span><span class="num">35</span></div>
+    </div>
+    <div class="mrow mitem">
+      <div class="mname">S4 의사결정</div>
+      <div class="mcell" data-l="유전"><span class="trk"><i style="width:28.6%;background:var(--f-gene)"></i></span><span class="num">20</span></div>
+      <div class="mcell" data-l="성장기"><span class="trk"><i style="width:14.3%;background:var(--f-raise)"></i></span><span class="num">10</span></div>
+      <div class="mcell" data-l="경험"><span class="trk"><i style="width:57.1%;background:var(--f-exp)"></i></span><span class="num">40</span></div>
+      <div class="mcell edu" data-l="교육"><span class="trk"><i style="width:42.9%;background:var(--f-edu)"></i></span><span class="num">30</span></div>
+    </div>
+    <div class="mrow mitem">
+      <div class="mname">S5 자원운용·통솔</div>
+      <div class="mcell" data-l="유전"><span class="trk"><i style="width:14.3%;background:var(--f-gene)"></i></span><span class="num">10</span></div>
+      <div class="mcell" data-l="성장기"><span class="trk"><i style="width:14.3%;background:var(--f-raise)"></i></span><span class="num">10</span></div>
+      <div class="mcell" data-l="경험"><span class="trk"><i style="width:57.1%;background:var(--f-exp)"></i></span><span class="num">40</span></div>
+      <div class="mcell edu" data-l="교육"><span class="trk"><i style="width:57.1%;background:var(--f-edu)"></i></span><span class="num">40</span></div>
+    </div>
+    <div class="mrow mitem">
+      <div class="mname">S6 브리핑·대외 소통</div>
+      <div class="mcell" data-l="유전"><span class="trk"><i style="width:28.6%;background:var(--f-gene)"></i></span><span class="num">20</span></div>
+      <div class="mcell" data-l="성장기"><span class="trk"><i style="width:35.7%;background:var(--f-raise)"></i></span><span class="num">25</span></div>
+      <div class="mcell" data-l="경험"><span class="trk"><i style="width:28.6%;background:var(--f-exp)"></i></span><span class="num">20</span></div>
+      <div class="mcell edu" data-l="교육"><span class="trk"><i style="width:50%;background:var(--f-edu)"></i></span><span class="num">35</span></div>
+    </div>
+    <div class="mrow mitem">
+      <div class="mname">S7 압박하 수행 유지</div>
+      <div class="mcell" data-l="유전"><span class="trk"><i style="width:64.3%;background:var(--f-gene)"></i></span><span class="num">45</span></div>
+      <div class="mcell" data-l="성장기"><span class="trk"><i style="width:28.6%;background:var(--f-raise)"></i></span><span class="num">20</span></div>
+      <div class="mcell" data-l="경험"><span class="trk"><i style="width:28.6%;background:var(--f-exp)"></i></span><span class="num">20</span></div>
+      <div class="mcell edu" data-l="교육"><span class="trk"><i style="width:21.4%;background:var(--f-edu)"></i></span><span class="num">15</span></div>
+    </div>
+    <div class="mrow"><div class="mgrp">A · 태도 — 그렇게 하려 하는가</div></div>
+    <div class="mrow mitem">
+      <div class="mname">A1 안전 최우선 가치</div>
+      <div class="mcell" data-l="유전"><span class="trk"><i style="width:21.4%;background:var(--f-gene)"></i></span><span class="num">15</span></div>
+      <div class="mcell" data-l="성장기"><span class="trk"><i style="width:50%;background:var(--f-raise)"></i></span><span class="num">35</span></div>
+      <div class="mcell" data-l="경험"><span class="trk"><i style="width:35.7%;background:var(--f-exp)"></i></span><span class="num">25</span></div>
+      <div class="mcell edu" data-l="교육"><span class="trk"><i style="width:35.7%;background:var(--f-edu)"></i></span><span class="num">25</span></div>
+    </div>
+    <div class="mrow mitem">
+      <div class="mname">A2 책임 수용·결단</div>
+      <div class="mcell" data-l="유전"><span class="trk"><i style="width:50%;background:var(--f-gene)"></i></span><span class="num">35</span></div>
+      <div class="mcell" data-l="성장기"><span class="trk"><i style="width:42.9%;background:var(--f-raise)"></i></span><span class="num">30</span></div>
+      <div class="mcell" data-l="경험"><span class="trk"><i style="width:28.6%;background:var(--f-exp)"></i></span><span class="num">20</span></div>
+      <div class="mcell edu" data-l="교육"><span class="trk"><i style="width:21.4%;background:var(--f-edu)"></i></span><span class="num">15</span></div>
+    </div>
+    <div class="mrow mitem">
+      <div class="mname">A3 개방성</div>
+      <div class="mcell" data-l="유전"><span class="trk"><i style="width:57.1%;background:var(--f-gene)"></i></span><span class="num">40</span></div>
+      <div class="mcell" data-l="성장기"><span class="trk"><i style="width:42.9%;background:var(--f-raise)"></i></span><span class="num">30</span></div>
+      <div class="mcell" data-l="경험"><span class="trk"><i style="width:21.4%;background:var(--f-exp)"></i></span><span class="num">15</span></div>
+      <div class="mcell edu" data-l="교육"><span class="trk"><i style="width:21.4%;background:var(--f-edu)"></i></span><span class="num">15</span></div>
+    </div>
+    <div class="mrow mitem">
+      <div class="mname">A4 자기인식·성찰</div>
+      <div class="mcell" data-l="유전"><span class="trk"><i style="width:35.7%;background:var(--f-gene)"></i></span><span class="num">25</span></div>
+      <div class="mcell" data-l="성장기"><span class="trk"><i style="width:35.7%;background:var(--f-raise)"></i></span><span class="num">25</span></div>
+      <div class="mcell" data-l="경험"><span class="trk"><i style="width:28.6%;background:var(--f-exp)"></i></span><span class="num">20</span></div>
+      <div class="mcell edu" data-l="교육"><span class="trk"><i style="width:42.9%;background:var(--f-edu)"></i></span><span class="num">30</span></div>
+    </div>
+    <div class="mrow mitem">
+      <div class="mname">A5 정서안정·회복탄력</div>
+      <div class="mcell" data-l="유전"><span class="trk"><i style="width:71.4%;background:var(--f-gene)"></i></span><span class="num">50</span></div>
+      <div class="mcell" data-l="성장기"><span class="trk"><i style="width:35.7%;background:var(--f-raise)"></i></span><span class="num">25</span></div>
+      <div class="mcell" data-l="경험"><span class="trk"><i style="width:21.4%;background:var(--f-exp)"></i></span><span class="num">15</span></div>
+      <div class="mcell edu" data-l="교육"><span class="trk"><i style="width:14.3%;background:var(--f-edu)"></i></span><span class="num">10</span></div>
+    </div>
+    <div class="mrow"><div class="mgrp">C · 인지·심리 이상현상 — 스트레스 반응과 왜곡</div></div>
+    <div class="mrow mitem">
+      <div class="mname">C1 확증편향 (Confirmation Bias)<em>초기 판단 고수, 반대 정보 무시</em></div>
+      <div class="mcell" data-l="유전"><span class="trk"><i style="width:42.9%;background:var(--f-gene)"></i></span><span class="num">30</span></div>
+      <div class="mcell" data-l="성장기"><span class="trk"><i style="width:28.6%;background:var(--f-raise)"></i></span><span class="num">20</span></div>
+      <div class="mcell" data-l="경험"><span class="trk"><i style="width:57.1%;background:var(--f-exp)"></i></span><span class="num">40</span></div>
+      <div class="mcell edu" data-l="교육"><span class="trk"><i style="width:42.9%;background:var(--f-edu)"></i></span><span class="num">30</span></div>
+    </div>
+    <div class="mrow mitem">
+      <div class="mname">C2 터널시야 (Tunnel Vision)<em>지각 협착, 특정 과업 몰입 및 주변 인지 상실</em></div>
+      <div class="mcell" data-l="유전"><span class="trk"><i style="width:64.3%;background:var(--f-gene)"></i></span><span class="num">45</span></div>
+      <div class="mcell" data-l="성장기"><span class="trk"><i style="width:14.3%;background:var(--f-raise)"></i></span><span class="num">10</span></div>
+      <div class="mcell" data-l="경험"><span class="trk"><i style="width:42.9%;background:var(--f-exp)"></i></span><span class="num">30</span></div>
+      <div class="mcell edu" data-l="교육"><span class="trk"><i style="width:28.6%;background:var(--f-edu)"></i></span><span class="num">20</span></div>
+    </div>
+    <div class="mrow mitem">
+      <div class="mname">C3 심리적 이상현상 (정서 왜곡)<em>공황, 과각성, 정상화 편향(Normalcy Bias)</em></div>
+      <div class="mcell" data-l="유전"><span class="trk"><i style="width:71.4%;background:var(--f-gene)"></i></span><span class="num">50</span></div>
+      <div class="mcell" data-l="성장기"><span class="trk"><i style="width:28.6%;background:var(--f-raise)"></i></span><span class="num">20</span></div>
+      <div class="mcell" data-l="경험"><span class="trk"><i style="width:28.6%;background:var(--f-exp)"></i></span><span class="num">20</span></div>
+      <div class="mcell edu" data-l="교육"><span class="trk"><i style="width:21.4%;background:var(--f-edu)"></i></span><span class="num">15</span></div>
+    </div>
+  </div>
+  <div class="mscale"><span>막대 길이는 네 요인 중 최대값(70)을 기준으로 정규화 · 단위 %</span><span>가로: 한 요소의 형성 경로 | 세로: 같은 요인의 요소 간 비교</span></div>
+
+  <h3>Ⅲ-2. 요인별 집중도 — 어떤 요소가 어떤 요인의 지배를 받는가</h3>
+  <p>앞의 매트릭스를 요인 기준으로 뒤집어 보면, 네 요인이 각각 <strong>서로 겹치지 않는 역량군을 담당</strong>하고 있음이 드러난다. 각 패널은 해당 요인의 기여도가 높은 순으로 상위 항목을 표시한 것이다.</p>
+  <div class="panels">
+    <div class="panel g">
+      <h4>유전·기질</h4>
+      <p class="cap">타고난 반응성과 성격 기질</p>
+      <div class="plist">
+        <div class="pline"><span class="lb"><b>C3</b> 심리적 이상현상</span><span class="ptrk"><i style="width:100%;background:var(--f-gene)"></i></span><span class="pv">50</span></div>
+        <div class="pline"><span class="lb"><b>A5</b> 정서안정·회복탄력</span><span class="ptrk"><i style="width:100%;background:var(--f-gene)"></i></span><span class="pv">50</span></div>
+        <div class="pline"><span class="lb"><b>C2</b> 터널시야</span><span class="ptrk"><i style="width:90%;background:var(--f-gene)"></i></span><span class="pv">45</span></div>
+        <div class="pline"><span class="lb"><b>S7</b> 압박하 수행 유지</span><span class="ptrk"><i style="width:90%;background:var(--f-gene)"></i></span><span class="pv">45</span></div>
+        <div class="pline"><span class="lb"><b>A3</b> 개방성</span><span class="ptrk"><i style="width:80%;background:var(--f-gene)"></i></span><span class="pv">40</span></div>
+      </div>
+      <p class="rest">영향 최소 — K1 5 · S1 5 · S2 10</p>
+      <p class="read"><b>인지 왜곡(C2, C3)은 기질적 스트레스 반응(S7, A5)과 강하게 결합</b>된다. 교육만으로 제거하기 어려운 생리적 반응이며, <b>D등급 전량과 일치</b>한다.</p>
+    </div>
+    <div class="panel r">
+      <h4>성장기 훈육</h4>
+      <p class="cap">규범 내면화와 가치 형성</p>
+      <div class="plist">
+        <div class="pline"><span class="lb"><b>A1</b> 안전 최우선 가치</span><span class="ptrk"><i style="width:100%;background:var(--f-raise)"></i></span><span class="pv">35</span></div>
+        <div class="pline"><span class="lb"><b>A2</b> 책임 수용·결단</span><span class="ptrk"><i style="width:85.7%;background:var(--f-raise)"></i></span><span class="pv">30</span></div>
+        <div class="pline"><span class="lb"><b>A3</b> 개방성</span><span class="ptrk"><i style="width:85.7%;background:var(--f-raise)"></i></span><span class="pv">30</span></div>
+        <div class="pline"><span class="lb"><b>S6</b> 브리핑·대외 소통</span><span class="ptrk"><i style="width:71.4%;background:var(--f-raise)"></i></span><span class="pv">25</span></div>
+        <div class="pline"><span class="lb"><b>A4</b> 자기인식·성찰</span><span class="ptrk"><i style="width:71.4%;background:var(--f-raise)"></i></span><span class="pv">25</span></div>
+      </div>
+      <p class="rest">영향 최소 — K1 5 · K2 5 · K3 5 · S1 5</p>
+      <p class="read"><b>안전문화는 강의가 아니라 규범 노출로 형성</b>된다. 조직이 실제로 무엇을 포상하고 처벌하는지가 교육내용보다 강하게 작용하는 유일한 영역이다.</p>
+    </div>
+    <div class="panel x">
+      <h4>현장경험</h4>
+      <p class="cap">누적 출동과 실패 경험</p>
+      <div class="plist">
+        <div class="pline"><span class="lb"><b>K3</b> 상황패턴 지식</span><span class="ptrk"><i style="width:100%;background:var(--f-exp)"></i></span><span class="pv">55</span></div>
+        <div class="pline"><span class="lb"><b>C1</b> 확증편향</span><span class="ptrk"><i style="width:72.7%;background:var(--f-exp)"></i></span><span class="pv">40</span></div>
+        <div class="pline"><span class="lb"><b>S4</b> 의사결정</span><span class="ptrk"><i style="width:72.7%;background:var(--f-exp)"></i></span><span class="pv">40</span></div>
+        <div class="pline"><span class="lb"><b>S5</b> 자원운용·통솔</span><span class="ptrk"><i style="width:72.7%;background:var(--f-exp)"></i></span><span class="pv">40</span></div>
+        <div class="pline"><span class="lb"><b>K2</b> 전술·공학 지식</span><span class="ptrk"><i style="width:54.5%;background:var(--f-exp)"></i></span><span class="pv">30</span></div>
+      </div>
+      <p class="rest">영향 최소 — A2 20 · A4 20 · A3 15 · A5 15</p>
+      <p class="read"><b>확증편향(C1)은 역설적으로 경험이 쌓일수록 강화될 수 있다.</b> 과거의 성공 경험이 앵커(Anchor)로 작용하기 때문이다. <b>B등급이며 시뮬레이션이 대체할 수 있는 유일한 영역</b>이다.</p>
+    </div>
+    <div class="panel e">
+      <h4>교육훈련</h4>
+      <p class="cap">인증교육·시뮬레이션·보수교육</p>
+      <div class="plist">
+        <div class="pline"><span class="lb"><b>K1</b> 법령·제도 지식</span><span class="ptrk"><i style="width:100%;background:var(--f-edu)"></i></span><span class="pv">70</span></div>
+        <div class="pline"><span class="lb"><b>S1</b> 지휘절차 수행</span><span class="ptrk"><i style="width:92.9%;background:var(--f-edu)"></i></span><span class="pv">65</span></div>
+        <div class="pline"><span class="lb"><b>K2</b> 전술·공학 지식</span><span class="ptrk"><i style="width:78.6%;background:var(--f-edu)"></i></span><span class="pv">55</span></div>
+        <div class="pline"><span class="lb"><b>S2</b> 무선통신·상황보고</span><span class="ptrk"><i style="width:71.4%;background:var(--f-edu)"></i></span><span class="pv">50</span></div>
+        <div class="pline"><span class="lb"><b>K4</b> 편향 메타지식</span><span class="ptrk"><i style="width:57.1%;background:var(--f-edu)"></i></span><span class="pv">40</span></div>
+      </div>
+      <p class="rest">영향 최소 — C3 15 · S7 15 · A2 15 · A3 15 · A5 10</p>
+      <p class="read">명시적 지식과 정형 절차에 압도적으로 집중된다. 상위 4개는 <b>A등급으로, 미달 시 전적으로 교육기관 책임</b>이다. C3·S7·A5 등 기질 지배 요소에 교육시수를 투입하는 것은 낭비다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 신설 Ⅳ — 인지·심리 이상현상 심층 분석 -->
+<section>
+  <div class="sec-head"><span class="sec-num">Ⅳ</span><h2>인지·심리 이상현상 심층 분석 및 교육 개입 전략</h2></div>
+  <p>현장지휘 실패의 상당수는 몰라서 생기지 않는다. 알고 있어도 극도의 압박 속에서 인지가 뒤틀린다. 이 뒤틀림은 타고난 생리적 스트레스 반응과 쌓인 경험이 함께 만들어 내므로, 지식을 더 넣는 방식의 교육으로는 잡히지 않는다. Ⅲ장 매트릭스에 넣은 C1~C3 세 요소를 여기서 자세히 본다.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:14%">현상</th>
+        <th style="width:26%">어떻게 생기는가</th>
+        <th style="width:12%">지배 요인</th>
+        <th style="width:11%">교육 가능성</th>
+        <th>지휘교수의 개입</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>C2 터널시야</b><br><span class="note">지각의 협착</span></td>
+        <td>스트레스 호르몬이 분비되면 몸이 생존 반응으로 들어간다. 심박이 일정 수준을 넘어서면 뇌는 생존에 직결된다고 판단한 한 가지 과업에만 시각과 청각을 고정한다. <b>훈련이 모자라서가 아니라 몸이 정상적으로 반응한 결과다.</b></td>
+        <td>유전·기질 45<br><span class="note">16요소 중 최고 수준</span></td>
+        <td><b>낮음 20%</b><br><span class="note">생리 반응 자체는 막을 수 없다</span></td>
+        <td>없애려 들지 말고 <b>알아차리고 끊는</b> 훈련을 시킨다. ① 훈련 중 몰입해 있을 때 잠깐 멈춰 세우고 사방 상황을 말로 보고하게 한다. ② "상황 변경" 같은 신호어를 정해 두고, 그 말이 들리면 반사적으로 고개를 들도록 습관을 들인다.</td>
+      </tr>
+      <tr>
+        <td><b>C1 확증편향</b><br><span class="note">정보의 선택적 수용</span></td>
+        <td>불확실하고 시간에 쫓기면 뇌는 부담을 줄이려고 가장 익숙한 패턴을 초기 짐작으로 삼는다. 그 뒤로는 짐작에 맞는 정보만 받아들이고 어긋나는 정보는 예외로 넘긴다. <b>경험이 많을수록 자기 직관을 믿어 더 잘 빠진다.</b></td>
+        <td>현장경험 40<br><span class="note">경험이 쌓일수록 강해짐</span></td>
+        <td><b>보통 30%</b><br><span class="note">자기 사고를 들여다보는 훈련으로 일부 완화</span></td>
+        <td>① 훈련 중 교수가 처음 판단과 어긋나는 단서를 계속 던지고, 언제 짐작을 고치는지 본다. ② "내가 놓치고 있는 최악의 시나리오는 무엇인가"를 판단 순서에 아예 끼워 넣는다.</td>
+      </tr>
+      <tr>
+        <td><b>C3 심리적 이상현상</b><br><span class="note">과각성·정상화 편향</span></td>
+        <td>예상을 넘어 상황이 급격히 나빠지면 처리 용량을 넘어서 공황에 빠지거나, 반대로 위협을 축소해 읽는다. 두 반응 모두 타고난 정서 안정성에 크게 좌우된다.</td>
+        <td>유전·기질 50<br><span class="note">16요소 중 최고</span></td>
+        <td><b>매우 낮음 15%</b><br><span class="note">기질적 한계선은 단기 교육으로 못 올린다</span></td>
+        <td>① 훈련의 압박 강도를 회차마다 조금씩 높여, 한계선을 넘은 상태에서도 A등급 절차만은 몸에서 나오게 만든다. ② 개인이 혼자 버티게 두지 말고, 과부하 조짐이 보이면 지휘보조요원이 곧바로 정보를 추려 보고하도록 편성한다.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="note">세 현상은 교육 가능성이 15~30%로 낮지만 <strong>등급은 서로 다르다.</strong> Ⅴ장 기준으로 C1 확증편향은 <strong>B등급</strong>, C2 터널시야는 <strong>C등급</strong>, C3 과각성·정상화편향은 <strong>D등급</strong>에 놓인다. 갈린 이유는 뿌리가 다르기 때문이다. C1만 뿌리가 경험이라 <strong>시뮬레이션이 대신 겪게 해 줄 수 있는 유일한 인지 왜곡</strong>이고, 나머지 둘은 기질에서 오므로 없애려 들지 말고 끊어 주거나 조직이 대신 받쳐야 한다. 교육 실행으로 옮기는 방법은 Ⅹ-7과 Ⅹ-8에서 다룬다.</p>
+</section>
+
+<!-- Ⅴ -->
+<section>
+  <div class="sec-head"><span class="sec-num">Ⅴ</span><h2>교육반응성 4등급 분류</h2></div>
+
+  <p>Ⅲ장의 기여도와 Ⅳ장의 인지 왜곡을 <strong>교육훈련 기여도 하나로 줄 세우면</strong> 네 무리로 갈린다. 여기서 A부터 D는 <strong>잘하고 못하고를 매긴 성적이 아니다.</strong> 가르쳐서 얼마나 바뀌는가의 순서이고, 뒤집어 보면 <strong>그 역량을 주로 무엇이 만들었는가</strong>의 순서다. Ⅲ-2에서 확인한 지배요인 네 갈래가 그대로 등급이 된다.</p>
+
+  <div class="tiers">
+    <div class="tier a">
+      <div class="grade">A등급 · 교육형</div>
+      <h4>교육훈련이 만든다 <span style="font-weight:400;color:var(--ink-3);font-size:13px">교육 기여 50% 이상</span></h4>
+      <p class="items">K1 법령·제도 지식 · K2 전술·공학 지식 · S1 지휘절차 수행 · S2 무선통신·상황보고</p>
+      <p class="act"><b>개입수단</b> — 표준화된 강의와 반복 훈련. 미달은 <b>교육기관 책임</b>.</p>
+    </div>
+    <div class="tier b">
+      <div class="grade">B등급 · 경험형</div>
+      <h4>현장경험이 만들되 훈련이 대신할 수 있다 <span style="font-weight:400;color:var(--ink-3);font-size:13px">교육 기여 30~49%</span></h4>
+      <p class="items">K3 상황패턴 · K4 편향 메타지식 · S3 상황인식 · S4 의사결정 · S5 자원운용 · S6 브리핑 · A4 자기인식 · <b>C1 확증편향(완화)</b></p>
+      <p class="act"><b>개입수단</b> — 시뮬레이션 기반 <b>대리경험 축적 및 메타인지 훈련</b>. 집합교육 시수 집중 투입.</p>
+    </div>
+    <div class="tier c">
+      <div class="grade">C등급 · 문화형</div>
+      <h4>성장과정과 조직문화가 만든다 <span style="font-weight:400;color:var(--ink-3);font-size:13px">교육 기여 20~29%</span></h4>
+      <p class="items">A1 안전 최우선 가치 · <b>C2 터널시야(인지)</b></p>
+      <p class="act"><b>개입수단</b> — 사례 직면, 조직 포상·처벌 기준, 전술적 일시정지를 몸에 붙이는 훈련.</p>
+    </div>
+    <div class="tier d">
+      <div class="grade">D등급 · 기질형</div>
+      <h4>타고난 기질이 만든다. 교육의 대상이 아니다 <span style="font-weight:400;color:var(--ink-3);font-size:13px">교육 기여 20% 미만</span></h4>
+      <p class="items">S7 압박 수행 · A2 결단 · A3 개방성 · A5 정서안정 · <b>C3 심리적 이상현상</b></p>
+      <p class="act"><b>개입수단</b> — ① 선발·보직관리 ② 절차·지휘보조요원으로 조직이 인지 부하 흡수 ③ 평가결과서 환류.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Ⅵ -->
+<section>
+  <div class="sec-head"><span class="sec-num">Ⅵ</span><h2>혈액형별 성향과 현장지휘 역량 연관성</h2></div>
+  <p class="ban" style="margin-top:0"><b>본 장의 취급.</b> 혈액형과 성격의 연관은 과학적으로 지지되지 않는다. 이 장은 통념을 지휘 역량 프레임에 대입해 본 <b>내부 사고 실험</b>이며, 교육·평가·배치의 근거로 쓸 수 없다. 사람을 유형으로 나누려는 문제의식 자체는 <b>Ⅹ-7</b>에서 이어받되, 나누는 근거를 검사가 아니라 시뮬레이션 관찰에 둔다.</p>
+  <div class="disclaimer">
+    ⚠ <b>면책 고지.</b> 혈액형 성격설은 과학적 근거가 없는 유사과학이다. 아래 분석은 동아시아 조직문화에서 통용되는 통념적 성향 특성을 지휘 역량 프레임에 대입한 <b>참고용 서술</b>이며, 선발·평가·보직 결정의 근거로 사용해서는 안 된다.
+  </div>
+  <div class="bt-grid">
+    <!-- A형 -->
+    <div class="type-panel bt-a">
+      <div class="tp-badge">A형</div>
+      <div class="tp-name"><b>신중한 완벽주의자</b>꼼꼼·규칙 중시·책임감</div>
+      <div class="tp-tags">
+        <span class="tag-str">K1 법령지식 ↑</span>
+        <span class="tag-str">S1 절차수행 ↑</span>
+        <span class="tag-wk">A2 결단 ↓</span>
+        <span class="tag-wk">S7 압박수행 ↓</span>
+      </div>
+      <div class="tp-list">
+        <div class="tp-row"><span class="lb"><b>K1</b> 법령·제도 지식</span><span class="tp-bar"><i style="width:88%;background:var(--bt-a)"></i></span><span class="pv">88</span></div>
+        <div class="tp-row"><span class="lb"><b>S1</b> 지휘절차 수행</span><span class="tp-bar"><i style="width:85%;background:var(--bt-a)"></i></span><span class="pv">85</span></div>
+        <div class="tp-row"><span class="lb"><b>A2</b> 책임 수용·결단</span><span class="tp-bar"><i style="width:48%;background:#ddd)"></i></span><span class="pv" style="color:var(--f-gene)">48</span></div>
+        <div class="tp-row"><span class="lb"><b>S7</b> 압박하 수행 유지</span><span class="tp-bar"><i style="width:42%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">42</span></div>
+      </div>
+      <p class="tp-read">절차 준수 탁월. 위기 시 결단 지연 경향. 의사결정 데드라인 훈련 필요.</p>
+    </div>
+    <!-- B형 -->
+    <div class="type-panel bt-b">
+      <div class="tp-badge">B형</div>
+      <div class="tp-name"><b>직관적 자유주의자</b>유연·창의·즉흥적</div>
+      <div class="tp-tags">
+        <span class="tag-str">S3 상황인식 ↑</span>
+        <span class="tag-str">S4 의사결정 ↑</span>
+        <span class="tag-wk">K1 법령지식 ↓</span>
+        <span class="tag-wk">S1 절차수행 ↓</span>
+      </div>
+      <div class="tp-list">
+        <div class="tp-row"><span class="lb"><b>S3</b> 상황인식</span><span class="tp-bar"><i style="width:85%;background:var(--bt-b)"></i></span><span class="pv">85</span></div>
+        <div class="tp-row"><span class="lb"><b>S4</b> 의사결정</span><span class="tp-bar"><i style="width:82%;background:var(--bt-b)"></i></span><span class="pv">82</span></div>
+        <div class="tp-row"><span class="lb"><b>K1</b> 법령·제도 지식</span><span class="tp-bar"><i style="width:45%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">45</span></div>
+        <div class="tp-row"><span class="lb"><b>S1</b> 지휘절차 수행</span><span class="tp-bar"><i style="width:40%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">40</span></div>
+      </div>
+      <p class="tp-read">상황 적응 강점. 정형 절차 무시 경향. 체크리스트 강제 적용 필요.</p>
+    </div>
+    <!-- O형 -->
+    <div class="type-panel bt-o">
+      <div class="tp-badge">O형</div>
+      <div class="tp-name"><b>적극적 리더형</b>결단력·추진력·소통</div>
+      <div class="tp-tags">
+        <span class="tag-str">A2 결단 ↑</span>
+        <span class="tag-str">S6 소통 ↑</span>
+        <span class="tag-wk">K4 편향인식 ↓</span>
+        <span class="tag-wk">A4 자기성찰 ↓</span>
+      </div>
+      <div class="tp-list">
+        <div class="tp-row"><span class="lb"><b>A2</b> 책임 수용·결단</span><span class="tp-bar"><i style="width:90%;background:var(--bt-o)"></i></span><span class="pv">90</span></div>
+        <div class="tp-row"><span class="lb"><b>S6</b> 브리핑·소통</span><span class="tp-bar"><i style="width:86%;background:var(--bt-o)"></i></span><span class="pv">86</span></div>
+        <div class="tp-row"><span class="lb"><b>K4</b> 편향 메타지식</span><span class="tp-bar"><i style="width:50%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">50</span></div>
+        <div class="tp-row"><span class="lb"><b>A4</b> 자기인식·성찰</span><span class="tp-bar"><i style="width:48%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">48</span></div>
+      </div>
+      <p class="tp-read">결단력 강점. <b>과신에 의한 확증편향(C1)</b> 취약. 사후검토(AAR) 의무화.</p>
+    </div>
+    <!-- AB형 -->
+    <div class="type-panel bt-ab">
+      <div class="tp-badge">AB형</div>
+      <div class="tp-name"><b>합리적 분석가</b>냉정·이중적·체계적</div>
+      <div class="tp-tags">
+        <span class="tag-str">K2 전술지식 ↑</span>
+        <span class="tag-str">S7 압박수행 ↑</span>
+        <span class="tag-wk">S6 대외소통 ↓</span>
+        <span class="tag-wk">A1 안전가치 ↓</span>
+      </div>
+      <div class="tp-list">
+        <div class="tp-row"><span class="lb"><b>K2</b> 전술·공학 지식</span><span class="tp-bar"><i style="width:88%;background:var(--bt-ab)"></i></span><span class="pv">88</span></div>
+        <div class="tp-row"><span class="lb"><b>S7</b> 압박하 수행 유지</span><span class="tp-bar"><i style="width:84%;background:var(--bt-ab)"></i></span><span class="pv">84</span></div>
+        <div class="tp-row"><span class="lb"><b>S6</b> 브리핑·소통</span><span class="tp-bar"><i style="width:46%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">46</span></div>
+        <div class="tp-row"><span class="lb"><b>A1</b> 안전 최우선 가치</span><span class="tp-bar"><i style="width:52%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">52</span></div>
+      </div>
+      <p class="tp-read">냉정한 분석력 강점. 대원 공감 부족. 정서 관리 참모 배치 필요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Ⅶ -->
+<section>
+  <div class="sec-head"><span class="sec-num">Ⅶ</span><h2>MBTI 유형별 성향과 현장지휘 역량 연관성</h2></div>
+  <div class="disclaimer">
+    ⚠ MBTI는 직무 수행 능력을 직접 예측하지 않는다. 아래 분석은 유형별 인지·행동 경향을 지휘 역량 프레임에 대입한 <b>교육설계 참고용</b>이다.
+  </div>
+
+  <div class="mb-group-title analyst">분석가 그룹 (Analysts) — NT · 논리적·전략적·독립적</div>
+  <div class="mb-grid">
+    <div class="type-panel mb-analyst">
+      <div class="tp-badge">INTJ</div>
+      <div class="tp-name"><b>전략가</b>장기 비전·체계적·독립적</div>
+      <div class="tp-tags"><span class="tag-str">K2 전술지식 ↑</span><span class="tag-wk">S6 소통 ↓</span></div>
+      <div class="tp-list">
+        <div class="tp-row"><span class="lb"><b>K2</b> 전술·공학</span><span class="tp-bar"><i style="width:92%;background:var(--mb-analyst)"></i></span><span class="pv">92</span></div>
+        <div class="tp-row"><span class="lb"><b>S6</b> 소통</span><span class="tp-bar"><i style="width:45%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">45</span></div>
+      </div>
+      <p class="tp-read">전술 분석 탁월. 소통 보완 위해 지휘보조요원 활용 권장.</p>
+    </div>
+    <div class="type-panel mb-analyst">
+      <div class="tp-badge">INTP</div>
+      <div class="tp-name"><b>논리학자</b>분석적·개방적·과도한 사색</div>
+      <div class="tp-tags"><span class="tag-str">S3 상황인식 ↑</span><span class="tag-wk">A2 결단 ↓</span></div>
+      <div class="tp-list">
+        <div class="tp-row"><span class="lb"><b>S3</b> 상황인식</span><span class="tp-bar"><i style="width:88%;background:var(--mb-analyst)"></i></span><span class="pv">88</span></div>
+        <div class="tp-row"><span class="lb"><b>A2</b> 결단</span><span class="tp-bar"><i style="width:42%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">42</span></div>
+      </div>
+      <p class="tp-read">분석력 탁월. <b>결단 지연(Analysis Paralysis)</b> 취약. 결단 데드라인 훈련 필수.</p>
+    </div>
+    <div class="type-panel mb-analyst">
+      <div class="tp-badge">ENTJ</div>
+      <div class="tp-name"><b>통솔자</b>지휘형·결단력·추진력</div>
+      <div class="tp-tags"><span class="tag-str">A2 결단 ↑</span><span class="tag-wk">A3 개방성 ↓</span></div>
+      <div class="tp-list">
+        <div class="tp-row"><span class="lb"><b>A2</b> 결단</span><span class="tp-bar"><i style="width:95%;background:var(--mb-analyst)"></i></span><span class="pv">95</span></div>
+        <div class="tp-row"><span class="lb"><b>A3</b> 개방성</span><span class="tp-bar"><i style="width:50%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">50</span></div>
+      </div>
+      <p class="tp-read">현장지휘관 최적 성향. <b>확증편향(C1)</b> 및 독단성 보완 위해 이견 청취 훈련 필요.</p>
+    </div>
+    <div class="type-panel mb-analyst">
+      <div class="tp-badge">ENTP</div>
+      <div class="tp-name"><b>변론가</b>창의·논쟁적·유연</div>
+      <div class="tp-tags"><span class="tag-str">K3 패턴지식 ↑</span><span class="tag-wk">S1 절차 ↓</span></div>
+      <div class="tp-list">
+        <div class="tp-row"><span class="lb"><b>K3</b> 패턴지식</span><span class="tp-bar"><i style="width:85%;background:var(--mb-analyst)"></i></span><span class="pv">85</span></div>
+        <div class="tp-row"><span class="lb"><b>S1</b> 절차수행</span><span class="tp-bar"><i style="width:42%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">42</span></div>
+      </div>
+      <p class="tp-read">창의적 대응 강점. 절차 무시 경향. 체크리스트 강제 필요.</p>
+    </div>
+  </div>
+
+  <div class="mb-group-title diplomat">외교관 그룹 (Diplomats) — NF · 공감·가치중심·협력적</div>
+  <div class="mb-grid">
+    <div class="type-panel mb-diplomat">
+      <div class="tp-badge">INFJ</div>
+      <div class="tp-name"><b>옹호자</b>통찰·공감·원칙주의</div>
+      <div class="tp-tags"><span class="tag-str">A1 안전가치 ↑</span><span class="tag-wk">A2 결단 ↓</span></div>
+      <div class="tp-list">
+        <div class="tp-row"><span class="lb"><b>A1</b> 안전가치</span><span class="tp-bar"><i style="width:90%;background:var(--mb-diplomat)"></i></span><span class="pv">90</span></div>
+        <div class="tp-row"><span class="lb"><b>A2</b> 결단</span><span class="tp-bar"><i style="width:50%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">50</span></div>
+      </div>
+      <p class="tp-read">안전가치 강점. 결단 회피 경향. 결단 시뮬레이션 반복 필요.</p>
+    </div>
+    <div class="type-panel mb-diplomat">
+      <div class="tp-badge">INFP</div>
+      <div class="tp-name"><b>중재자</b>이상주의·공감·내성적</div>
+      <div class="tp-tags"><span class="tag-str">A4 자기성찰 ↑</span><span class="tag-wk">S7 압박수행 ↓</span></div>
+      <div class="tp-list">
+        <div class="tp-row"><span class="lb"><b>A4</b> 자기성찰</span><span class="tp-bar"><i style="width:82%;background:var(--mb-diplomat)"></i></span><span class="pv">82</span></div>
+        <div class="tp-row"><span class="lb"><b>S7</b> 압박수행</span><span class="tp-bar"><i style="width:40%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">40</span></div>
+      </div>
+      <p class="tp-read"><b>심리적 이상현상(C3) 및 터널시야(C2)</b> 취약. 지휘보조요원으로 인지부하 분산 필수.</p>
+    </div>
+    <div class="type-panel mb-diplomat">
+      <div class="tp-badge">ENFJ</div>
+      <div class="tp-name"><b>선도자</b>카리스마·공감·팀 지향</div>
+      <div class="tp-tags"><span class="tag-str">S6 소통 ↑</span><span class="tag-wk">K4 편향인식 ↓</span></div>
+      <div class="tp-list">
+        <div class="tp-row"><span class="lb"><b>S6</b> 소통</span><span class="tp-bar"><i style="width:92%;background:var(--mb-diplomat)"></i></span><span class="pv">92</span></div>
+        <div class="tp-row"><span class="lb"><b>K4</b> 편향인식</span><span class="tp-bar"><i style="width:52%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">52</span></div>
+      </div>
+      <p class="tp-read">팀 소통 강점. 집단사고 편향 우려. 이견 수용 프로토콜 훈련.</p>
+    </div>
+    <div class="type-panel mb-diplomat">
+      <div class="tp-badge">ENFP</div>
+      <div class="tp-name"><b>활동가</b>열정·창의·즉흥적</div>
+      <div class="tp-tags"><span class="tag-str">A3 개방성 ↑</span><span class="tag-wk">S1 절차 ↓</span></div>
+      <div class="tp-list">
+        <div class="tp-row"><span class="lb"><b>A3</b> 개방성</span><span class="tp-bar"><i style="width:88%;background:var(--mb-diplomat)"></i></span><span class="pv">88</span></div>
+        <div class="tp-row"><span class="lb"><b>S1</b> 절차수행</span><span class="tp-bar"><i style="width:44%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">44</span></div>
+      </div>
+      <p class="tp-read">개방성 강점. 절차 준수 취약. 사이버교육 반복 및 체크리스트 강제.</p>
+    </div>
+  </div>
+
+  <div class="mb-group-title sentinel">수호자 그룹 (Sentinels) — SJ · 책임감·규칙·안정 지향</div>
+  <div class="mb-grid">
+    <div class="type-panel mb-sentinel">
+      <div class="tp-badge">ISTJ</div>
+      <div class="tp-name"><b>현실주의자</b>신뢰·규칙·책임</div>
+      <div class="tp-tags"><span class="tag-str">K1 법령 ↑</span><span class="tag-wk">A3 개방성 ↓</span></div>
+      <div class="tp-list">
+        <div class="tp-row"><span class="lb"><b>K1</b> 법령지식</span><span class="tp-bar"><i style="width:95%;background:var(--mb-sentinel)"></i></span><span class="pv">95</span></div>
+        <div class="tp-row"><span class="lb"><b>A3</b> 개방성</span><span class="tp-bar"><i style="width:45%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">45</span></div>
+      </div>
+      <p class="tp-read">절차 준수 최강점. <b>확증편향(C1)</b>에 의한 유연성 부족 우려. 비정형 시나리오 훈련 필요.</p>
+    </div>
+    <div class="type-panel mb-sentinel">
+      <div class="tp-badge">ISFJ</div>
+      <div class="tp-name"><b>수호자</b>헌신·배려·안정 추구</div>
+      <div class="tp-tags"><span class="tag-str">A1 안전가치 ↑</span><span class="tag-wk">S7 압박수행 ↓</span></div>
+      <div class="tp-list">
+        <div class="tp-row"><span class="lb"><b>A1</b> 안전가치</span><span class="tp-bar"><i style="width:92%;background:var(--mb-sentinel)"></i></span><span class="pv">92</span></div>
+        <div class="tp-row"><span class="lb"><b>S7</b> 압박수행</span><span class="tp-bar"><i style="width:44%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">44</span></div>
+      </div>
+      <p class="tp-read">안전가치 강점. 압박 시 <b>터널시야(C2)</b> 취약. 결단 데드라인 및 지휘보조요원 필수.</p>
+    </div>
+    <div class="type-panel mb-sentinel">
+      <div class="tp-badge">ESTJ</div>
+      <div class="tp-name"><b>경영자</b>조직력·규칙·실행력</div>
+      <div class="tp-tags"><span class="tag-str">S5 통솔 ↑</span><span class="tag-wk">A3 개방성 ↓</span></div>
+      <div class="tp-list">
+        <div class="tp-row"><span class="lb"><b>S5</b> 통솔</span><span class="tp-bar"><i style="width:95%;background:var(--mb-sentinel)"></i></span><span class="pv">95</span></div>
+        <div class="tp-row"><span class="lb"><b>A3</b> 개방성</span><span class="tp-bar"><i style="width:50%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">50</span></div>
+      </div>
+      <p class="tp-read">현장지휘관 최적 유형. 이견 수용 보완 시 가장 우수한 성과 기대.</p>
+    </div>
+    <div class="type-panel mb-sentinel">
+      <div class="tp-badge">ESFJ</div>
+      <div class="tp-name"><b>집정관</b>배려·협력·규칙 준수</div>
+      <div class="tp-tags"><span class="tag-str">S6 소통 ↑</span><span class="tag-wk">K4 편향인식 ↓</span></div>
+      <div class="tp-list">
+        <div class="tp-row"><span class="lb"><b>S6</b> 소통</span><span class="tp-bar"><i style="width:90%;background:var(--mb-sentinel)"></i></span><span class="pv">90</span></div>
+        <div class="tp-row"><span class="lb"><b>K4</b> 편향인식</span><span class="tp-bar"><i style="width:48%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">48</span></div>
+      </div>
+      <p class="tp-read">소통 강점. 편향 인식 취약. 편향 메타지식 교육 강화.</p>
+    </div>
+  </div>
+
+  <div class="mb-group-title explorer">탐험가 그룹 (Explorers) — SP · 실용적·즉흥적·행동 지향</div>
+  <div class="mb-grid">
+    <div class="type-panel mb-explorer">
+      <div class="tp-badge">ISTP</div>
+      <div class="tp-name"><b>장인</b>실용·냉정·위기 대응</div>
+      <div class="tp-tags"><span class="tag-str">S7 압박수행 ↑</span><span class="tag-wk">S6 소통 ↓</span></div>
+      <div class="tp-list">
+        <div class="tp-row"><span class="lb"><b>S7</b> 압박수행</span><span class="tp-bar"><i style="width:92%;background:var(--mb-explorer)"></i></span><span class="pv">92</span></div>
+        <div class="tp-row"><span class="lb"><b>S6</b> 소통</span><span class="tp-bar"><i style="width:48%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">48</span></div>
+      </div>
+      <p class="tp-read">위기 대응 탁월. 대외 소통 취약. 정형화된 보고서식 훈련.</p>
+    </div>
+    <div class="type-panel mb-explorer">
+      <div class="tp-badge">ISFP</div>
+      <div class="tp-name"><b>모험가</b>유연·공감·현재 집중</div>
+      <div class="tp-tags"><span class="tag-str">A1 안전가치 ↑</span><span class="tag-wk">A2 결단 ↓</span></div>
+      <div class="tp-list">
+        <div class="tp-row"><span class="lb"><b>A1</b> 안전가치</span><span class="tp-bar"><i style="width:85%;background:var(--mb-explorer)"></i></span><span class="pv">85</span></div>
+        <div class="tp-row"><span class="lb"><b>A2</b> 결단</span><span class="tp-bar"><i style="width:44%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">44</span></div>
+      </div>
+      <p class="tp-read">현장 감각 강점. 결단력 취약. 지휘보조요원 배치 및 결단 훈련.</p>
+    </div>
+    <div class="type-panel mb-explorer">
+      <div class="tp-badge">ESTP</div>
+      <div class="tp-name"><b>사업가</b>행동형·위험 감수·설득력</div>
+      <div class="tp-tags"><span class="tag-str">S7 압박수행 ↑</span><span class="tag-wk">K1 법령 ↓</span></div>
+      <div class="tp-list">
+        <div class="tp-row"><span class="lb"><b>S7</b> 압박수행</span><span class="tp-bar"><i style="width:92%;background:var(--mb-explorer)"></i></span><span class="pv">92</span></div>
+        <div class="tp-row"><span class="lb"><b>K1</b> 법령지식</span><span class="tp-bar"><i style="width:44%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">44</span></div>
+      </div>
+      <p class="tp-read">압박 수행 강점. 법령 무시 및 과신 우려. AAR 의무화.</p>
+    </div>
+    <div class="type-panel mb-explorer">
+      <div class="tp-badge">ESFP</div>
+      <div class="tp-name"><b>연예인</b>열정·즉흥·소통</div>
+      <div class="tp-tags"><span class="tag-str">S6 소통 ↑</span><span class="tag-wk">K2 전술지식 ↓</span></div>
+      <div class="tp-list">
+        <div class="tp-row"><span class="lb"><b>S6</b> 소통</span><span class="tp-bar"><i style="width:88%;background:var(--mb-explorer)"></i></span><span class="pv">88</span></div>
+        <div class="tp-row"><span class="lb"><b>K2</b> 전술지식</span><span class="tp-bar"><i style="width:48%;background:#ddd"></i></span><span class="pv" style="color:var(--f-gene)">48</span></div>
+      </div>
+      <p class="tp-read">소통 강점. 전술 지식 취약. 전술 공학 집중 교육.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 신설 Ⅷ — 혈액형·MBTI 종합 강약점 및 교육훈련 보충 역량 -->
+<section>
+  <div class="sec-head"><span class="sec-num">Ⅷ</span><h2>혈액형·MBTI 유형별 강점·약점 종합 및 교육훈련 보충 역량</h2></div>
+  <p class="lead">각 유형의 강점 역량은 현장에서 즉시 발휘될 수 있는 자원이며, 약점 역량은 <strong>교육훈련으로 보충해야 할 우선 대상</strong>이다. 아래 표는 유형별 핵심 강점·약점을 정리하고, 교육훈련으로 향상 가능한 역량(A·B등급)과 시스템으로 흡수해야 할 역량(C·D등급)을 구분한다.</p>
+
+  <h3>Ⅷ-1. 혈액형별 강점·약점 및 교육훈련 보충 역량</h3>
+  <div class="disclaimer">⚠ 혈액형 성격설은 유사과학이다. 아래는 참고용 교육설계 자료이며 선발·평가 근거로 사용 불가.</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:7%">혈액형</th>
+        <th style="width:11%">성향 요약</th>
+        <th style="width:22%">지휘 강점 역량<br><small>(현장 즉시 발휘)</small></th>
+        <th style="width:22%">지휘 약점 역량<br><small>(취약·보완 필요)</small></th>
+        <th style="width:20%">교육훈련 보충 역량<br><small>(A·B등급 — 교육 효과 있음)</small></th>
+        <th style="width:18%">시스템 흡수 역량<br><small>(C·D등급 — 교육 효과 낮음)</small></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b style="color:var(--bt-a)">A형</b></td>
+        <td>신중·완벽주의·규칙 중시</td>
+        <td>
+          <b>K1</b> 법령·제도 지식<br>
+          <b>S1</b> 지휘절차 수행<br>
+          <b>A4</b> 자기인식·성찰<br>
+          <b>A1</b> 안전 최우선 가치
+        </td>
+        <td>
+          <b>A2</b> 책임 수용·결단 ↓<br>
+          <b>S7</b> 압박하 수행 유지 ↓<br>
+          <b>C2</b> 터널시야 취약
+        </td>
+        <td>
+          <b>S4</b> 의사결정 — 시간 제한 결단 훈련<br>
+          <b>K4</b> 편향 메타지식 — 완벽 정보 대기 편향 인식<br>
+          <b>S3</b> 상황인식 — 360도 확인 루틴화
+        </td>
+        <td>
+          A2 결단 성향(D등급) → 지휘보조요원 배치<br>
+          S7 압박 수행(D등급) → 절차 자동화
+        </td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--bt-b)">B형</b></td>
+        <td>직관·유연·즉흥적</td>
+        <td>
+          <b>S3</b> 상황인식<br>
+          <b>S4</b> 의사결정<br>
+          <b>A3</b> 개방성<br>
+          <b>S7</b> 압박하 수행 유지
+        </td>
+        <td>
+          <b>K1</b> 법령·제도 지식 ↓<br>
+          <b>S1</b> 지휘절차 수행 ↓<br>
+          <b>C1</b> 확증편향(즉흥 판단 고수)
+        </td>
+        <td>
+          <b>K1</b> 법령지식 — 사이버교육 반복 이수(A등급)<br>
+          <b>S1</b> 절차수행 — 체크리스트 강제 반복(A등급)<br>
+          <b>K2</b> 전술·공학 지식 — 집합교육 집중 투입
+        </td>
+        <td>
+          A3 개방성(D등급) → 강점 유지<br>
+          S7 압박 수행 → 강점 유지
+        </td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--bt-o)">O형</b></td>
+        <td>적극·결단·추진력</td>
+        <td>
+          <b>A2</b> 책임 수용·결단<br>
+          <b>S6</b> 브리핑·대외 소통<br>
+          <b>S5</b> 자원운용·통솔<br>
+          <b>A1</b> 안전 최우선 가치
+        </td>
+        <td>
+          <b>K4</b> 편향 메타지식 ↓<br>
+          <b>A4</b> 자기인식·성찰 ↓<br>
+          <b>C1</b> 확증편향 — 과신에 의한 초기 판단 고수
+        </td>
+        <td>
+          <b>K4</b> 편향 메타지식 — 디바이애싱 훈련(B등급)<br>
+          <b>A4</b> 자기인식 — AAR 의무화(B등급)<br>
+          <b>S3</b> 상황인식 — 확증편향 차단 체크리스트
+        </td>
+        <td>
+          A2 결단(D등급) → 강점 유지<br>
+          C1 확증편향 → 메타인지 훈련으로 완화
+        </td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--bt-ab)">AB형</b></td>
+        <td>합리·분석·냉정</td>
+        <td>
+          <b>K2</b> 전술·공학 지식<br>
+          <b>S7</b> 압박하 수행 유지<br>
+          <b>K4</b> 편향 메타지식<br>
+          <b>S4</b> 의사결정
+        </td>
+        <td>
+          <b>S6</b> 브리핑·대외 소통 ↓<br>
+          <b>A1</b> 안전 최우선 가치 ↓<br>
+          <b>C3</b> 심리적 이상현상(감정 단절 시 과각성)
+        </td>
+        <td>
+          <b>S6</b> 소통 — 정형화 브리핑 서식 훈련(A등급)<br>
+          <b>A1</b> 안전가치 — 순직 사례 노출(C등급 한계 인식)<br>
+          <b>S2</b> 무선통신 — 팀원 정서 파악 보고 루틴
+        </td>
+        <td>
+          A1 안전가치(C등급) → 조직문화 노출로 보완<br>
+          S7 압박 수행 → 강점 유지
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Ⅷ-2. MBTI 유형별 강점·약점 및 교육훈련 보충 역량</h3>
+  <div class="disclaimer">⚠ MBTI는 직무 능력을 직접 예측하지 않는다. 아래는 교육설계 참고용이다.</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:6%">유형</th>
+        <th style="width:10%">성향 요약</th>
+        <th style="width:22%">지휘 강점 역량</th>
+        <th style="width:22%">지휘 약점 역량</th>
+        <th style="width:22%">교육훈련 보충 역량<br><small>(A·B등급)</small></th>
+        <th style="width:18%">시스템 흡수<br><small>(C·D등급)</small></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background:#EDE9FF">
+        <td colspan="6" style="font-family:var(--serif);font-weight:700;color:var(--mb-analyst);background:#EDE9FF">▶ 분석가 그룹 (NT) — 논리적·전략적·독립적</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--mb-analyst)">INTJ</b></td>
+        <td>전략가·장기 비전</td>
+        <td>K2 전술지식, S4 의사결정, K4 편향인식</td>
+        <td>S6 소통 ↓, S2 무선통신 ↓</td>
+        <td><b>S6</b> 브리핑 서식 훈련<br><b>S2</b> 통신 규율 반복<br><b>S5</b> 통솔범위 관리 시뮬레이션</td>
+        <td>S6 소통 성향 → 지휘보조요원 배치</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--mb-analyst)">INTP</b></td>
+        <td>논리학자·분석적</td>
+        <td>S3 상황인식, A3 개방성, K2 전술지식</td>
+        <td>A2 결단 ↓, S1 절차 ↓, C1 확증편향(분석 과잉)</td>
+        <td><b>A2</b> 결단 — 시간 제한 의사결정 훈련<br><b>S1</b> 절차 — 체크리스트 강제<br><b>K1</b> 법령 — 사이버교육 반복</td>
+        <td>A2 결단 성향(D등급) → 지휘보조요원 결단 촉구 역할</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--mb-analyst)">ENTJ</b></td>
+        <td>통솔자·결단력</td>
+        <td>A2 결단, S5 통솔, S6 소통</td>
+        <td>A3 개방성 ↓, C1 확증편향(독단)</td>
+        <td><b>K4</b> 편향 메타지식 — 디바이애싱 훈련<br><b>A4</b> 자기인식 — AAR 의무화<br><b>A3</b> 개방성 — 이견 청취 프로토콜</td>
+        <td>A3 개방성(D등급) → 이견 보고 의무 절차화</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--mb-analyst)">ENTP</b></td>
+        <td>변론가·창의·유연</td>
+        <td>K3 패턴지식, A3 개방성, S4 의사결정</td>
+        <td>S1 절차 ↓, K1 법령 ↓</td>
+        <td><b>K1</b> 법령 — 사이버교육 반복(A등급)<br><b>S1</b> 절차 — 체크리스트 강제(A등급)<br><b>S2</b> 통신 규율 훈련</td>
+        <td>절차 거부 성향 → 지휘판 외부화로 흡수</td>
+      </tr>
+      <tr style="background:#E5F2FF">
+        <td colspan="6" style="font-family:var(--serif);font-weight:700;color:var(--mb-diplomat);background:#E5F2FF">▶ 외교관 그룹 (NF) — 공감·가치중심·협력적</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--mb-diplomat)">INFJ</b></td>
+        <td>옹호자·통찰·원칙</td>
+        <td>A1 안전가치, A4 자기성찰, S6 소통</td>
+        <td>A2 결단 ↓, S4 의사결정 지연</td>
+        <td><b>A2</b> 결단 — 시간 제한 훈련<br><b>S4</b> 의사결정 — RPD 패턴 훈련<br><b>K2</b> 전술지식 집중 투입</td>
+        <td>A2 결단(D등급) → 지휘보조요원 결단 촉구</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--mb-diplomat)">INFP</b></td>
+        <td>중재자·이상주의</td>
+        <td>A1 안전가치, A4 자기성찰</td>
+        <td>S7 압박수행 ↓, A2 결단 ↓, C3 심리적 이상현상</td>
+        <td><b>S1</b> 절차 자동화 — 압박 시 절차 의존 훈련<br><b>K1</b> 법령 반복 이수<br><b>S4</b> 의사결정 시뮬레이션</td>
+        <td>S7·A2·C3 → 지휘보조요원 + 절차 자동화 필수</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--mb-diplomat)">ENFJ</b></td>
+        <td>선도자·카리스마</td>
+        <td>S6 소통, A1 안전가치, S5 통솔</td>
+        <td>K4 편향인식 ↓, C1 집단사고 편향</td>
+        <td><b>K4</b> 편향 메타지식 — 디바이애싱 훈련<br><b>S3</b> 상황인식 — 독립적 판단 훈련<br><b>A4</b> 자기인식 AAR</td>
+        <td>집단사고 편향 → 이견 보고 의무 절차화</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--mb-diplomat)">ENFP</b></td>
+        <td>활동가·열정·즉흥</td>
+        <td>A3 개방성, S6 소통</td>
+        <td>S1 절차 ↓, K1 법령 ↓, K2 전술지식 ↓</td>
+        <td><b>K1</b> 법령 사이버교육 반복(A등급)<br><b>S1</b> 체크리스트 강제(A등급)<br><b>K2</b> 전술·공학 집합교육</td>
+        <td>즉흥 성향 → 지휘판 외부화로 흡수</td>
+      </tr>
+      <tr style="background:#E0F9F1">
+        <td colspan="6" style="font-family:var(--serif);font-weight:700;color:var(--mb-sentinel);background:#E0F9F1">▶ 수호자 그룹 (SJ) — 책임감·규칙·안정 지향</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--mb-sentinel)">ISTJ</b></td>
+        <td>현실주의자·신뢰</td>
+        <td>K1 법령, S1 절차, A1 안전가치</td>
+        <td>A3 개방성 ↓, C1 확증편향(규칙 고수)</td>
+        <td><b>K4</b> 편향 메타지식 — 비정형 시나리오 훈련<br><b>S3</b> 상황인식 — 변화 단서 포착 훈련<br><b>A3</b> 개방성 — 이견 수용 역할극</td>
+        <td>A3 개방성(D등급) → 이견 보고 의무 절차화</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--mb-sentinel)">ISFJ</b></td>
+        <td>수호자·헌신·배려</td>
+        <td>A1 안전가치, S1 절차</td>
+        <td>A2 결단 ↓, S7 압박수행 ↓, C2 터널시야</td>
+        <td><b>A2</b> 결단 — 시간 제한 훈련<br><b>S4</b> 의사결정 시뮬레이션<br><b>S6</b> 브리핑 서식 훈련</td>
+        <td>A2·S7(D등급) → 지휘보조요원 + 결단 데드라인 도구</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--mb-sentinel)">ESTJ</b></td>
+        <td>경영자·조직력 ★최적</td>
+        <td>S5 통솔, S1 절차, A2 결단, K1 법령</td>
+        <td>A3 개방성 ↓, C1 확증편향(경험 과신)</td>
+        <td><b>K4</b> 편향 메타지식 — 디바이애싱 훈련<br><b>A3</b> 개방성 — 이견 청취 프로토콜<br><b>A4</b> 자기인식 AAR 의무화</td>
+        <td>A3 개방성(D등급) → 이견 보고 의무 절차화</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--mb-sentinel)">ESFJ</b></td>
+        <td>집정관·배려·협력</td>
+        <td>S6 소통, A1 안전가치, S1 절차</td>
+        <td>K4 편향인식 ↓, C1 집단사고</td>
+        <td><b>K4</b> 편향 메타지식 훈련<br><b>S4</b> 의사결정 — 독립 판단 훈련<br><b>K2</b> 전술지식 집합교육</td>
+        <td>집단사고 편향 → 이견 보고 의무 절차화</td>
+      </tr>
+      <tr style="background:#FFF8E0">
+        <td colspan="6" style="font-family:var(--serif);font-weight:700;color:var(--mb-explorer);background:#FFF0E5">▶ 탐험가 그룹 (SP) — 실용적·즉흥적·행동 지향</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--mb-explorer)">ISTP</b></td>
+        <td>장인·실용·냉정</td>
+        <td>S7 압박수행, S3 상황인식, S4 의사결정</td>
+        <td>S6 소통 ↓, S2 무선통신 ↓</td>
+        <td><b>S6</b> 브리핑 서식 훈련(A등급)<br><b>S2</b> 통신 규율 반복(A등급)<br><b>K1</b> 법령 사이버교육</td>
+        <td>소통 성향 → 정형화 보고 서식으로 흡수</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--mb-explorer)">ISFP</b></td>
+        <td>모험가·유연·공감</td>
+        <td>A1 안전가치, S3 상황인식</td>
+        <td>A2 결단 ↓, S5 통솔 ↓, C3 심리적 이상현상</td>
+        <td><b>A2</b> 결단 — 시간 제한 훈련<br><b>S5</b> 통솔 — 자원운용 시뮬레이션<br><b>K2</b> 전술지식 집합교육</td>
+        <td>A2·C3(D등급) → 지휘보조요원 필수 배치</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--mb-explorer)">ESTP</b></td>
+        <td>사업가·행동형</td>
+        <td>S7 압박수행, A2 결단, S3 상황인식</td>
+        <td>K1 법령 ↓, A4 자기성찰 ↓, C1 확증편향(과신)</td>
+        <td><b>K1</b> 법령 사이버교육 반복(A등급)<br><b>A4</b> 자기인식 — AAR 의무화<br><b>K4</b> 편향 메타지식 훈련</td>
+        <td>과신 편향 → AAR 강제 루틴화</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--mb-explorer)">ESFP</b></td>
+        <td>연예인·열정·소통</td>
+        <td>S6 소통, A1 안전가치</td>
+        <td>K2 전술지식 ↓, S4 의사결정 ↓, C1 확증편향</td>
+        <td><b>K2</b> 전술·공학 집합교육 집중<br><b>S4</b> 의사결정 — RPD 패턴 시뮬레이션<br><b>K1</b> 법령 사이버교육</td>
+        <td>C1 확증편향 → 디바이애싱 체크리스트</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Ⅷ-3. 교육훈련 보충 역량 우선순위 요약</h3>
+  <p>유형을 막론하고 <strong>교육훈련으로 가장 효과적으로 보충할 수 있는 역량(A·B등급)</strong>과 <strong>교육 효과가 낮아 시스템으로 흡수해야 할 역량(C·D등급)</strong>을 구분하면 아래와 같다.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>교육 우선순위</th>
+        <th>역량 요소</th>
+        <th>교육 방법</th>
+        <th>해당 취약 유형</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b style="color:var(--f-edu)">최우선 (A등급)</b></td>
+        <td>K1 법령·제도 지식<br>S1 지휘절차 수행<br>S2 무선통신·상황보고</td>
+        <td>사이버교육 반복 이수<br>체크리스트 강제 적용<br>정형화 보고 서식 훈련</td>
+        <td>B형, ENTP, ENFP, ESTP, ESFP, INFP</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--f-exp)">우선 (B등급)</b></td>
+        <td>K4 편향 메타지식<br>S4 의사결정<br>A4 자기인식·성찰<br>C1 확증편향 완화</td>
+        <td>디바이애싱 훈련<br>시간 제한 의사결정 시뮬레이션<br>AAR(사후검토) 의무화</td>
+        <td>O형, ENTJ, ISTJ, ESTJ, ESTP, ENFJ</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--f-raise)">보조 (C등급)</b></td>
+        <td>A1 안전 최우선 가치<br>C2 터널시야 인지</td>
+        <td>순직 사례 직면<br>전술적 일시정지 루틴화<br>조직 포상·처벌 기준 노출</td>
+        <td>AB형, ESTP, ESFP</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--f-gene)">시스템 흡수 (D등급)</b></td>
+        <td>A2 결단<br>A3 개방성<br>S7 압박수행<br>C3 심리적 이상현상</td>
+        <td>지휘보조요원 배치<br>절차 자동화·지휘판 외부화<br>이견 보고 의무 절차화</td>
+        <td>A형, INFP, ISFJ, ISFP 등 기질 취약 유형</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 신설 Ⅸ — 조합별 적합도 순위 -->
+<section>
+  <div class="sec-head"><span class="sec-num">Ⅸ</span><h2>혈액형 × MBTI 조합별 현장지휘관 적합도 분석</h2></div>
+  <p class="ban" style="margin-top:0"><b>본 장의 취급.</b> 근거 수준이 다른 두 도구를 결합한 조합 점수는 정량적 판정 도구로 오독되기 쉬우며, 인사상 불이익이 따르는 제도의 근거로는 쓸 수 없다. 개별 접근의 실제 방법은 <b>Ⅹ-7</b>과 <b>Ⅹ-8</b>을 따른다.</p>
+  <p class="lead">유전, 성장과정, 경험, 교육훈련으로 형성된 혈액형(4종)과 MBTI(16유형)의 64개 조합을 지휘 역량(KSA 및 인지왜곡 취약성) 중요도 가중치로 환산하여 현장지휘관 적합도 순위를 산정했다. <strong>상위 그룹은 현장에 즉시 투입 가능한 자원</strong>이며, <strong>하위 그룹은 교육훈련과 시스템 보완이 집중적으로 필요한 대상</strong>이다.</p>
+
+  <div class="disclaimer">⚠ 본 순위는 역량 가중치(결단력, 압박수행, 통솔력 등 중시)에 따른 이론적 모델링 결과이며, 개인의 실제 능력을 절대적으로 평가하는 기준이 아니다.</div>
+
+  <h3>Ⅸ-1. 전체 64개 조합 적합도 순위표</h3>
+  <p>아래 표는 혈액형 4종 × MBTI 16유형의 64개 조합 전체를 현장지휘관 역량 가중치로 산정한 적합도 순위이다. <strong>S등급(77점 이상)</strong>은 즉시 투입 가능한 최적합 조합, <strong>D등급(69점 미만)</strong>은 시스템적 보완이 필수적인 조합이다.</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:4%">순위</th>
+        <th style="width:14%">조합 (혈액형+MBTI)</th>
+        <th style="width:6%">점수<br>등급</th>
+        <th style="width:26%">주요 장점 (강점 역량)</th>
+        <th style="width:26%">주요 단점 (취약 역량)</th>
+        <th style="width:24%">교육훈련 보충 사항</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align:center;font-weight:700">1</td>
+        <td><b style="color:var(--f-edu)">O형</b> + <b style="color:var(--f-edu)">ESTJ</b><br><small style="color:var(--ink-3)">적극·결단·추진력<br>경영자·조직력·규칙·실행</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-edu)">79.4<br><small style="font-size:10px;font-weight:700;color:var(--f-edu)">S등급</small></td>
+        <td style="font-size:12.5px">A2 결단, S6 소통, S5 통솔, A1 안전가치 / S5 통솔, S1 절차, A2 결단</td>
+        <td style="font-size:12.5px">K4 편향인식↓, A4 자기성찰↓, C1 확증편향 / A3 개방성↓, C1 확증편향</td>
+        <td style="font-size:12.5px">디바이애싱·AAR 의무화</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">2</td>
+        <td><b style="color:var(--f-edu)">O형</b> + <b style="color:#5B52F5">ENTJ</b><br><small style="color:var(--ink-3)">적극·결단·추진력<br>통솔자·결단·추진·지휘</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-edu)">78.4<br><small style="font-size:10px;font-weight:700;color:var(--f-edu)">S등급</small></td>
+        <td style="font-size:12.5px">A2 결단, S6 소통, S5 통솔, A1 안전가치 / A2 결단, S5 통솔, S6 소통</td>
+        <td style="font-size:12.5px">K4 편향인식↓, A4 자기성찰↓, C1 확증편향 / A3 개방성↓, C1 확증편향</td>
+        <td style="font-size:12.5px">디바이애싱·AAR 의무화</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">3</td>
+        <td><b style="color:#5B52F5">AB형</b> + <b style="color:var(--f-edu)">ESTJ</b><br><small style="color:var(--ink-3)">합리·분석·냉정<br>경영자·조직력·규칙·실행</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-edu)">78.3<br><small style="font-size:10px;font-weight:700;color:var(--f-edu)">S등급</small></td>
+        <td style="font-size:12.5px">K2 전술지식, S7 압박수행, K4 편향인식, S4 의사결정 / S5 통솔, S1 절차, A2 결단</td>
+        <td style="font-size:12.5px">S6 소통↓, A1 안전가치↓, C3 심리이상 / A3 개방성↓, C1 확증편향</td>
+        <td style="font-size:12.5px">디바이애싱·AAR 의무화 / A1 안전가치 사례 노출</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">4</td>
+        <td><b style="color:#5B52F5">AB형</b> + <b style="color:#5B52F5">ENTJ</b><br><small style="color:var(--ink-3)">합리·분석·냉정<br>통솔자·결단·추진·지휘</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-edu)">77.4<br><small style="font-size:10px;font-weight:700;color:var(--f-edu)">S등급</small></td>
+        <td style="font-size:12.5px">K2 전술지식, S7 압박수행, K4 편향인식, S4 의사결정 / A2 결단, S5 통솔, S6 소통</td>
+        <td style="font-size:12.5px">S6 소통↓, A1 안전가치↓, C3 심리이상 / A3 개방성↓, C1 확증편향</td>
+        <td style="font-size:12.5px">디바이애싱·AAR 의무화 / A1 안전가치 사례 노출</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">5</td>
+        <td><b style="color:var(--f-edu)">O형</b> + <b style="color:var(--f-edu)">ISTJ</b><br><small style="color:var(--ink-3)">적극·결단·추진력<br>현실주의자·신뢰·규칙·책임</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-edu)">77.2<br><small style="font-size:10px;font-weight:700;color:var(--f-edu)">S등급</small></td>
+        <td style="font-size:12.5px">A2 결단, S6 소통, S5 통솔, A1 안전가치 / K1 법령, S1 절차, A1 안전가치</td>
+        <td style="font-size:12.5px">K4 편향인식↓, A4 자기성찰↓, C1 확증편향 / A3 개방성↓, C1 확증편향</td>
+        <td style="font-size:12.5px">디바이애싱·AAR 의무화 / S6 브리핑 서식 훈련</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">6</td>
+        <td><b style="color:var(--f-exp)">B형</b> + <b style="color:var(--f-edu)">ESTJ</b><br><small style="color:var(--ink-3)">직관·유연·즉흥적<br>경영자·조직력·규칙·실행</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-edu)">77.0<br><small style="font-size:10px;font-weight:700;color:var(--f-edu)">S등급</small></td>
+        <td style="font-size:12.5px">S3 상황인식, S4 의사결정, A3 개방성, S7 압박수행 / S5 통솔, S1 절차, A2 결단</td>
+        <td style="font-size:12.5px">K1 법령↓, S1 절차↓, C1 확증편향 / A3 개방성↓, C1 확증편향</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / 디바이애싱·AAR 의무화</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">7</td>
+        <td><b style="color:var(--f-edu)">O형</b> + <b style="color:#F07A2A">ESTP</b><br><small style="color:var(--ink-3)">적극·결단·추진력<br>사업가·행동·위험감수·설득</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-exp)">76.4<br><small style="font-size:10px;font-weight:700;color:var(--f-exp)">A등급</small></td>
+        <td style="font-size:12.5px">A2 결단, S6 소통, S5 통솔, A1 안전가치 / S7 압박수행, A2 결단, S3 상황인식</td>
+        <td style="font-size:12.5px">K4 편향인식↓, A4 자기성찰↓, C1 확증편향 / K1 법령↓, A4 자기성찰↓</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / 디바이애싱·AAR 의무화</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">8</td>
+        <td><b style="color:#5B52F5">AB형</b> + <b style="color:var(--f-edu)">ISTJ</b><br><small style="color:var(--ink-3)">합리·분석·냉정<br>현실주의자·신뢰·규칙·책임</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-exp)">76.2<br><small style="font-size:10px;font-weight:700;color:var(--f-exp)">A등급</small></td>
+        <td style="font-size:12.5px">K2 전술지식, S7 압박수행, K4 편향인식, S4 의사결정 / K1 법령, S1 절차, A1 안전가치</td>
+        <td style="font-size:12.5px">S6 소통↓, A1 안전가치↓, C3 심리이상 / A3 개방성↓, C1 확증편향</td>
+        <td style="font-size:12.5px">디바이애싱·AAR 의무화 / S6 브리핑 서식 훈련 / A1 안전가치 사례 노출</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">9</td>
+        <td><b style="color:var(--f-gene)">A형</b> + <b style="color:var(--f-edu)">ESTJ</b><br><small style="color:var(--ink-3)">신중·완벽주의·규칙 중시<br>경영자·조직력·규칙·실행</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-exp)">76.1<br><small style="font-size:10px;font-weight:700;color:var(--f-exp)">A등급</small></td>
+        <td style="font-size:12.5px">K1 법령지식, S1 절차수행, A4 자기성찰, A1 안전가치 / S5 통솔, S1 절차, A2 결단</td>
+        <td style="font-size:12.5px">A2 결단↓, S7 압박수행↓, C2 터널시야 / A3 개방성↓, C1 확증편향</td>
+        <td style="font-size:12.5px">시간제한 결단 훈련 / 디바이애싱·AAR 의무화 / K2 전술·공학 집합교육</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">10</td>
+        <td><b style="color:var(--f-edu)">O형</b> + <b style="color:#F07A2A">ISTP</b><br><small style="color:var(--ink-3)">적극·결단·추진력<br>장인·실용·냉정·위기</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-exp)">76.1<br><small style="font-size:10px;font-weight:700;color:var(--f-exp)">A등급</small></td>
+        <td style="font-size:12.5px">A2 결단, S6 소통, S5 통솔, A1 안전가치 / S7 압박수행, S3 상황인식, S4 의사결정</td>
+        <td style="font-size:12.5px">K4 편향인식↓, A4 자기성찰↓, C1 확증편향 / S6 소통↓, S2 무선통신↓</td>
+        <td style="font-size:12.5px">디바이애싱·AAR 의무화 / S6 브리핑 서식 훈련</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">11</td>
+        <td><b style="color:var(--f-exp)">B형</b> + <b style="color:#5B52F5">ENTJ</b><br><small style="color:var(--ink-3)">직관·유연·즉흥적<br>통솔자·결단·추진·지휘</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-exp)">76.0<br><small style="font-size:10px;font-weight:700;color:var(--f-exp)">A등급</small></td>
+        <td style="font-size:12.5px">S3 상황인식, S4 의사결정, A3 개방성, S7 압박수행 / A2 결단, S5 통솔, S6 소통</td>
+        <td style="font-size:12.5px">K1 법령↓, S1 절차↓, C1 확증편향 / A3 개방성↓, C1 확증편향</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / 디바이애싱·AAR 의무화</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">12</td>
+        <td><b style="color:var(--f-edu)">O형</b> + <b style="color:var(--f-exp)">ENFJ</b><br><small style="color:var(--ink-3)">적극·결단·추진력<br>선도자·카리스마·팀지향</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-exp)">75.9<br><small style="font-size:10px;font-weight:700;color:var(--f-exp)">A등급</small></td>
+        <td style="font-size:12.5px">A2 결단, S6 소통, S5 통솔, A1 안전가치 / S6 소통, A1 안전가치, S5 통솔</td>
+        <td style="font-size:12.5px">K4 편향인식↓, A4 자기성찰↓, C1 확증편향 / K4 편향인식↓, C1 집단사고</td>
+        <td style="font-size:12.5px">디바이애싱·AAR 의무화</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">13</td>
+        <td><b style="color:var(--f-edu)">O형</b> + <b style="color:#5B52F5">INTJ</b><br><small style="color:var(--ink-3)">적극·결단·추진력<br>전략가·전략·체계·독립</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-exp)">75.8<br><small style="font-size:10px;font-weight:700;color:var(--f-exp)">A등급</small></td>
+        <td style="font-size:12.5px">A2 결단, S6 소통, S5 통솔, A1 안전가치 / K2 전술지식, S4 의사결정, K4 편향인식</td>
+        <td style="font-size:12.5px">K4 편향인식↓, A4 자기성찰↓, C1 확증편향 / S6 소통↓, S2 무선통신↓</td>
+        <td style="font-size:12.5px">디바이애싱·AAR 의무화 / S6 브리핑 서식 훈련</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">14</td>
+        <td><b style="color:var(--f-edu)">O형</b> + <b style="color:var(--f-edu)">ESFJ</b><br><small style="color:var(--ink-3)">적극·결단·추진력<br>집정관·배려·협력·규칙</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-exp)">75.7<br><small style="font-size:10px;font-weight:700;color:var(--f-exp)">A등급</small></td>
+        <td style="font-size:12.5px">A2 결단, S6 소통, S5 통솔, A1 안전가치 / S6 소통, A1 안전가치, S1 절차</td>
+        <td style="font-size:12.5px">K4 편향인식↓, A4 자기성찰↓, C1 확증편향 / K4 편향인식↓, C1 집단사고</td>
+        <td style="font-size:12.5px">디바이애싱·AAR 의무화</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">15</td>
+        <td><b style="color:#5B52F5">AB형</b> + <b style="color:#F07A2A">ESTP</b><br><small style="color:var(--ink-3)">합리·분석·냉정<br>사업가·행동·위험감수·설득</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-exp)">75.3<br><small style="font-size:10px;font-weight:700;color:var(--f-exp)">A등급</small></td>
+        <td style="font-size:12.5px">K2 전술지식, S7 압박수행, K4 편향인식, S4 의사결정 / S7 압박수행, A2 결단, S3 상황인식</td>
+        <td style="font-size:12.5px">S6 소통↓, A1 안전가치↓, C3 심리이상 / K1 법령↓, A4 자기성찰↓</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / A1 안전가치 사례 노출</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">16</td>
+        <td><b style="color:var(--f-gene)">A형</b> + <b style="color:#5B52F5">ENTJ</b><br><small style="color:var(--ink-3)">신중·완벽주의·규칙 중시<br>통솔자·결단·추진·지휘</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-exp)">75.1<br><small style="font-size:10px;font-weight:700;color:var(--f-exp)">A등급</small></td>
+        <td style="font-size:12.5px">K1 법령지식, S1 절차수행, A4 자기성찰, A1 안전가치 / A2 결단, S5 통솔, S6 소통</td>
+        <td style="font-size:12.5px">A2 결단↓, S7 압박수행↓, C2 터널시야 / A3 개방성↓, C1 확증편향</td>
+        <td style="font-size:12.5px">시간제한 결단 훈련 / 디바이애싱·AAR 의무화 / K2 전술·공학 집합교육</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">17</td>
+        <td><b style="color:#5B52F5">AB형</b> + <b style="color:#F07A2A">ISTP</b><br><small style="color:var(--ink-3)">합리·분석·냉정<br>장인·실용·냉정·위기</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-exp)">75.0<br><small style="font-size:10px;font-weight:700;color:var(--f-exp)">A등급</small></td>
+        <td style="font-size:12.5px">K2 전술지식, S7 압박수행, K4 편향인식, S4 의사결정 / S7 압박수행, S3 상황인식, S4 의사결정</td>
+        <td style="font-size:12.5px">S6 소통↓, A1 안전가치↓, C3 심리이상 / S6 소통↓, S2 무선통신↓</td>
+        <td style="font-size:12.5px">S6 브리핑 서식 훈련 / A1 안전가치 사례 노출</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">18</td>
+        <td><b style="color:var(--f-exp)">B형</b> + <b style="color:var(--f-edu)">ISTJ</b><br><small style="color:var(--ink-3)">직관·유연·즉흥적<br>현실주의자·신뢰·규칙·책임</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-exp)">74.8<br><small style="font-size:10px;font-weight:700;color:var(--f-exp)">A등급</small></td>
+        <td style="font-size:12.5px">S3 상황인식, S4 의사결정, A3 개방성, S7 압박수행 / K1 법령, S1 절차, A1 안전가치</td>
+        <td style="font-size:12.5px">K1 법령↓, S1 절차↓, C1 확증편향 / A3 개방성↓, C1 확증편향</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / 디바이애싱·AAR 의무화 / S6 브리핑 서식 훈련</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">19</td>
+        <td><b style="color:#5B52F5">AB형</b> + <b style="color:var(--f-exp)">ENFJ</b><br><small style="color:var(--ink-3)">합리·분석·냉정<br>선도자·카리스마·팀지향</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-exp)">74.8<br><small style="font-size:10px;font-weight:700;color:var(--f-exp)">A등급</small></td>
+        <td style="font-size:12.5px">K2 전술지식, S7 압박수행, K4 편향인식, S4 의사결정 / S6 소통, A1 안전가치, S5 통솔</td>
+        <td style="font-size:12.5px">S6 소통↓, A1 안전가치↓, C3 심리이상 / K4 편향인식↓, C1 집단사고</td>
+        <td style="font-size:12.5px">디바이애싱·AAR 의무화 / A1 안전가치 사례 노출</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">20</td>
+        <td><b style="color:#5B52F5">AB형</b> + <b style="color:#5B52F5">INTJ</b><br><small style="color:var(--ink-3)">합리·분석·냉정<br>전략가·전략·체계·독립</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-exp)">74.7<br><small style="font-size:10px;font-weight:700;color:var(--f-exp)">A등급</small></td>
+        <td style="font-size:12.5px">K2 전술지식, S7 압박수행, K4 편향인식, S4 의사결정 / K2 전술지식, S4 의사결정, K4 편향인식</td>
+        <td style="font-size:12.5px">S6 소통↓, A1 안전가치↓, C3 심리이상 / S6 소통↓, S2 무선통신↓</td>
+        <td style="font-size:12.5px">S6 브리핑 서식 훈련 / A1 안전가치 사례 노출</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">21</td>
+        <td><b style="color:#5B52F5">AB형</b> + <b style="color:var(--f-edu)">ESFJ</b><br><small style="color:var(--ink-3)">합리·분석·냉정<br>집정관·배려·협력·규칙</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-exp)">74.6<br><small style="font-size:10px;font-weight:700;color:var(--f-exp)">A등급</small></td>
+        <td style="font-size:12.5px">K2 전술지식, S7 압박수행, K4 편향인식, S4 의사결정 / S6 소통, A1 안전가치, S1 절차</td>
+        <td style="font-size:12.5px">S6 소통↓, A1 안전가치↓, C3 심리이상 / K4 편향인식↓, C1 집단사고</td>
+        <td style="font-size:12.5px">디바이애싱·AAR 의무화 / A1 안전가치 사례 노출</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">22</td>
+        <td><b style="color:var(--f-edu)">O형</b> + <b style="color:#5B52F5">ENTP</b><br><small style="color:var(--ink-3)">적극·결단·추진력<br>변론가·창의·논쟁·유연</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-exp)">74.5<br><small style="font-size:10px;font-weight:700;color:var(--f-exp)">A등급</small></td>
+        <td style="font-size:12.5px">A2 결단, S6 소통, S5 통솔, A1 안전가치 / K3 패턴지식, A3 개방성, S4 의사결정</td>
+        <td style="font-size:12.5px">K4 편향인식↓, A4 자기성찰↓, C1 확증편향 / S1 절차↓, K1 법령↓</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / 디바이애싱·AAR 의무화</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">23</td>
+        <td><b style="color:var(--f-exp)">B형</b> + <b style="color:#F07A2A">ESTP</b><br><small style="color:var(--ink-3)">직관·유연·즉흥적<br>사업가·행동·위험감수·설득</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-exp)">74.0<br><small style="font-size:10px;font-weight:700;color:var(--f-exp)">A등급</small></td>
+        <td style="font-size:12.5px">S3 상황인식, S4 의사결정, A3 개방성, S7 압박수행 / S7 압박수행, A2 결단, S3 상황인식</td>
+        <td style="font-size:12.5px">K1 법령↓, S1 절차↓, C1 확증편향 / K1 법령↓, A4 자기성찰↓</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">24</td>
+        <td><b style="color:var(--f-gene)">A형</b> + <b style="color:var(--f-edu)">ISTJ</b><br><small style="color:var(--ink-3)">신중·완벽주의·규칙 중시<br>현실주의자·신뢰·규칙·책임</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">73.9<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">K1 법령지식, S1 절차수행, A4 자기성찰, A1 안전가치 / K1 법령, S1 절차, A1 안전가치</td>
+        <td style="font-size:12.5px">A2 결단↓, S7 압박수행↓, C2 터널시야 / A3 개방성↓, C1 확증편향</td>
+        <td style="font-size:12.5px">시간제한 결단 훈련 / 디바이애싱·AAR 의무화 / S6 브리핑 서식 훈련</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">25</td>
+        <td><b style="color:var(--f-exp)">B형</b> + <b style="color:#F07A2A">ISTP</b><br><small style="color:var(--ink-3)">직관·유연·즉흥적<br>장인·실용·냉정·위기</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">73.7<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">S3 상황인식, S4 의사결정, A3 개방성, S7 압박수행 / S7 압박수행, S3 상황인식, S4 의사결정</td>
+        <td style="font-size:12.5px">K1 법령↓, S1 절차↓, C1 확증편향 / S6 소통↓, S2 무선통신↓</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / S6 브리핑 서식 훈련</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">26</td>
+        <td><b style="color:var(--f-edu)">O형</b> + <b style="color:var(--f-exp)">INFJ</b><br><small style="color:var(--ink-3)">적극·결단·추진력<br>옹호자·통찰·공감·원칙</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">73.7<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">A2 결단, S6 소통, S5 통솔, A1 안전가치 / A1 안전가치, A4 자기성찰, S6 소통</td>
+        <td style="font-size:12.5px">K4 편향인식↓, A4 자기성찰↓, C1 확증편향 / A2 결단↓, S4 의사결정 지연</td>
+        <td style="font-size:12.5px">시간제한 결단 훈련 / 디바이애싱·AAR 의무화</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">27</td>
+        <td><b style="color:var(--f-exp)">B형</b> + <b style="color:var(--f-exp)">ENFJ</b><br><small style="color:var(--ink-3)">직관·유연·즉흥적<br>선도자·카리스마·팀지향</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">73.5<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">S3 상황인식, S4 의사결정, A3 개방성, S7 압박수행 / S6 소통, A1 안전가치, S5 통솔</td>
+        <td style="font-size:12.5px">K1 법령↓, S1 절차↓, C1 확증편향 / K4 편향인식↓, C1 집단사고</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / 디바이애싱·AAR 의무화</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">28</td>
+        <td><b style="color:#5B52F5">AB형</b> + <b style="color:#5B52F5">ENTP</b><br><small style="color:var(--ink-3)">합리·분석·냉정<br>변론가·창의·논쟁·유연</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">73.5<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">K2 전술지식, S7 압박수행, K4 편향인식, S4 의사결정 / K3 패턴지식, A3 개방성, S4 의사결정</td>
+        <td style="font-size:12.5px">S6 소통↓, A1 안전가치↓, C3 심리이상 / S1 절차↓, K1 법령↓</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / A1 안전가치 사례 노출</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">29</td>
+        <td><b style="color:var(--f-exp)">B형</b> + <b style="color:#5B52F5">INTJ</b><br><small style="color:var(--ink-3)">직관·유연·즉흥적<br>전략가·전략·체계·독립</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">73.3<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">S3 상황인식, S4 의사결정, A3 개방성, S7 압박수행 / K2 전술지식, S4 의사결정, K4 편향인식</td>
+        <td style="font-size:12.5px">K1 법령↓, S1 절차↓, C1 확증편향 / S6 소통↓, S2 무선통신↓</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / S6 브리핑 서식 훈련</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">30</td>
+        <td><b style="color:var(--f-exp)">B형</b> + <b style="color:var(--f-edu)">ESFJ</b><br><small style="color:var(--ink-3)">직관·유연·즉흥적<br>집정관·배려·협력·규칙</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">73.2<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">S3 상황인식, S4 의사결정, A3 개방성, S7 압박수행 / S6 소통, A1 안전가치, S1 절차</td>
+        <td style="font-size:12.5px">K1 법령↓, S1 절차↓, C1 확증편향 / K4 편향인식↓, C1 집단사고</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / 디바이애싱·AAR 의무화</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">31</td>
+        <td><b style="color:var(--f-edu)">O형</b> + <b style="color:var(--f-edu)">ISFJ</b><br><small style="color:var(--ink-3)">적극·결단·추진력<br>수호자·헌신·배려·안정</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">73.1<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">A2 결단, S6 소통, S5 통솔, A1 안전가치 / A1 안전가치, S1 절차</td>
+        <td style="font-size:12.5px">K4 편향인식↓, A4 자기성찰↓, C1 확증편향 / A2 결단↓, S7 압박수행↓</td>
+        <td style="font-size:12.5px">시간제한 결단 훈련 / 디바이애싱·AAR 의무화 / 스트레스 접종 훈련</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">32</td>
+        <td><b style="color:var(--f-gene)">A형</b> + <b style="color:#F07A2A">ESTP</b><br><small style="color:var(--ink-3)">신중·완벽주의·규칙 중시<br>사업가·행동·위험감수·설득</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">73.0<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">K1 법령지식, S1 절차수행, A4 자기성찰, A1 안전가치 / S7 압박수행, A2 결단, S3 상황인식</td>
+        <td style="font-size:12.5px">A2 결단↓, S7 압박수행↓, C2 터널시야 / K1 법령↓, A4 자기성찰↓</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / 시간제한 결단 훈련 / K2 전술·공학 집합교육</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">33</td>
+        <td><b style="color:var(--f-edu)">O형</b> + <b style="color:var(--f-exp)">ENFP</b><br><small style="color:var(--ink-3)">적극·결단·추진력<br>활동가·열정·창의·즉흥</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">73.0<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">A2 결단, S6 소통, S5 통솔, A1 안전가치 / A3 개방성, S6 소통</td>
+        <td style="font-size:12.5px">K4 편향인식↓, A4 자기성찰↓, C1 확증편향 / S1 절차↓, K1 법령↓</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / 디바이애싱·AAR 의무화 / K2 전술·공학 집합교육</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">34</td>
+        <td><b style="color:var(--f-gene)">A형</b> + <b style="color:#F07A2A">ISTP</b><br><small style="color:var(--ink-3)">신중·완벽주의·규칙 중시<br>장인·실용·냉정·위기</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">72.8<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">K1 법령지식, S1 절차수행, A4 자기성찰, A1 안전가치 / S7 압박수행, S3 상황인식, S4 의사결정</td>
+        <td style="font-size:12.5px">A2 결단↓, S7 압박수행↓, C2 터널시야 / S6 소통↓, S2 무선통신↓</td>
+        <td style="font-size:12.5px">시간제한 결단 훈련 / S6 브리핑 서식 훈련 / K2 전술·공학 집합교육</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">35</td>
+        <td><b style="color:#5B52F5">AB형</b> + <b style="color:var(--f-exp)">INFJ</b><br><small style="color:var(--ink-3)">합리·분석·냉정<br>옹호자·통찰·공감·원칙</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">72.6<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">K2 전술지식, S7 압박수행, K4 편향인식, S4 의사결정 / A1 안전가치, A4 자기성찰, S6 소통</td>
+        <td style="font-size:12.5px">S6 소통↓, A1 안전가치↓, C3 심리이상 / A2 결단↓, S4 의사결정 지연</td>
+        <td style="font-size:12.5px">시간제한 결단 훈련 / A1 안전가치 사례 노출</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">36</td>
+        <td><b style="color:var(--f-gene)">A형</b> + <b style="color:var(--f-exp)">ENFJ</b><br><small style="color:var(--ink-3)">신중·완벽주의·규칙 중시<br>선도자·카리스마·팀지향</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">72.5<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">K1 법령지식, S1 절차수행, A4 자기성찰, A1 안전가치 / S6 소통, A1 안전가치, S5 통솔</td>
+        <td style="font-size:12.5px">A2 결단↓, S7 압박수행↓, C2 터널시야 / K4 편향인식↓, C1 집단사고</td>
+        <td style="font-size:12.5px">시간제한 결단 훈련 / 디바이애싱·AAR 의무화 / K2 전술·공학 집합교육</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">37</td>
+        <td><b style="color:var(--f-gene)">A형</b> + <b style="color:#5B52F5">INTJ</b><br><small style="color:var(--ink-3)">신중·완벽주의·규칙 중시<br>전략가·전략·체계·독립</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">72.4<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">K1 법령지식, S1 절차수행, A4 자기성찰, A1 안전가치 / K2 전술지식, S4 의사결정, K4 편향인식</td>
+        <td style="font-size:12.5px">A2 결단↓, S7 압박수행↓, C2 터널시야 / S6 소통↓, S2 무선통신↓</td>
+        <td style="font-size:12.5px">시간제한 결단 훈련 / S6 브리핑 서식 훈련 / K2 전술·공학 집합교육</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">38</td>
+        <td><b style="color:var(--f-gene)">A형</b> + <b style="color:var(--f-edu)">ESFJ</b><br><small style="color:var(--ink-3)">신중·완벽주의·규칙 중시<br>집정관·배려·협력·규칙</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">72.3<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">K1 법령지식, S1 절차수행, A4 자기성찰, A1 안전가치 / S6 소통, A1 안전가치, S1 절차</td>
+        <td style="font-size:12.5px">A2 결단↓, S7 압박수행↓, C2 터널시야 / K4 편향인식↓, C1 집단사고</td>
+        <td style="font-size:12.5px">시간제한 결단 훈련 / 디바이애싱·AAR 의무화 / K2 전술·공학 집합교육</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">39</td>
+        <td><b style="color:var(--f-exp)">B형</b> + <b style="color:#5B52F5">ENTP</b><br><small style="color:var(--ink-3)">직관·유연·즉흥적<br>변론가·창의·논쟁·유연</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">72.1<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">S3 상황인식, S4 의사결정, A3 개방성, S7 압박수행 / K3 패턴지식, A3 개방성, S4 의사결정</td>
+        <td style="font-size:12.5px">K1 법령↓, S1 절차↓, C1 확증편향 / S1 절차↓, K1 법령↓</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">40</td>
+        <td><b style="color:var(--f-edu)">O형</b> + <b style="color:#F07A2A">ESFP</b><br><small style="color:var(--ink-3)">적극·결단·추진력<br>연예인·열정·즉흥·소통</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">72.1<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">A2 결단, S6 소통, S5 통솔, A1 안전가치 / S6 소통, A1 안전가치</td>
+        <td style="font-size:12.5px">K4 편향인식↓, A4 자기성찰↓, C1 확증편향 / K2 전술지식↓, S4 의사결정↓</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / 디바이애싱·AAR 의무화 / K2 전술·공학 집합교육</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">41</td>
+        <td><b style="color:var(--f-edu)">O형</b> + <b style="color:#5B52F5">INTP</b><br><small style="color:var(--ink-3)">적극·결단·추진력<br>논리학자·분석·개방·사색</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">72.0<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">A2 결단, S6 소통, S5 통솔, A1 안전가치 / S3 상황인식, A3 개방성, K2 전술지식</td>
+        <td style="font-size:12.5px">K4 편향인식↓, A4 자기성찰↓, C1 확증편향 / A2 결단↓, S1 절차↓</td>
+        <td style="font-size:12.5px">시간제한 결단 훈련 / 디바이애싱·AAR 의무화 / S6 브리핑 서식 훈련</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">42</td>
+        <td><b style="color:#5B52F5">AB형</b> + <b style="color:var(--f-edu)">ISFJ</b><br><small style="color:var(--ink-3)">합리·분석·냉정<br>수호자·헌신·배려·안정</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">72.0<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">K2 전술지식, S7 압박수행, K4 편향인식, S4 의사결정 / A1 안전가치, S1 절차</td>
+        <td style="font-size:12.5px">S6 소통↓, A1 안전가치↓, C3 심리이상 / A2 결단↓, S7 압박수행↓</td>
+        <td style="font-size:12.5px">시간제한 결단 훈련 / 스트레스 접종 훈련 / A1 안전가치 사례 노출</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">43</td>
+        <td><b style="color:#5B52F5">AB형</b> + <b style="color:var(--f-exp)">ENFP</b><br><small style="color:var(--ink-3)">합리·분석·냉정<br>활동가·열정·창의·즉흥</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">71.9<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">K2 전술지식, S7 압박수행, K4 편향인식, S4 의사결정 / A3 개방성, S6 소통</td>
+        <td style="font-size:12.5px">S6 소통↓, A1 안전가치↓, C3 심리이상 / S1 절차↓, K1 법령↓</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / K2 전술·공학 집합교육 / A1 안전가치 사례 노출</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">44</td>
+        <td><b style="color:var(--f-edu)">O형</b> + <b style="color:#F07A2A">ISFP</b><br><small style="color:var(--ink-3)">적극·결단·추진력<br>모험가·유연·공감·현재</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">71.5<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">A2 결단, S6 소통, S5 통솔, A1 안전가치 / A1 안전가치, S3 상황인식</td>
+        <td style="font-size:12.5px">K4 편향인식↓, A4 자기성찰↓, C1 확증편향 / A2 결단↓, S5 통솔↓</td>
+        <td style="font-size:12.5px">시간제한 결단 훈련 / 디바이애싱·AAR 의무화 / K2 전술·공학 집합교육</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">45</td>
+        <td><b style="color:var(--f-gene)">A형</b> + <b style="color:#5B52F5">ENTP</b><br><small style="color:var(--ink-3)">신중·완벽주의·규칙 중시<br>변론가·창의·논쟁·유연</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">71.2<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">K1 법령지식, S1 절차수행, A4 자기성찰, A1 안전가치 / K3 패턴지식, A3 개방성, S4 의사결정</td>
+        <td style="font-size:12.5px">A2 결단↓, S7 압박수행↓, C2 터널시야 / S1 절차↓, K1 법령↓</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / 시간제한 결단 훈련 / K2 전술·공학 집합교육</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">46</td>
+        <td><b style="color:var(--f-exp)">B형</b> + <b style="color:var(--f-exp)">INFJ</b><br><small style="color:var(--ink-3)">직관·유연·즉흥적<br>옹호자·통찰·공감·원칙</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">71.2<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">S3 상황인식, S4 의사결정, A3 개방성, S7 압박수행 / A1 안전가치, A4 자기성찰, S6 소통</td>
+        <td style="font-size:12.5px">K1 법령↓, S1 절차↓, C1 확증편향 / A2 결단↓, S4 의사결정 지연</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / 시간제한 결단 훈련</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">47</td>
+        <td><b style="color:#5B52F5">AB형</b> + <b style="color:#5B52F5">INTP</b><br><small style="color:var(--ink-3)">합리·분석·냉정<br>논리학자·분석·개방·사색</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">71.0<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">K2 전술지식, S7 압박수행, K4 편향인식, S4 의사결정 / S3 상황인식, A3 개방성, K2 전술지식</td>
+        <td style="font-size:12.5px">S6 소통↓, A1 안전가치↓, C3 심리이상 / A2 결단↓, S1 절차↓</td>
+        <td style="font-size:12.5px">시간제한 결단 훈련 / S6 브리핑 서식 훈련 / A1 안전가치 사례 노출</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">48</td>
+        <td><b style="color:#5B52F5">AB형</b> + <b style="color:#F07A2A">ESFP</b><br><small style="color:var(--ink-3)">합리·분석·냉정<br>연예인·열정·즉흥·소통</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-raise)">71.0<br><small style="font-size:10px;font-weight:700;color:var(--f-raise)">B등급</small></td>
+        <td style="font-size:12.5px">K2 전술지식, S7 압박수행, K4 편향인식, S4 의사결정 / S6 소통, A1 안전가치</td>
+        <td style="font-size:12.5px">S6 소통↓, A1 안전가치↓, C3 심리이상 / K2 전술지식↓, S4 의사결정↓</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / K2 전술·공학 집합교육 / A1 안전가치 사례 노출</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">49</td>
+        <td><b style="color:var(--f-exp)">B형</b> + <b style="color:var(--f-edu)">ISFJ</b><br><small style="color:var(--ink-3)">직관·유연·즉흥적<br>수호자·헌신·배려·안정</small></td>
+        <td style="text-align:center;font-weight:700;color:#A97C11">70.7<br><small style="font-size:10px;font-weight:700;color:#A97C11">C등급</small></td>
+        <td style="font-size:12.5px">S3 상황인식, S4 의사결정, A3 개방성, S7 압박수행 / A1 안전가치, S1 절차</td>
+        <td style="font-size:12.5px">K1 법령↓, S1 절차↓, C1 확증편향 / A2 결단↓, S7 압박수행↓</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / 시간제한 결단 훈련 / 스트레스 접종 훈련</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">50</td>
+        <td><b style="color:var(--f-exp)">B형</b> + <b style="color:var(--f-exp)">ENFP</b><br><small style="color:var(--ink-3)">직관·유연·즉흥적<br>활동가·열정·창의·즉흥</small></td>
+        <td style="text-align:center;font-weight:700;color:#A97C11">70.6<br><small style="font-size:10px;font-weight:700;color:#A97C11">C등급</small></td>
+        <td style="font-size:12.5px">S3 상황인식, S4 의사결정, A3 개방성, S7 압박수행 / A3 개방성, S6 소통</td>
+        <td style="font-size:12.5px">K1 법령↓, S1 절차↓, C1 확증편향 / S1 절차↓, K1 법령↓</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / K2 전술·공학 집합교육</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">51</td>
+        <td><b style="color:var(--f-edu)">O형</b> + <b style="color:var(--f-exp)">INFP</b><br><small style="color:var(--ink-3)">적극·결단·추진력<br>중재자·이상·공감·내성</small></td>
+        <td style="text-align:center;font-weight:700;color:#A97C11">70.4<br><small style="font-size:10px;font-weight:700;color:#A97C11">C등급</small></td>
+        <td style="font-size:12.5px">A2 결단, S6 소통, S5 통솔, A1 안전가치 / A1 안전가치, A4 자기성찰</td>
+        <td style="font-size:12.5px">K4 편향인식↓, A4 자기성찰↓, C1 확증편향 / S7 압박수행↓, A2 결단↓, C3 심리이상</td>
+        <td style="font-size:12.5px">K1 사이버교육 반복·S1 체크리스트 강제 / 시간제한 결단 훈련 / 디바이애싱·AAR 의무화</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">52</td>
+        <td><b style="color:#5B52F5">AB형</b> + <b style="color:#F07A2A">ISFP</b><br><small style="color:var(--ink-3)">합리·분석·냉정<br>모험가·유연·공감·현재</small></td>
+        <td style="text-align:center;font-weight:700;color:#A97C11">70.4<br><small style="font-size:10px;font-weight:700;color:#A97C11">C등급</small></td>
+        <td style="font-size:12.5px">K2 전술지식, S7 압박수행, K4 편향인식, S4 의사결정 / A1 안전가치, S3 상황인식</td>
+        <td style="font-size:12.5px">S6 소통↓, A1 안전가치↓, C3 심리이상 / A2 결단↓, S5 통솔↓</td>
+        <td style="font-size:12.5px">시간제한 결단 훈련 / K2 전술·공학 집합교육 / 스트레스 접종 훈련</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">53</td>
+        <td><b style="color:var(--f-gene)">A형</b> + <b style="color:var(--f-exp)">INFJ</b><br><small style="color:var(--ink-3)">신중·완벽주의·규칙 중시<br>옹호자·통찰·공감·원칙</small></td>
+        <td style="text-align:center;font-weight:700;color:#A97C11">70.3<br><small style="font-size:10px;font-weight:700;color:#A97C11">C등급</small></td>
+        <td style="font-size:12.5px">K1 법령지식, S1 절차수행, A4 자기성찰, A1 안전가치 / A1 안전가치, A4 자기성찰, S6 소통</td>
+        <td style="font-size:12.5px">A2 결단↓, S7 압박수행↓, C2 터널시야 / A2 결단↓, S4 의사결정 지연</td>
+        <td style="font-size:12.5px">시간제한 결단 훈련 / K2 전술·공학 집합교육 / 스트레스 접종 훈련</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">54</td>
+        <td><b style="color:var(--f-gene)">A형</b> + <b style="color:var(--f-exp)">ENFP</b><br><small style="color:var(--ink-3)">신중·완벽주의·규칙 중시<br>활동가·열정·창의·즉흥</small></td>
+        <td style="text-align:center;font-weight:700;color:#A97C11">69.7<br><small style="font-size:10px;font-weight:700;color:#A97C11">C등급</small></td>
+        <td style="font-size:12.5px">K1 법령지식, S1 절차수행, A4 자기성찰, A1 안전가치 / A3 개방성, S6 소통</td>
+        <td style="font-size:12.5px">A2 결단↓, S7 압박수행↓, C2 터널시야 / S1 절차↓, K1 법령↓</td>
+        <td style="font-size:12.5px">지휘보조요원 배치 필수 / K1 사이버교육 반복·S1 체크리스트 강제 / 시간제한 결단 훈련</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">55</td>
+        <td><b style="color:var(--f-gene)">A형</b> + <b style="color:var(--f-edu)">ISFJ</b><br><small style="color:var(--ink-3)">신중·완벽주의·규칙 중시<br>수호자·헌신·배려·안정</small></td>
+        <td style="text-align:center;font-weight:700;color:#A97C11">69.7<br><small style="font-size:10px;font-weight:700;color:#A97C11">C등급</small></td>
+        <td style="font-size:12.5px">K1 법령지식, S1 절차수행, A4 자기성찰, A1 안전가치 / A1 안전가치, S1 절차</td>
+        <td style="font-size:12.5px">A2 결단↓, S7 압박수행↓, C2 터널시야 / A2 결단↓, S7 압박수행↓</td>
+        <td style="font-size:12.5px">지휘보조요원 배치 필수 / 시간제한 결단 훈련 / K2 전술·공학 집합교육</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">56</td>
+        <td><b style="color:var(--f-exp)">B형</b> + <b style="color:#F07A2A">ESFP</b><br><small style="color:var(--ink-3)">직관·유연·즉흥적<br>연예인·열정·즉흥·소통</small></td>
+        <td style="text-align:center;font-weight:700;color:#A97C11">69.7<br><small style="font-size:10px;font-weight:700;color:#A97C11">C등급</small></td>
+        <td style="font-size:12.5px">S3 상황인식, S4 의사결정, A3 개방성, S7 압박수행 / S6 소통, A1 안전가치</td>
+        <td style="font-size:12.5px">K1 법령↓, S1 절차↓, C1 확증편향 / K2 전술지식↓, S4 의사결정↓</td>
+        <td style="font-size:12.5px">지휘보조요원 배치 필수 / K1 사이버교육 반복·S1 체크리스트 강제 / K2 전술·공학 집합교육</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">57</td>
+        <td><b style="color:var(--f-exp)">B형</b> + <b style="color:#5B52F5">INTP</b><br><small style="color:var(--ink-3)">직관·유연·즉흥적<br>논리학자·분석·개방·사색</small></td>
+        <td style="text-align:center;font-weight:700;color:#A97C11">69.6<br><small style="font-size:10px;font-weight:700;color:#A97C11">C등급</small></td>
+        <td style="font-size:12.5px">S3 상황인식, S4 의사결정, A3 개방성, S7 압박수행 / S3 상황인식, A3 개방성, K2 전술지식</td>
+        <td style="font-size:12.5px">K1 법령↓, S1 절차↓, C1 확증편향 / A2 결단↓, S1 절차↓</td>
+        <td style="font-size:12.5px">지휘보조요원 배치 필수 / K1 사이버교육 반복·S1 체크리스트 강제 / 시간제한 결단 훈련</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">58</td>
+        <td><b style="color:#5B52F5">AB형</b> + <b style="color:var(--f-exp)">INFP</b><br><small style="color:var(--ink-3)">합리·분석·냉정<br>중재자·이상·공감·내성</small></td>
+        <td style="text-align:center;font-weight:700;color:#A97C11">69.3<br><small style="font-size:10px;font-weight:700;color:#A97C11">C등급</small></td>
+        <td style="font-size:12.5px">K2 전술지식, S7 압박수행, K4 편향인식, S4 의사결정 / A1 안전가치, A4 자기성찰</td>
+        <td style="font-size:12.5px">S6 소통↓, A1 안전가치↓, C3 심리이상 / S7 압박수행↓, A2 결단↓, C3 심리이상</td>
+        <td style="font-size:12.5px">지휘보조요원 배치 필수 / K1 사이버교육 반복·S1 체크리스트 강제 / 시간제한 결단 훈련</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">59</td>
+        <td><b style="color:var(--f-exp)">B형</b> + <b style="color:#F07A2A">ISFP</b><br><small style="color:var(--ink-3)">직관·유연·즉흥적<br>모험가·유연·공감·현재</small></td>
+        <td style="text-align:center;font-weight:700;color:#A97C11">69.1<br><small style="font-size:10px;font-weight:700;color:#A97C11">C등급</small></td>
+        <td style="font-size:12.5px">S3 상황인식, S4 의사결정, A3 개방성, S7 압박수행 / A1 안전가치, S3 상황인식</td>
+        <td style="font-size:12.5px">K1 법령↓, S1 절차↓, C1 확증편향 / A2 결단↓, S5 통솔↓</td>
+        <td style="font-size:12.5px">지휘보조요원 배치 필수 / K1 사이버교육 반복·S1 체크리스트 강제 / 시간제한 결단 훈련</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">60</td>
+        <td><b style="color:var(--f-gene)">A형</b> + <b style="color:#F07A2A">ESFP</b><br><small style="color:var(--ink-3)">신중·완벽주의·규칙 중시<br>연예인·열정·즉흥·소통</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-gene)">68.8<br><small style="font-size:10px;font-weight:700;color:var(--f-gene)">D등급</small></td>
+        <td style="font-size:12.5px">K1 법령지식, S1 절차수행, A4 자기성찰, A1 안전가치 / S6 소통, A1 안전가치</td>
+        <td style="font-size:12.5px">A2 결단↓, S7 압박수행↓, C2 터널시야 / K2 전술지식↓, S4 의사결정↓</td>
+        <td style="font-size:12.5px">지휘보조요원 배치 필수 / K1 사이버교육 반복·S1 체크리스트 강제 / 시간제한 결단 훈련</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">61</td>
+        <td><b style="color:var(--f-gene)">A형</b> + <b style="color:#5B52F5">INTP</b><br><small style="color:var(--ink-3)">신중·완벽주의·규칙 중시<br>논리학자·분석·개방·사색</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-gene)">68.7<br><small style="font-size:10px;font-weight:700;color:var(--f-gene)">D등급</small></td>
+        <td style="font-size:12.5px">K1 법령지식, S1 절차수행, A4 자기성찰, A1 안전가치 / S3 상황인식, A3 개방성, K2 전술지식</td>
+        <td style="font-size:12.5px">A2 결단↓, S7 압박수행↓, C2 터널시야 / A2 결단↓, S1 절차↓</td>
+        <td style="font-size:12.5px">지휘보조요원 배치 필수 / 시간제한 결단 훈련 / S6 브리핑 서식 훈련</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">62</td>
+        <td><b style="color:var(--f-gene)">A형</b> + <b style="color:#F07A2A">ISFP</b><br><small style="color:var(--ink-3)">신중·완벽주의·규칙 중시<br>모험가·유연·공감·현재</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-gene)">68.2<br><small style="font-size:10px;font-weight:700;color:var(--f-gene)">D등급</small></td>
+        <td style="font-size:12.5px">K1 법령지식, S1 절차수행, A4 자기성찰, A1 안전가치 / A1 안전가치, S3 상황인식</td>
+        <td style="font-size:12.5px">A2 결단↓, S7 압박수행↓, C2 터널시야 / A2 결단↓, S5 통솔↓</td>
+        <td style="font-size:12.5px">지휘보조요원 배치 필수 / 시간제한 결단 훈련 / K2 전술·공학 집합교육</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">63</td>
+        <td><b style="color:var(--f-exp)">B형</b> + <b style="color:var(--f-exp)">INFP</b><br><small style="color:var(--ink-3)">직관·유연·즉흥적<br>중재자·이상·공감·내성</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-gene)">68.0<br><small style="font-size:10px;font-weight:700;color:var(--f-gene)">D등급</small></td>
+        <td style="font-size:12.5px">S3 상황인식, S4 의사결정, A3 개방성, S7 압박수행 / A1 안전가치, A4 자기성찰</td>
+        <td style="font-size:12.5px">K1 법령↓, S1 절차↓, C1 확증편향 / S7 압박수행↓, A2 결단↓, C3 심리이상</td>
+        <td style="font-size:12.5px">지휘보조요원 배치 필수 / K1 사이버교육 반복·S1 체크리스트 강제 / 시간제한 결단 훈련</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;font-weight:700">64</td>
+        <td><b style="color:var(--f-gene)">A형</b> + <b style="color:var(--f-exp)">INFP</b><br><small style="color:var(--ink-3)">신중·완벽주의·규칙 중시<br>중재자·이상·공감·내성</small></td>
+        <td style="text-align:center;font-weight:700;color:var(--f-gene)">67.1<br><small style="font-size:10px;font-weight:700;color:var(--f-gene)">D등급</small></td>
+        <td style="font-size:12.5px">K1 법령지식, S1 절차수행, A4 자기성찰, A1 안전가치 / A1 안전가치, A4 자기성찰</td>
+        <td style="font-size:12.5px">A2 결단↓, S7 압박수행↓, C2 터널시야 / S7 압박수행↓, A2 결단↓, C3 심리이상</td>
+        <td style="font-size:12.5px">지휘보조요원 배치 필수 / K1 사이버교육 반복·S1 체크리스트 강제 / 시간제한 결단 훈련</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">※ S등급(77+): 현장 즉시 투입 최적합 · A등급(74~76): 단기 보완으로 우수 · B등급(71~73): 교육훈련 집중 투입 · C등급(69~70): 시뮬레이션+시스템 병행 · D등급(~68): 시스템적 흡수 필수</p>
+</section>
+
+<!-- Ⅹ -->
+<section>
+  <div class="sec-head"><span class="sec-num">Ⅹ</span><h2>지휘교수의 접근전략</h2></div>
+
+  <h3>Ⅹ-1. 앞의 분석이 남긴 것</h3>
+
+  <p class="lead">여기까지의 아홉 장은 결국 세 가지를 말하고 있다. 이 장은 그 셋을 교육 현장의 일로 옮긴다.</p>
+
+  <div class="bridge">
+    <ol>
+      <li><b>역량은 저마다 다른 길로 만들어진다(Ⅲ장).</b> 교육이 절반 넘게 책임지는 요소가 있는가 하면, 교육이 1할밖에 미치지 못하는 요소도 있다. 16개 요소를 뭉뚱그려 놓고 교육 효과를 논하면 답이 나오지 않는다.</li>
+      <li><b>현장 실패의 상당수는 몰라서 생기지 않는다(Ⅳ장).</b> 알고 있어도 압박 속에서 시야가 좁아지고, 처음 세운 짐작을 놓지 못하고, 위협을 축소해 읽는다. 지식을 더 넣는다고 해결되지 않는 종류의 실패다.</li>
+      <li><b>그래서 요소를 교육반응성으로 나누면 네 등급이 나온다(Ⅴ장).</b> 이 등급은 성적표가 아니라 <b>어떤 방법으로 다룰지를 정하는 기준</b>이다.</li>
+    </ol>
+  </div>
+
+  <h3>Ⅹ-2. 두 갈래 분류는 어떻게 만나는가</h3>
+
+  <p>여기까지 이 보고서에는 <strong>성격이 전혀 다른 두 개의 분류</strong>가 들어 있다. 둘이 겉돌아 보이는 것은 당연하다. 애초에 나눈 대상이 다르기 때문이다.</p>
+
+  <table>
+    <thead><tr><th style="width:16%">분류</th><th style="width:18%">무엇을 나눴는가</th><th style="width:26%">나눈 기준</th><th>답하려는 질문</th></tr></thead>
+    <tbody>
+      <tr><td><b>Ⅲ~Ⅴ장</b><br>A~D 등급</td><td><b>역량 요소</b><br><span class="note">K1, S3, A2 등 16+3개</span></td><td>그 요소를 주로 무엇이 만들었는가</td><td><b>무엇을 가르칠 것인가.</b> 반복으로 될 일인지, 겪어야 할 일인지, 가르쳐도 안 될 일인지</td></tr>
+      <tr><td><b>Ⅵ~Ⅸ장</b><br>혈액형·MBTI</td><td><b>사람</b><br><span class="note">교육생 개개인</span></td><td>타고난 성향과 성격 경향</td><td><b>누가 배우는가.</b> 이 사람은 어느 쪽으로 기우는가</td></tr>
+    </tbody>
+  </table>
+
+  <p>가로축과 세로축을 서로 맞춰 보려 하면 어긋날 수밖에 없다. <strong>다만 두 축이 실제로 만나는 지점이 있다.</strong></p>
+
+  <div class="bridge">
+    <b>사람의 성향은 C·D등급 위에서만 결과를 가른다.</b>
+    <p style="margin:8px 0 0">A등급과 B등급은 교육과 경험이 만든 영역이다. 어떤 성향을 가졌든 같은 내용을 같은 순서로 반복하면 비슷한 수준에 이른다. 성향이 결과를 가르는 곳은 <b>문화형(C)과 기질형(D)뿐이다.</b> 그러니 사람을 유형으로 나누는 일은 이 두 등급 위에서만 뜻을 가진다.</p>
+  </div>
+
+  <p>이 기준으로 Ⅵ~Ⅸ장을 다시 읽으면, 유형별 서술이 실제로 무엇을 가리키고 있었는지가 드러난다. 유형마다 되풀이해 등장한 지표는 대부분 <strong>D등급 요소</strong>였다.</p>
+
+  <table>
+    <thead><tr><th style="width:27%">유형별 서술에 되풀이된 지표</th><th style="width:15%">등급</th><th style="width:22%">Ⅹ-7의 갈래로 옮기면</th><th>어떻게 다룰 것인가</th></tr></thead>
+    <tbody>
+      <tr><td>A2 책임수용·결단</td><td><b style="color:var(--f-gene)">D 기질형</b></td><td><b>결단</b> 속단 / 지연</td><td rowspan="4" style="vertical-align:middle;background:var(--f-gene-lt)">검사로 미리 나누지 않는다. <b>시뮬레이션에서 눈으로 확인</b>하고 디브리핑에서 다룬다. 유형은 미리 해 보는 짐작이고, 관찰은 부하가 걸린 상태에서 실제로 나온 행동이다.</td></tr>
+      <tr><td>A3 개방성</td><td><b style="color:var(--f-gene)">D 기질형</b></td><td><b>개방</b> 고수 / 동요</td></tr>
+      <tr><td>A1 안전 최우선 가치</td><td><b style="color:var(--f-raise)">C 문화형</b></td><td><b>위험</b> 돌파 / 유보</td></tr>
+      <tr><td>S7 압박하 수행 · A5 정서안정</td><td><b style="color:var(--f-gene)">D 기질형</b></td><td><b>각성</b> 한계선의 높낮이</td></tr>
+      <tr style="background:var(--f-edu-lt)">
+        <td>K1 법령·제도 · K2 전술·공학<br>S1 지휘절차 · S3 상황인식 · S6 브리핑</td>
+        <td><b style="color:var(--f-edu)">A 교육형</b> · <b style="color:var(--f-exp)">B 경험형</b></td>
+        <td colspan="2"><b>여기에는 대응하는 갈래가 없다.</b> 유형을 나눌 대상이 애초에 아니었다. 법령지식은 교육 기여가 70%다. 어떤 성향이든 반복하면 올라가므로, 유형별로 지식 수준이 갈린다고 보는 것은 Ⅲ장 분석과 어긋난다. 특정 유형이 절차에 약하다면 성향 탓이 아니라 <b>반복이 모자란 것</b>이다.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="note">정리하면 이렇다. Ⅵ~Ⅸ장이 던진 문제의식, 곧 <strong>사람마다 다른 것을 다르게 다뤄야 한다</strong>는 생각은 옳다. 다만 그 대상을 역량 전체로 넓게 잡은 것이 어긋남의 원인이었다. 다르게 다룰 것은 <strong>C·D등급, 곧 네 갈래의 기울기뿐</strong>이고, 나누는 근거도 검사지가 아니라 시뮬레이션 관찰에 둔다. 그 방법을 Ⅹ-7과 Ⅹ-8에서 다룬다.</p>
+
+  <h3>Ⅹ-3. 교육반응성 등급이 교육방법을 정한다</h3>
+
+  <p>Ⅴ장에서 나눈 네 등급은 그대로 교육 설계도가 된다. <strong>등급은 우열이 아니라 그 역량을 주로 무엇이 만들었는가를 가리킨다.</strong> 무엇이 만들었느냐에 따라 통하는 방법이 달라지고, <strong>공통으로 갈 것과 사람마다 따로 갈 것을 가르는 선도 여기서 그어진다.</strong></p>
+
+  <table>
+    <thead><tr><th style="width:15%">등급</th><th style="width:24%">해당 요소</th><th style="width:25%">어떤 방법이 통하는가</th><th>모두 같이 / 사람마다 따로</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b style="color:var(--f-edu)">A · 교육형</b><br><span class="note">교육훈련이 만든 것<br>교육 기여 50%↑</span></td>
+        <td>K1 법령·제도, K2 전술·공학<br>S1 지휘절차, S2 무선통신</td>
+        <td>반복해서 몸에 붙이면 된다. 개인차가 거의 없다.</td>
+        <td rowspan="3" style="vertical-align:middle;background:var(--f-edu-lt)"><b>모두 같이</b><br><span class="note">교육이나 조직이 만든 것이니 같은 내용을 같은 순서로 모두에게 준다. 오히려 사람마다 다르게 가르치면 표준이 흔들려 현장에서 서로 맞지 않는다.</span></td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--f-exp)">B · 경험형</b><br><span class="note">현장경험이 만든 것<br>교육 기여 30~49%</span></td>
+        <td>K3 상황패턴, K4 편향 메타지식<br>S3 상황인식, S4 의사결정<br>S5 자원운용, S6 브리핑, A4 자기인식<br><b>C1 확증편향</b></td>
+        <td>겪어야 는다. 다만 실제 출동 대신 시뮬레이션으로 대신 겪게 할 수 있다.</td>
+      </tr>
+      <tr>
+        <td><b style="color:var(--f-raise)">C · 문화형</b><br><span class="note">성장과정·조직문화가 만든 것<br>교육 기여 20~29%</span></td>
+        <td>A1 안전 최우선 가치<br><b>C2 터널시야</b></td>
+        <td>강의로는 움직이지 않는다. 순직 사례를 마주하게 하고, 조직이 무엇을 상 주고 무엇을 벌하는지로 전해진다. 터널시야는 없앨 수 없으니 끊는 습관을 몸에 붙인다.</td>
+      </tr>
+      <tr style="background:var(--f-gene-lt)">
+        <td><b style="color:var(--f-gene)">D · 기질형</b><br><span class="note">타고난 기질이 만든 것<br>교육 기여 20% 미만</span></td>
+        <td>S7 압박하 수행, A2 결단<br>A3 개방성, A5 정서안정<br><b>C3 과각성·정상화편향</b></td>
+        <td>가르쳐서 바꾸기 어렵다. 사람마다 이미 다르게 굳어 있어 같은 말을 들려줘도 닿는 사람과 닿지 않는 사람이 갈린다.</td>
+        <td style="background:var(--f-gene-lt)"><b>사람마다 따로</b><br><span class="note">타고나거나 자라면서 굳은 것이니 관찰해서 그 사람 것만 다룬다. 바꾸기 어려운 부분은 절차와 도구가 대신 받치게 한다.</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="note">인지 왜곡 셋은 등급이 서로 다르다는 점에 주의한다. <strong>C1 확증편향은 뿌리가 경험이라 B등급</strong>이고, 시뮬레이션으로 다룰 수 있는 유일한 왜곡이다. <strong>C2 터널시야는 C등급</strong>으로 없애지는 못하되 끊는 습관을 만들 수 있고, <strong>C3 과각성·정상화편향은 D등급</strong>으로 개인에게 맡기지 말고 조직이 받쳐야 한다.</p>
+
+  <h3>Ⅹ-4. 등급을 교육목표로 옮기면 세 가지 과제가 된다</h3>
+
+  <p>네 등급을 교육목표의 언어로 바꾸면, 교육이 해야 할 일이 성격이 다른 세 가지로 갈린다. <strong>다지기, 기르기, 바로잡기</strong>다. 셋은 서로를 대신하지 못하고 순서가 있다.</p>
+
+  <p><strong>다지지 않으면 기를 수 없고, 길러 보지 않으면 무엇이 기울었는지 드러나지도 않는다.</strong> 절차가 아직 손에 익지 않은 교육생에게 판단을 요구하면 절차를 떠올리는 데 머리를 다 쓰고 판단할 여력이 남지 않는다. 판단을 해 본 적이 없는 교육생에게서는 어느 쪽으로 기우는지조차 관찰되지 않는다.</p>
+
+  <div class="layers">
+    <div class="layer l1">
+      <div class="lh"><span>과제 1</span><b>다지기</b><span>A등급 · 교육형</span></div>
+      <div class="lb">
+        <h4>기본을 다져, 누구든 치명적인 절차를 빠뜨리지 않고 나가게 한다</h4>
+        <p>지휘 선언, 지휘소 설치, 초기 상황보고, 안전관리 지정, 대원 위치 파악. 타고난 성향이 어떻든 전원이 몸으로 익혀야 한다. 여기서 미달이 나오면 교육생 탓이 아니다. 우리가 충분히 반복시키지 않은 것이다.</p>
+        <p class="who">반복 숙달·체크리스트·사이버 반복 · 전원 공통</p>
+      </div>
+    </div>
+    <div class="layer l2">
+      <div class="lh"><span>과제 2</span><b>기르기</b><span>B등급 · 경험형</span></div>
+      <div class="lb">
+        <h4>판단을 길러, 상황을 더 정확히 읽고 더 나은 전략을 고르게 만든다</h4>
+        <p>절차를 하나도 빠뜨리지 않고도 상황을 잘못 읽을 수 있다. 잘못 읽은 상황 위에 세운 계획은 아무리 정교해도 틀린 계획이다. 빠뜨리지 않게 하는 것만으로는 여기까지 오지 못한다. <strong>교육 자원을 가장 많이 쏟아야 할 곳이다.</strong></p>
+        <p class="who">시나리오 다양화·간접 경험 축적 · 전원 공통</p>
+      </div>
+    </div>
+    <div class="layer l3">
+      <div class="lh"><span>과제 3</span><b>바로잡기</b><span>C·D등급 · 문화형·기질형</span></div>
+      <div class="lb">
+        <h4>기울기를 바로잡아, 자기 성향이 판단을 어느 쪽으로 미는지 알게 한다</h4>
+        <p>타고난 성향은 바꿀 수 없다. 그러나 그 성향이 판단을 어느 쪽으로 미는지는 배울 수 있다. 사람마다 기우는 방향이 다르니 강의로는 닿지 않는다. 디브리핑 말고는 방법이 없다.</p>
+        <p class="who">관찰에 근거한 디브리핑·기록 축적 · 사람마다 따로</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pull" style="border-left-color:var(--f-exp)">
+    세 과제는 <strong>대상도 다르고 방법도 다르다.</strong> 다지기와 기르기는 모두에게 같은 내용을 같은 순서로, 바로잡기는 사람마다 다른 내용을 관찰에 근거해서. 아래 Ⅹ-5와 Ⅹ-6은 앞의 둘을, Ⅹ-7과 Ⅹ-8은 마지막 하나를 다룬다.
+  </div>
+
+  <h3>Ⅹ-5. 기르기를 훈련하는 순서</h3>
+
+  <p>"판단을 끌어올린다"는 말만으로는 시간표를 짤 수 없다. B등급 요소를 현장에서 쓰이는 순서대로 늘어놓으면 훈련할 지점이 드러난다. 상황을 읽고(S3), 전략을 정하고(S4), 자원을 배치하고(S5), 다시 살펴 고치는 네 마디다. <strong>앞마디에서 생긴 오류는 뒤로 갈수록 커진다.</strong></p>
+
+  <div class="chain">
+    <div class="cstep"><b>① 상황평가 <span style="font-size:11px;color:var(--ink-3)">S3</span></b><p>지금 어떤 상태이고 앞으로 어떻게 될지를 읽는다. 결과물은 CAN 보고.</p><span class="fail">정보가 없어서가 아니라 잘못 읽어서 실패한다. 처음 세운 짐작을 붙들고(C1), 한곳만 보다가(C2).</span></div>
+    <div class="cstep"><b>② 전략설정 <span style="font-size:11px;color:var(--ink-3)">S4</span></b><p>공격이냐 방어냐, 대응의 큰 방향을 정한다.</p><span class="fail">근거 없이 늘 하던 대로 고르거나, 결심을 미루다 때를 놓친다.</span></div>
+    <div class="cstep"><b>③ 대응계획 <span style="font-size:11px;color:var(--ink-3)">S5</span></b><p>자원을 어디에 놓고 누구에게 무엇을 맡길지 정한다.</p><span class="fail">실제 자원과 계획이 어긋나고, 한 사람이 너무 많이 떠안고, 안전관리가 빠진다.</span></div>
+    <div class="cstep"><b>④ 실행·환류 <span style="font-size:11px;color:var(--ink-3)">S3·S4 반복</span></b><p>다시 살피고 계획을 고친다. 필요하면 지휘권을 넘긴다.</p><span class="fail">상황은 바뀌었는데 계획이 그대로다.</span></div>
+  </div>
+
+  <p>①이 틀리면 ②③④가 통째로 무너진다. 반대로 ④가 살아 있으면 ①의 실수도 되돌릴 수 있다. 그래서 시간을 쏟는 순서가 정해진다.</p>
+
+  <div class="card">
+    <h4>훈련 우선순위</h4>
+    <p style="font-size:16px;margin:6px 0 10px"><b>① 상황평가 &nbsp;&gt;&nbsp; ④ 실행·환류 &nbsp;&gt;&nbsp; ② 전략설정 &nbsp;&gt;&nbsp; ③ 대응계획</b></p>
+    <p class="note" style="margin:0">지금 집합교육에서 시간이 가장 많이 들어가는 곳은 ③ 대응계획 서식이다. 결과물이 눈에 보이고 채점하기 쉬우니 자연히 비중이 커진다. 그러나 서식을 아무리 잘 채워도 ①이 틀렸다면 <strong>틀린 계획을 정확하게 적어 놓은 종이</strong>가 될 뿐이다. 시수를 다시 나눌 때 가장 먼저 손볼 곳이 여기다.</p>
+  </div>
+
+  <h3>Ⅹ-6. 공통 접근: 다지기와 기르기를 위한 다섯 가지</h3>
+
+  <p>개인차는 절차가 없는 곳에서 가장 크게 벌어진다. 공통 접근의 목적은 <strong>성향이 끼어들 자리를 줄이는 데</strong> 있다.</p>
+
+  <div class="strat">
+    <header><span class="k">공통 1</span><h3>판단의 순서를 몸에 새긴다</h3></header>
+    <div class="body">
+      <p>상황을 읽고, 전략을 정하고, 계획을 세우고, 다시 살피는 순서를 하나의 흐름으로 정해 놓고 모든 시나리오에서 똑같이 반복시킨다. 성향이 어떻든 생각이 같은 길로 흐르게 만드는 것이 개인차를 줄이는 가장 강한 방법이다.</p>
+      <p class="tagline">절차가 없는 곳에서 사람 차이가 가장 크게 벌어진다.</p>
+    </div>
+  </div>
+
+  <div class="strat">
+    <header><span class="k">공통 2</span><h3>A등급 절차를 몸에 붙여 머리를 비워 준다</h3></header>
+    <div class="body">
+      <p>지휘 선언, 지휘소 설치, CAN 보고, 조직 편성을 생각하지 않고도 나올 만큼 반복시킨다. 이것이 손에 붙어야 남은 머리를 상황을 읽고 전략을 고르는 데 쓸 수 있다. 압박 속에서 버티는 힘(S7)이 타고난 기질에 좌우된다는 한계를 피해 가는 길은 이것뿐이다.</p>
+      <p class="tagline">절차를 몸에 붙이는 것은 절차 때문이 아니라 판단을 위해서다.</p>
+    </div>
+  </div>
+
+  <div class="strat">
+    <header><span class="k">공통 3</span><h3>다시 살펴볼 시각을 미리 정해 둔다</h3></header>
+    <div class="body">
+      <p>한번 세운 계획을 스스로 의심하기는 대단히 어렵다. 확증편향(C1)은 개인의 각성에 맡겨서는 깨지지 않는다. 시간과 절차가 대신 깨 주도록 만든다. 일정 시간마다 다시 보고하게 하고, 훈련 중에 잠깐 멈춰 세우고, 신호어를 정해 두고, 상황판단회의를 언제 여는지 기준을 못 박는다.</p>
+      <p class="tagline">스스로 의심하기를 기대하지 말고, 의심할 시각을 정해 둔다.</p>
+    </div>
+  </div>
+
+  <div class="strat">
+    <header><span class="k">공통 4</span><h3>다른 의견이 들어올 길을 훈련에 넣는다</h3></header>
+    <div class="body">
+      <p>개방성(A3)은 교육훈련 기여가 15%에 그치는 기질형(D등급) 요소다. 가르쳐서 늘리려는 시도는 대체로 실패한다. 대신 귀가 열리지 않은 지휘관에게도 말이 닿도록 길을 내고, 그 길을 쓰는 연습을 시킨다. 안전점검관이 지휘관에게 곧바로 보고하게 하고, 같은 문제가 두 번 올라오면 반드시 답하게 하고, 상황판단회의에서 반대 의견을 먼저 듣는 순서를 고정한다.</p>
+      <p class="tagline">듣는 사람을 바꾸는 대신, 말이 닿는 길을 바꾼다.</p>
+    </div>
+  </div>
+
+  <div class="strat">
+    <header><span class="k">공통 5</span><h3>압박을 조금씩 올려 가며 겪게 한다</h3></header>
+    <div class="body">
+      <p>타고난 스트레스 한계선(A5)은 짧은 기간에 올라가지 않는다. 그러나 한계선을 넘은 상태에서도 A등급 절차만은 굴러가게 하는 수준에는 훈련으로 도달할 수 있다. 시간 압박과 소음, 정보의 양을 회차마다 조금씩 높이되, 매 회차를 반드시 성공으로 끝맺어 훈련 자체를 피하게 되는 일이 없도록 관리한다.</p>
+      <p class="tagline">긴장을 낮추는 훈련이 아니라, 긴장 속에서도 굴러가게 하는 훈련이다.</p>
+    </div>
+  </div>
+
+  <h3>Ⅹ-7. 개별 접근, 무엇을 바로잡을 것인가. 기질형(D등급)이 만드는 네 갈래 기울기</h3>
+
+  <p>사람마다 따로 다뤄야 할 것은 D등급 네 요소와 인지 한계 셋이다. 이것을 현장 행동으로 옮기면 <strong>네 갈래의 기울기</strong>가 나온다. 검사지로 미리 나눈 유형이 아니라, Ⅲ·Ⅳ장에서 이미 확인한 요소를 시뮬레이션에서 눈으로 확인하는 방식이다.</p>
+
+  <table>
+    <thead><tr><th style="width:15%">기울기</th><th style="width:26%">뿌리가 되는 요소</th><th style="width:29%">한쪽 끝</th><th>반대쪽 끝</th></tr></thead>
+    <tbody>
+      <tr><td><b>결단</b></td><td>A2 책임수용·결단<br><span class="note">교육 15% · 기질 35% · 성장 30%</span></td><td><b>속단형</b> 정보가 다 모이기 전에 정한다</td><td><b>지연형</b> 더 알아보려다 때를 놓친다</td></tr>
+      <tr><td><b>개방</b></td><td>A3 개방성 + C1 확증편향<br><span class="note">교육 15% · 기질 40% · 성장 30%</span></td><td><b>고수형</b> 처음 판단을 끝까지 끌고 간다</td><td><b>동요형</b> 새 정보마다 판단이 바뀐다</td></tr>
+      <tr><td><b>위험</b></td><td>A1 안전 최우선 가치 + C3 정상화편향<br><span class="note">교육 25% · 성장 35% · 경험 25%</span></td><td><b>돌파형</b> 구조 가능성을 낙관하고 들어간다</td><td><b>유보형</b> 안전을 들어 진입을 미룬다</td></tr>
+      <tr><td><b>각성</b></td><td>S7 압박하 수행 + A5 정서안정 + C2 터널시야<br><span class="note">교육 10~15% · 기질 45~50%</span></td><td colspan="2"><b>협착형</b> 한계선이 낮아 한곳에 시선이 붙는다. 이 축은 양쪽 끝이 아니라 <b>한계선의 높낮이</b> 문제이므로 낮은 쪽만 다룬다.</td></tr>
+    </tbody>
+  </table>
+
+  <p class="note">앞의 세 갈래는 <strong>양쪽 끝이 다 위험하고 가운데가 가장 좋다.</strong> 어느 쪽으로 기울었는지가 그 사람에게 무엇을 해 줄지를 정한다. 아래에서 갈래별로 뿌리와 처방을 정리한다.</p>
+
+  <div class="ax">
+    <div class="axh"><span class="axn">갈래 1</span><h4>결단 — 언제 마음을 정하는가</h4></div>
+    <div class="poles">
+      <div class="pole L"><span class="tname">속단형</span>첫인상으로 전략을 정해 놓고, 그 뒤로 들어오는 정보는 확인용으로만 쓴다. 확증편향(C1)으로 들어가는 입구다.
+        <span class="rt"><b>뿌리</b> 경험에서 온 패턴 신뢰와 타고난 자기확신. 경력이 쌓일수록 강해진다.</span></div>
+      <div class="pole R"><span class="tname">지연형</span>분석은 정확한데 결심이 늦다. 정하지 않는 것도 하나의 결정이라는 사실을 놓친다.
+        <span class="rt"><b>뿌리</b> 실수를 두려워하는 기질과 빈틈없어야 한다고 배운 성장과정. 경험이 적을수록 심해진다.</span></div>
+    </div>
+    <p class="q">디브리핑에서 이렇게 묻는다. "결심하던 그때 무엇을 알고 있었고 무엇을 몰랐습니까. 5분만 더 기다렸다면 무엇이 달라졌겠습니까."</p>
+    <p class="fixv"><b>처방</b> 속단형에게는 다른 가능성 두 가지를 반드시 말하게 한다. 지연형에게는 결심 시각을 미리 못 박고, 지금 아는 것의 7할이면 정한다는 규칙을 훈련시킨다.</p>
+  </div>
+
+  <div class="ax">
+    <div class="axh"><span class="axn">갈래 2</span><h4>개방 — 판단을 언제 바꾸는가</h4></div>
+    <div class="poles">
+      <div class="pole L"><span class="tname">고수형</span>어긋나는 정보가 들어와도 예외로 넘긴다. 상황이 바뀌었는데 계획이 그대로인 실패가 여기서 나온다.
+        <span class="rt"><b>뿌리</b> 성공 경험의 누적이 가장 크다. 여기에 남의 말을 잘 받아들이지 않는 기질이 겹치면 굳어진다.</span></div>
+      <div class="pole R"><span class="tname">동요형</span>대원 입장에서는 방침이 계속 흔들려 무엇을 해야 할지 알 수 없다.
+        <span class="rt"><b>뿌리</b> 불안이 높은 기질과 판단을 검증해 본 경험의 부족.</span></div>
+    </div>
+    <p class="q">디브리핑에서 이렇게 묻는다. "판단을 바꾼(또는 그대로 둔) 근거가 된 정보는 무엇이었습니까. 그 정보는 언제 들어왔습니까."</p>
+    <p class="fixv"><b>처방</b> 고수형에게는 정해진 시각마다 다시 보고하게 하고, 훈련 중 교수가 어긋나는 단서를 계속 던져 언제 판단을 고치는지 본다. 동요형에게는 바꿀 조건을 미리 말하게 한다. "이 조건이 되면 방어로 바꾼다"를 계획 단계에서 적어 두게 하는 식이다.</p>
+  </div>
+
+  <div class="ax">
+    <div class="axh"><span class="axn">갈래 3</span><h4>위험 — 어느 쪽 실패가 더 두려운가</h4></div>
+    <div class="poles">
+      <div class="pole L"><span class="tname">돌파형</span>대원 순직으로 이어진 지휘 실패의 상당수가 이쪽 끝에서 나온다. 위협을 축소해 읽는 정상화편향(C3)이 함께 나타난다.
+        <span class="rt"><b>뿌리</b> 위험을 감수하는 기질, 사명감을 앞세운 성장과정, 무사히 넘긴 경험의 누적. 셋이 겹치면 가장 위험해진다.</span></div>
+      <div class="pole R"><span class="tname">유보형</span>살릴 수 있었던 사람을 놓치는 실패가 생긴다. 그런데 이 실패는 기록에 남지 않아 배우지도 못한다.
+        <span class="rt"><b>뿌리</b> 사고를 가까이서 겪은 경험과 위험을 피하는 기질.</span></div>
+    </div>
+    <p class="q">디브리핑에서 이렇게 묻는다. "진입을(또는 유예를) 정하실 때 두 가지 실패 중 어느 쪽이 더 걱정되셨습니까. 그 판단은 상황에서 나온 것입니까, 평소 성향에서 나온 것입니까."</p>
+    <p class="fixv"><b>처방</b> 양쪽 모두 판단 근거를 소리 내어 말하게 하는 것이 핵심이다. 요구조자가 살아 있다고 보는 근거와 대원을 뺄 조건을 한자리에서 함께 말하게 하면, 성향이 아니라 상황이 판단하게 된다.</p>
+  </div>
+
+  <div class="ax">
+    <div class="axh"><span class="axn">갈래 4</span><h4>각성 — 압박을 얼마나 버티는가</h4></div>
+    <div class="poles">
+      <div class="pole L" style="grid-column:1 / -1"><span class="tname">협착형</span>심박이 일정 수준을 넘으면 화점이나 특정 무전에 시선이 붙어 전체 상황과 대원 위치를 놓친다. 터널시야(C2)가 이렇게 나타난다. <b>훈련이 모자라서가 아니라 몸이 정상적으로 반응한 결과이므로 없앨 수 없다.</b>
+        <span class="rt"><b>뿌리</b> 스트레스에 대한 생리적 반응이 거의 전부다. 기질 기여가 45~50%로 16개 요소 중 가장 높다.</span></div>
+    </div>
+    <p class="q">디브리핑에서 이렇게 묻는다. "그 3분 동안 무엇을 보고 계셨습니까. 그때 반대편에서는 무슨 일이 있었습니까."</p>
+    <p class="fixv"><b>처방</b> 고치려 들지 않는다. 훈련 중 잠깐 멈춰 세우고 사방을 말로 보고하게 한다. 특정 신호어를 들으면 반사적으로 고개를 드는 습관을 들인다. 현장에서는 지휘보조요원이 옆에서 끊어 주도록 배치한다.</p>
+  </div>
+
+  <div class="card">
+    <h4>기울기별 처방 정리</h4>
+    <table style="margin:8px 0 0">
+      <thead><tr><th style="width:13%">유형</th><th style="width:30%">주로 어디서 왔는가</th><th style="width:12%">바뀔 수 있는가</th><th>무엇을 해 줄 것인가</th></tr></thead>
+      <tbody>
+        <tr><td><b>속단형</b></td><td>현장경험 + 기질(자기확신)</td><td>보통</td><td>다른 가능성 두 가지를 반드시 말하게 한다</td></tr>
+        <tr><td><b>지연형</b></td><td>기질(실수 두려움) + 성장과정</td><td>보통</td><td>결심 시각을 못 박고 7할 규칙을 훈련시킨다</td></tr>
+        <tr><td><b>고수형</b></td><td>현장경험(성공 누적) + 기질</td><td>낮음</td><td>정기 재보고, 어긋나는 단서 투입</td></tr>
+        <tr><td><b>동요형</b></td><td>기질(불안) + 경험 부족</td><td>높음</td><td>바꿀 조건을 미리 적게 한다</td></tr>
+        <tr><td><b>돌파형</b></td><td>기질 + 성장과정 + 경험 누적</td><td>낮음</td><td>진입 근거와 철수 조건을 함께 말하게 한다</td></tr>
+        <tr><td><b>유보형</b></td><td>현장경험(사고 목격) + 기질</td><td>보통</td><td>생존 가능성 근거를 말하게 하고, 유보한 사례를 함께 되짚는다</td></tr>
+        <tr><td><b>협착형</b></td><td>기질(생리적 스트레스 반응)</td><td>매우 낮음</td><td>잠깐 멈춤, 사방 보고, 신호어 훈련, 지휘보조요원 배치</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin:10px 0 0">바뀔 가능성이 낮은 유형은 <strong>고치려 들지 말고 절차와 도구가 대신 받쳐 주도록</strong> 설계한다. 협착형에게 "집중하지 마라"고 요구하는 것은 몸의 반응을 의지로 막으라는 말과 같다. 대신 멈춰 세워 주는 장치를 훈련과 현장 편성에 심는다. 이것이 Ⅴ장에서 D등급을 두고 "선발과 배치, 그리고 시스템의 몫"이라고 한 말의 실제 내용이다.</p>
+  </div>
+
+  <h3>Ⅹ-8. 개별 접근, 바로잡기는 어디서 이루어지는가</h3>
+
+  <p>바로잡기는 강의로 가르칠 수 없다. 지휘교수의 개입은 시뮬레이션 한 회차 안에서 네 번 일어나고, 그때마다 하는 일이 다르다.</p>
+
+  <table>
+    <thead><tr><th style="width:17%">언제</th><th style="width:29%">무엇을 하는가</th><th>왜 하는가</th></tr></thead>
+    <tbody>
+      <tr><td><b>① 들어가기 전</b></td><td>무엇을 볼 것인지 미리 알려 준다. 관찰할 갈래와 기준을 숨기지 않는다.</td><td>평가받는다는 긴장이 아니라 무엇이 관찰되는지 아는 상태로 들어가게 한다. 자기인식(A4)은 B등급이므로 훈련으로 늘릴 수 있고, 그 시작이 이 고지다.</td></tr>
+      <tr><td><b>② 진행 중 단서 투입</b></td><td>처음 판단과 어긋나는 단서를 계획적으로 던진다. 연기 색이 바뀌거나, 앞선 보고와 다른 무전이 오거나, 예상 밖 인원이 나온다.</td><td>확증편향(C1)이 나타나는지, 언제 판단을 고치는지를 본다. 개방 갈래를 확인할 수 있는 방법은 이것뿐이다.</td></tr>
+      <tr><td><b>③ 잠깐 멈춤</b></td><td>몰입해 있을 때 지금 사방 상황을 말로 보고하라고 요구한다.</td><td>터널시야(C2)를 강제로 끊으면서, 동시에 그 순간 무엇을 보고 있었는지가 드러난다. 각성 갈래를 직접 재는 지점이다.</td></tr>
+      <tr><td><b>④ 끝난 뒤 디브리핑</b></td><td>아래 네 단계를 따른다.</td><td>본 것을 그 사람의 자각으로 바꾼다. 바로잡기가 실제로 움직이는 곳은 여기뿐이다.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card">
+    <h4>디브리핑 네 단계</h4>
+    <div class="dbstep"><div class="dbnum">1</div><div>
+      <h4>무엇을 했는지 그대로 되짚는다</h4>
+      <p>영상과 무전 기록을 놓고 시간 순서대로 사실만 복원한다. 이 단계에서 교수의 해석이나 평가는 한마디도 넣지 않는다. 자기 행동을 남의 눈으로 보는 것, 그 자체가 시작이다.</p>
+    </div></div>
+    <div class="dbstep"><div class="dbnum">2</div><div>
+      <h4>그때 무엇을 보고 그렇게 판단했는지 꺼낸다</h4>
+      <p>본 것을 먼저 말하고 그다음에 묻는다. "12분쯤 후면 연기 색이 바뀐 뒤에도 공격 전략이 그대로였습니다. 그때 어떤 판단이셨습니까." 지적하는 것이 아니라, 본 사실을 내놓고 그 사람의 생각을 꺼내는 것이다.</p>
+    </div></div>
+    <div class="dbstep"><div class="dbnum">3</div><div>
+      <h4>네 갈래 중 어디로 기울었는지 함께 확인한다</h4>
+      <p>이번 수행이 어느 갈래의 어느 쪽으로 치우쳤는지를 같이 짚는다. 그 사람의 성격이 아니라 이번 회차에 나온 행동의 위치로 다룬다.</p>
+    </div></div>
+    <div class="dbstep"><div class="dbnum">4</div><div>
+      <h4>대책은 본인 입에서 나오게 한다</h4>
+      <p>교수가 처방을 내리지 않는다. 다음에 같은 상황이면 무엇을 다르게 하겠는지를 구체적인 행동으로 말하게 하고 그대로 적는다. 스스로 말한 것만 현장에서 나온다.</p>
+    </div></div>
+  </div>
+
+  <div class="ban">
+    <b>디브리핑에서 하지 않는 것.</b> 첫째, 사람을 규정하지 않는다. "당신은 우유부단하다" 같은 말은 방어를 부르고 배움을 막는다. 둘째, 유형으로 이름 붙이지 않는다. 어떤 성격 유형이라고 못 박는 순간 본인은 바꿀 수 없는 것으로 받아들이고 고치려는 마음을 접는다. 셋째, 결과부터 따지지 않는다. 결과가 나빴다는 데서 시작하면 판단 과정 대신 변명이 나온다. <b>다루는 것은 언제나 행동과 그 근거이지, 사람이 아니다.</b>
+  </div>
+
+  <p><strong>쌓여야 개별 접근이 완성된다.</strong> 회차마다 나온 결과를 네 갈래의 좌표로 적어 그 사람의 판단 기록으로 모은다. 한 번의 치우침은 그날 상황 탓일 수 있다. 그러나 같은 갈래에서 되풀이해 기울면 그것이 그 사람의 진짜 약점이다. 이 기록은 평가결과서(운영규정 제2조제6호)의 강점·약점 항목과 2년 주기 보수교육(제32조)에 그대로 이어 붙일 수 있다. 새로운 제도를 만들 필요가 없다.</p>
+
+  <h3>Ⅹ-9. 자격 단계마다 무게를 달리 둔다</h3>
+
+  <p>세 과제와 네 갈래는 모든 단계에 똑같이 적용되지만, 어디에 무게를 두느냐는 달라야 한다. 3단계 직무중심 체계로 바꾸는 설계에 그대로 넣을 수 있다.</p>
+
+  <table>
+    <thead><tr><th style="width:14%">단계</th><th style="width:21%">세 과제의 배분</th><th style="width:26%">판단 사슬 어디를</th><th>주로 볼 갈래</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>선착대장</b></td>
+        <td>다지기 70%<br>기르기 25%<br>바로잡기 5%</td>
+        <td><b>① 상황평가</b>와 초기 정형 행동. 처음 5분에 빠뜨린 것이 사고로 이어지므로, 빠뜨리지 않게 하는 것이 실제로 통하는 유일한 단계다.</td>
+        <td><b>각성 · 위험</b> 혼자 판단하는 상황이라 진입 결심의 기울기가 가장 위험하다.</td>
+      </tr>
+      <tr>
+        <td><b>지휘대장</b></td>
+        <td>다지기 30%<br>기르기 50%<br>바로잡기 20%</td>
+        <td><b>② 전략설정 · ③ 대응계획</b>. 자원을 어떻게 나누고 누구에게 무엇을 맡기느냐가 결과를 가른다.</td>
+        <td><b>결단 · 개방</b> 지휘 시간이 길어지면서 판단을 안 고치는 문제가 드러난다.</td>
+      </tr>
+      <tr>
+        <td><b>통제단장</b></td>
+        <td>다지기 15%<br>기르기 50%<br>바로잡기 35%</td>
+        <td><b>④ 실행·환류</b>와 기관 간 조정. 직접 판단하기보다 판단 체계가 굴러가게 만드는 능력이 대상이 된다.</td>
+        <td><b>개방</b> 정보가 사람을 거쳐 오므로, 올라온 이견을 정보로 다루는지가 갈림길이 된다.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="note">단계가 올라갈수록 바로잡기의 비중이 커진다. 위로 갈수록 정해진 절차보다 본인의 판단 성향이 결과를 좌우하기 때문이다. 통제단장 과정에서 디브리핑 시간을 강의 시간만큼 잡아야 하는 근거가 여기에 있다.</p>
+
+  <h3>Ⅹ-10. 지휘 모드로 갈아타기 — 배우가 역할에 들어가듯</h3>
+
+  <p class="lead">현장에 서는 순간 그 사람의 평소 성향이 아니라 <strong>역할이 요구하는 행동이 나와야 한다.</strong> 감독이 "액션"을 외치면 배우가 자기 성격과 무관하게 배역의 행동을 하듯, 지휘 선언과 함께 지휘 모드로 갈아타는 것이다. 이 절은 그 갈아타기를 훈련으로 만드는 방법을 다룬다.</p>
+
+  <h4>비유가 정확히 들어맞는 지점</h4>
+
+  <p>연기에서 배울 것이 세 가지 있다.</p>
+
+  <ul>
+    <li><b>배우는 성격을 바꾸지 않는다.</b> 소심한 배우가 폭군을 연기할 때 소심함이 사라지는 것이 아니다. 그 장면에서 해야 할 행동이 정해져 있고, 그것을 한다.</li>
+    <li><b>전환에는 신호가 있다.</b> "액션"이라는 한마디가 경계선이다. 그 앞과 뒤의 행동 기준이 다르다.</li>
+    <li><b>나오는 신호도 있다.</b> "컷"이 없으면 배역에서 빠져나오지 못한다. 들어가는 절차만 있고 나오는 절차가 없으면 사람이 상한다.</li>
+  </ul>
+
+  <h4>다만 배우가 연기하는 것은 유형이 아니라 행동이다</h4>
+
+  <p>여기서 한 가지를 분명히 해 두어야 한다. 배우에게 주어지는 것은 성격 유형이 아니라 <strong>그 장면에서 무엇을 하는가</strong>다. 대본에 "이 인물은 외향형"이라고만 적혀 있으면 배우는 아무것도 연기할 수 없다. "문을 열고 들어와 먼저 인사한다"라고 적혀야 연기가 된다.</p>
+
+  <p>지휘도 같다. 특정 혈액형이나 성격 유형으로 갈아타라는 지시에는 <strong>실행할 행동이 들어 있지 않다.</strong> 게다가 유형은 여러 특성의 묶음이라 통째로 켜면 필요한 것과 해로운 것이 함께 켜진다. 결단이 빠른 유형은 대체로 자기 판단을 잘 바꾸지 않는데, 지휘에서 앞엣것은 필요하고 뒤엣것은 위험하다. 묶음째 갈아타면 확증편향까지 함께 데려온다.</p>
+
+  <div class="pull">
+    그래서 갈아탈 대상을 유형이 아니라 <strong>지휘 모드</strong>로 정의한다. Ⅹ-7에서 나눈 네 갈래에는 각각 <strong>역할이 요구하는 자리</strong>가 있다. 평소 자기가 어느 쪽에 있든, 지휘 선언과 함께 그 자리로 옮겨 서는 것이 갈아타기다.
+  </div>
+
+  <h4>지휘 모드의 좌표 — 역할이 요구하는 네 자리</h4>
+
+  <table>
+    <thead><tr><th style="width:11%">갈래</th><th style="width:27%">역할이 요구하는 자리</th><th style="width:31%">그 자리에서 나와야 할 행동</th><th>어느 쪽에서 오든 같은 곳에 선다</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>결단</b></td>
+        <td>아는 것의 7할에서 정한다</td>
+        <td>결심 시각을 스스로 못 박고, 그 시각에 가진 정보로 방향을 밝힌다</td>
+        <td>속단형은 <b>기다리는 훈련</b>을, 지연형은 <b>끊는 훈련</b>을 한다. 도착점은 같다.</td>
+      </tr>
+      <tr>
+        <td><b>개방</b></td>
+        <td>방침은 지키되 정해진 시각에 반드시 다시 본다</td>
+        <td>재평가 시각마다 "지금도 같은 판단인가"를 소리 내어 확인한다</td>
+        <td>고수형은 <b>다시 보는 시각</b>을, 동요형은 <b>바꿀 조건</b>을 미리 정한다.</td>
+      </tr>
+      <tr>
+        <td><b>위험</b></td>
+        <td>두 실패를 한 저울에 함께 올린다</td>
+        <td>진입 근거와 철수 조건을 한자리에서 같이 말한다</td>
+        <td>돌파형도 유보형도 <b>한쪽만 말하는 것을 금지</b>당한다.</td>
+      </tr>
+      <tr>
+        <td><b>각성</b></td>
+        <td>한계선을 넘어도 정해진 절차는 굴러간다</td>
+        <td>시야가 좁아진 상태에서도 사방 보고와 대원 위치 확인이 나온다</td>
+        <td>한계선의 높낮이는 사람마다 다르나, <b>넘은 뒤의 행동은 같아야</b> 한다.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="note">이 네 자리를 합친 것이 지휘 모드다. 특정 성격 유형의 이름이 아니라 <strong>네 개의 행동 규격</strong>이므로, 어떤 성향을 가진 사람이든 같은 곳을 향해 훈련할 수 있다. 출발점만 다르고 도착점은 하나다.</p>
+
+  <h4>갈아타기를 만드는 여섯 장치 — 지휘교수가 훈련시킬 것</h4>
+
+  <div class="strat">
+    <header><span class="k">장치 1</span><h3>신호를 정한다</h3></header>
+    <div class="body">
+      <p>배우의 "액션"에 해당하는 것이 <strong>지휘 선언 무전</strong>이다. 이미 SOP에 있으나 우리는 이것을 보고 절차로만 가르쳐 왔다. 훈련에서는 이 한마디를 <strong>경계선</strong>으로 취급한다. 선언 이전은 한 사람이고, 선언 이후는 지휘관이다. 교수는 매 회차 이 지점을 짚어 주고, 선언이 흐리거나 늦으면 그 자체를 지적한다.</p>
+      <p class="tagline">경계가 흐릿하면 역할도 흐릿해진다.</p>
+    </div>
+  </div>
+
+  <div class="strat">
+    <header><span class="k">장치 2</span><h3>몸에 표시를 붙인다</h3></header>
+    <div class="body">
+      <p>지휘조끼를 입고 지휘소 자리에 서는 행위는 옷차림의 문제가 아니라 <strong>자기 자신에게 보내는 신호</strong>다. 배우가 분장을 마치는 순간과 같다. 훈련에서 조끼 착용을 생략하지 않게 하고, 착용 시점을 기록한다. 사소해 보이지만 전환을 몸으로 확인시키는 유일한 물리적 단계다.</p>
+      <p class="tagline">옷을 갈아입는 순간이 사람이 바뀌는 순간이다.</p>
+    </div>
+  </div>
+
+  <div class="strat">
+    <header><span class="k">장치 3</span><h3>역할이 말할 문장을 미리 정해 둔다</h3></header>
+    <div class="body">
+      <p>배우에게 대사가 있듯 지휘관에게도 <strong>고정 문장</strong>이 있어야 한다. 성향에 따라 흔들리지 않게 하는 가장 값싼 방법이다. 최소 네 문장을 정해 몸에 붙인다. 지휘 선언, 현재 판단과 그 근거, 방침을 바꿀 조건, 대원을 뺄 조건이다. <strong>말할 내용이 정해져 있으면 말이 나오지 않는 상황에서도 말이 나온다.</strong></p>
+      <p class="tagline">대사가 있는 배우는 무대에서 얼지 않는다.</p>
+    </div>
+  </div>
+
+  <div class="strat">
+    <header><span class="k">장치 4</span><h3>자기 연기를 보게 한다</h3></header>
+    <div class="body">
+      <p>배우는 모니터로 자기 연기를 확인한다. 지휘관에게는 <strong>영상 디브리핑</strong>이 그것이다. 말로 지적받는 것과 자기 모습을 보는 것은 전혀 다른 학습이다. Ⅹ-8의 첫 단계를 영상 없이 진행하면 효과가 절반으로 떨어진다. 시각이 흐려진 순간, 목소리가 올라간 순간, 보고를 흘려들은 순간은 본인이 화면에서 직접 봐야 인정된다.</p>
+      <p class="tagline">지적은 방어를 부르고, 영상은 인정을 부른다.</p>
+    </div>
+  </div>
+
+  <div class="strat">
+    <header><span class="k">장치 5</span><h3>대본 읽기가 아니라 몸으로 반복시킨다</h3></header>
+    <div class="body">
+      <p>배우가 대본을 눈으로 읽는 것과 무대에서 움직이는 것은 다른 훈련이다. 지휘도 강의실에서 절차를 아는 것과 소음과 시간 압박 속에서 그 절차가 나오는 것은 별개다. <strong>같은 장면을 여러 번 반복하되 조건을 조금씩 바꾼다.</strong> 배치를 바꾸고, 정보 도착 순서를 바꾸고, 압박을 올린다. 한 번의 완벽한 수행보다 흔들리는 조건에서의 다섯 번이 낫다.</p>
+      <p class="tagline">역할은 이해하는 것이 아니라 몸에 붙이는 것이다.</p>
+    </div>
+  </div>
+
+  <div class="strat">
+    <header><span class="k">장치 6</span><h3>나오는 절차를 반드시 만든다</h3></header>
+    <div class="body">
+      <p>가장 자주 빠뜨리는 장치다. 배우에게 "컷"이 없으면 배역에서 빠져나오지 못한다. 지휘관도 마찬가지다. <strong>지휘권 이양 절차와 상황 종료 선언</strong>이 역할에서 나오는 문이며, 이것이 흐릿하면 현장의 각성 상태가 일상으로 따라 들어온다. 훈련에서도 종료 절차를 생략하지 않는다. 상황 종료를 명확히 선언하고, 디브리핑을 마치고, 자리를 뜨는 순서를 지킨다.</p>
+      <p class="tagline">들어가는 문만 있고 나오는 문이 없으면 사람이 상한다.</p>
+    </div>
+  </div>
+
+  <h4>왜 이 방법이 통하는가</h4>
+
+  <p>성격심리학에는 <strong>상황의 강도</strong>라는 개념이 있다. 무엇을 해야 하는지가 분명하고, 기대가 명확하고, 결과가 곧바로 돌아오는 상황에서는 <strong>성격 차이가 행동에 덜 반영된다.</strong> 반대로 무엇을 해야 할지 모호한 상황일수록 사람마다 다르게 행동한다.</p>
+
+  <p>이것이 앞의 여섯 장치가 겨냥하는 지점이다. 지휘 현장을 <strong>강한 상황</strong>으로 만들면 개인의 기질이 결과에 미치는 몫이 줄어든다. 신호를 정하고, 문장을 정하고, 좌표를 정하는 일이 모두 여기에 해당한다. 성향을 고치는 것이 아니라 <strong>성향이 끼어들 여지를 줄이는 것</strong>이다.</p>
+
+  <div class="ban">
+    <b>다만 한계는 분명히 해 둔다.</b> 상황 강도 이론은 성격 차이가 <b>줄어든다</b>고 말할 뿐 사라진다고 말하지 않는다. 각성 갈래처럼 생리적 반응이 뿌리인 부분은 갈아타기로 넘어서지 못한다. 그래서 <b>Ⅹ-6의 공통 접근과 조직의 받침이 함께 있어야</b> 이 장치들이 작동한다. 갈아타기는 개인이 할 수 있는 최대치를 끌어내는 방법이지, 개인에게 모든 것을 맡기는 방법이 아니다.
+  </div>
+
+
+  <h3>Ⅹ-11. 맺으며</h3>
+
+  <p class="lead">Ⅲ장의 분석은 지휘 역량의 절반 가까이가 타고나거나 자라면서 굳은 것에서 온다고 말한다. 그렇다면 어떤 성향을 가진 사람이든 현장지휘관 자리에 서면 그 역할을 온전히 해내게 만들 수 있는가. <strong>있다. 다만 성격을 바꾸는 방식으로는 안 되고, 역할을 훈련하는 방식으로는 된다.</strong></p>
+
+  <p>타고난 기질은 어디서든 크게 변하지 않는다. 그런데 행동은 어떤 자리에 서느냐에 따라 크게 달라진다. 평소 말수 적은 사람이 무대에 오르면 달라지고, 순한 사람도 응급 상황에서는 단호해진다. 성격이 바뀐 것이 아니다. <strong>그 자리가 요구하는 행동이 켜진 것이다.</strong></p>
+
+  <p>항공에서 CRM이 자리를 잡은 이유가 정확히 이것이다. 권위적인 기장의 성격을 고치려 들지 않았다. 조종석에 앉았을 때 지켜야 할 행동을 정해 놓고, 그것을 성격과 무관한 직업의 기준으로 만들었을 뿐이다. 소방 지휘도 같은 길을 갈 수 있다.</p>
+
+  <div class="card">
+    <h4>이미 SOP에 있는 것들</h4>
+    <p style="margin-bottom:0">지휘조끼와 지휘소 자리, 지휘 선언 무전, 선언 직후의 고정된 첫 동작, 지휘권 이양 절차. 넷 다 이미 규정에 있다. 우리는 이것들을 <strong>보고와 절차</strong>로 가르쳐 왔다. 같은 행동을 <strong>역할이 바뀌는 신호</strong>로 가르치면 성향과 상관없이 켜지는 스위치가 된다. 새 제도를 만들자는 것이 아니라 <strong>같은 절차에 다른 의미를 붙이자</strong>는 것이며, 그 훈련 방법이 Ⅹ-10이다.</p>
+  </div>
+
+  <div class="pull">
+    <strong>지휘교수가 할 일.</strong> 지식을 넘겨주는 강사에서, 행동을 보고 그대로 되비쳐 주는 <strong>거울</strong>로 자리를 옮긴다. 우리가 길러야 할 것은 뛰어난 한 사람이 아니라 <strong>누가 그 자리에 서더라도 지휘가 성립하는 구조</strong>다. 성향은 그 사람의 것이지만 지휘는 역할의 것이다. 교육이 할 일은 성향을 고치는 것이 아니라 <strong>역할이 성향을 이기게 만드는 것</strong>이다.
+  </div>
+</section>
+<!-- Ⅹ -->
+<section>
+  <div class="sec-head"><span class="sec-num">Ⅺ</span><h2>실행 로드맵</h2></div>
+  <div class="road">
+    <div class="step">
+      <div class="when">단기 · 교육과정 개편 시</div>
+      <h4>디바이애싱(Debiasing) 및 전술적 일시정지 훈련 도입</h4>
+      <p>시뮬레이션 평가에 확증편향을 유도하는 함정 시나리오를 추가하고, 교수가 의도적으로 터널시야를 깨는 개입(Tactical Pause) 루틴을 신설한다.</p>
+    </div>
+    <div class="step">
+      <div class="when">중기 · 평가결과서 서식 개정</div>
+      <h4>역량 및 인지 패턴 프로파일형 결과서 도입</h4>
+      <p>KSA 세분 요소 및 C1~C3 인지 왜곡 발생 여부를 체크하여 피드백하는 서식으로 개편한다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Ⅺ -->
+<section>
+  <div class="sec-head"><span class="sec-num">Ⅻ</span><h2>방법론적 한계</h2></div>
+  <div class="caveat">
+    <h3>이 보고서를 인용할 때 반드시 함께 밝혀야 할 사항</h3>
+    <ul>
+      <li><b>기여도 수치는 실측치가 아니다.</b> 행동유전학·인지심리학·NTS 문헌의 경향을 이론적으로 대입한 값이다.</li>
+      <li><b>혈액형 성격설은 유사과학이다.</b> Ⅵ장의 혈액형 분석은 조직문화 내 통념을 참고용으로 대입한 것이다.</li>
+      <li><b>MBTI는 직무 능력을 예측하지 않는다.</b> Ⅶ장의 분석은 인지·행동 경향을 교육설계에 참고하기 위함이다.</li>
+      <li><b>인지 왜곡(터널시야 등)은 보편적 생리 현상이다.</b> 이를 개인의 자질 부족으로 평가해서는 안 되며, 시스템적 보완(Debiasing)의 대상으로 접근해야 한다.</li>
+          <li><b>성향 도구의 근거 수준이 서로 다르다.</b> 혈액형은 성격과의 연관이 대규모 연구에서 반복적으로 지지되지 않았고, MBTI는 직무성과 예측력이 낮으며 재검사 시 유형 변동이 크다. Big Five·HEXACO는 상대적으로 견고하나 개인 판정 근거로는 여전히 부족하다. <b>Ⅵ~Ⅸ장은 내부 사고 실험이며, 선발·평가·배치의 근거로 사용해서는 안 된다.</b> 개별화의 1차 근거는 시뮬레이션에서 관찰된 행동(Ⅹ-4)에 둔다.</li>
+</ul>
+  </div>
+</section>
+
+<footer>
+  현장지휘 역량의 형성요인과 교육 가능성에 관한 분석 · 내부 검토용<br>
+  참고 근거 — 현장지휘관 자격인증제 운영규정(소방청훈령 제417호), 지휘통제절차 해설(2024), 인지심리학 및 소방 의사결정 연구(Endsley, 1995; Klein, 1998; Grossman, 2008), 16Personalities MBTI Framework
+</footer>
+</div>
+</div>
+
+
+</div>
+
+
+
+<script>
+(function(){
+  var secs=[].slice.call(document.querySelectorAll('#main section')),
+      list=document.getElementById('sbList'),
+      sb=document.getElementById('sidebar'),
+      mainEl=document.getElementById('main'),
+      btn=document.getElementById('menu-btn'),
+      prog=document.getElementById('prog'),
+      links=[],targets=[],manual=false;
+
+  var clean=function(el){ return el.textContent.split(/\s+/).join(' ').trim(); };
+
+  secs.forEach(function(sec,i){
+    var num=sec.querySelector('.sec-num'), h2=sec.querySelector('h2');
+    if(!h2) return;
+    var id='sec'+i; sec.id=id;
+    var t2=clean(h2);
+    var item=document.createElement('div'); item.className='sb-item';
+    var a=document.createElement('a');
+    a.href='#'+id; a.className='sb-link'; a.title=t2;
+    a.innerHTML='<span class="sl-icon ic-'+(i%6)+'"></span><span class="sl-tx"></span>';
+    a.children[0].textContent=num?num.textContent:'';
+    a.children[1].textContent=t2;
+    item.appendChild(a); links.push(a); targets.push(sec);
+
+    var subs=[].slice.call(sec.querySelectorAll('h3'));
+    if(subs.length){
+      var box=document.createElement('div'); box.className='sb-sub';
+      subs.forEach(function(h3,j){
+        var sid=id+'_'+j; h3.id=sid;
+        var raw=clean(h3), mm=raw.match(/^([^.]+[.])\s*(.*)$/);
+        var sa=document.createElement('a'); sa.href='#'+sid; sa.title=raw;
+        sa.innerHTML='<span class="n"></span><span class="t"></span>';
+        sa.children[0].textContent=mm?mm[1]:'';
+        sa.children[1].textContent=mm?mm[2]:raw;
+        box.appendChild(sa); links.push(sa); targets.push(h3);
+      });
+      item.appendChild(box);
+    }
+    list.appendChild(item);
+  });
+
+  var wide=function(){ return window.innerWidth>1180; };
+  function setOpen(open){
+    if(wide()){ sb.classList.toggle('hidden',!open); sb.classList.remove('shown'); mainEl.classList.toggle('full',!open); }
+    else{ sb.classList.toggle('shown',open); sb.classList.remove('hidden'); mainEl.classList.add('full'); }
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.title=(open?'목차 접기':'목차 펼치기')+' (Alt+M)';
+  }
+  function isOpen(){ return wide() ? !sb.classList.contains('hidden') : sb.classList.contains('shown'); }
+  function auto(){ if(!manual) setOpen(wide()); }
+  btn.addEventListener('click',function(){ manual=true; setOpen(!isOpen()); });
+  document.addEventListener('keydown',function(e){
+    if(e.altKey&&(e.key==='m'||e.key==='M')){ manual=true; setOpen(!isOpen()); }
+  });
+  links.forEach(function(a){ a.addEventListener('click',function(){ if(!wide()) setTimeout(function(){setOpen(false);},140); }); });
+
+  var ticking=false;
+  function sync(){
+    ticking=false;
+    var y=window.scrollY+92, cur=0;
+    for(var i=0;i<targets.length;i++){
+      if(targets[i].getBoundingClientRect().top+window.scrollY<=y) cur=i;
+    }
+    links.forEach(function(a,i){ a.classList.toggle('active', i===cur); });
+    var host=links[cur].parentNode;
+    var item=host.classList.contains('sb-sub') ? host.parentNode : host;
+    [].forEach.call(list.children,function(c){ c.classList.toggle('open', c===item); });
+    if(isOpen()){
+      var r=links[cur].getBoundingClientRect();
+      if(r.top<90||r.bottom>window.innerHeight-24) sb.scrollTop += r.top - window.innerHeight/2;
+    }
+    var h=document.documentElement;
+    var pct=h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100;
+    prog.style.width=Math.min(100,Math.max(0,pct))+'%';
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(sync);} },{passive:true});
+  window.addEventListener('resize',function(){ auto(); sync(); });
+  auto(); sync();
+})();
+</script>
+</body>
+</html>
