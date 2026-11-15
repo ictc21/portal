@@ -377,7 +377,7 @@
   }
   .services-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 1px;
     background: var(--border);
     border: 1px solid var(--border);
@@ -487,6 +487,48 @@
     transition: opacity 0.2s, transform 0.2s;
   }
   .service-card:hover .card-arrow { opacity: 1; transform: translateX(0); }
+
+  /* ── 가로 2칸 카드 · 다중 링크 (전자 전술상황판) ── */
+  .card-wide { grid-column: span 2; }
+  .card-wide .card-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 1rem;
+  }
+  .card-main-link { color: inherit; text-decoration: none; }
+  /* 카드 전체를 '바로가기' 클릭 영역으로 */
+  .card-main-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .card-actions {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 0.9rem;
+  }
+  .card-action {
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    padding: 6px 12px;
+    border: 1px solid var(--border-hover);
+    border-radius: 2px;
+    color: var(--text-sub);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .card-action:hover { border-color: var(--card-color); color: var(--text); }
+  .card-action.primary { background: var(--card-color); border-color: var(--card-color); color: #fff; font-weight: 500; }
+  .card-action.primary:hover { filter: brightness(1.1); color: #fff; }
+
+  /* 메뉴 항목 증가 → 좁은 데스크톱에서는 햄버거 메뉴로 전환 */
+  .nav-links { gap: 1.5rem; }
+  .nav-links a { white-space: nowrap; }
+  @media (max-width: 960px) {
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    .mobile-drawer { display: block; }
+  }
 
   /* ── IMAGE PROMPT SECTION ── */
   .img-prompt-section {
@@ -692,6 +734,11 @@
     .card-title { font-size: 0.9rem; margin-bottom: 0; }
     .card-num { font-size: 2rem; top: 0.75rem; right: 0.75rem; }
     .card-icon { width: 30px; height: 30px; font-size: 14px; margin-bottom: 0.5rem; }
+    .card-wide { grid-column: auto; }
+    .card-wide .card-features { display: none; }
+    .services-grid > .service-card:last-child { grid-column: span 2; }
+    .card-actions { margin-top: 0.6rem; gap: 4px; }
+    .card-action { font-size: 10px; padding: 5px 8px; }
 
     footer { padding: 0.75rem 1.25rem; }
     .footer-meta { display: none; }
@@ -727,6 +774,8 @@
     <li><a href="https://ictc21.github.io/dbf/" target="_blank">VR 디브리핑</a></li>
     <li><a href="https://ictc21.github.io/ev/" target="_blank">실기평가</a></li>
     <li><a href="https://ictc21.github.io/sop100/board.html" target="_blank">커뮤니티</a></li>
+    <li><a href="https://ictc21.github.io/ic_board/" target="_blank">전술상황판</a></li>
+    <li><a href="https://ictc-webtoon.vercel.app/" target="_blank">웹툰</a></li>
     <li><a href="https://ictc21.github.io/sop100/chat_vcpa.html" target="_blank"><span class="nav-badge">로그인</span></a></li>
   </ul>
   <button class="nav-hamburger" id="hamburger" aria-label="메뉴 열기">
@@ -741,6 +790,8 @@
   <a href="https://ictc21.github.io/dbf/" target="_blank">VR 디브리핑 <span class="drawer-arrow">→</span></a>
   <a href="https://ictc21.github.io/ev/" target="_blank">실기평가 <span class="drawer-arrow">→</span></a>
   <a href="https://ictc21.github.io/sop100/board.html" target="_blank">커뮤니티 <span class="drawer-arrow">→</span></a>
+  <a href="https://ictc21.github.io/ic_board/" target="_blank">전자 전술상황판 <span class="drawer-arrow">→</span></a>
+  <a href="https://ictc-webtoon.vercel.app/" target="_blank">ICTC 웹툰 <span class="drawer-arrow">→</span></a>
   <a href="https://ictc21.github.io/sop100/chat_vcpa.html" target="_blank" class="login-link">🔑 구글 로그인 <span class="drawer-arrow">→</span></a>
 </div>
 
@@ -766,7 +817,7 @@
   </div>
 
   <p class="hero-desc">
-    SOP 지휘통제절차부터 AI 지휘참모, VR 현장 디브리핑까지 —
+    SOP 지휘통제절차부터 AI 지휘참모, VR 현장 디브리핑, 전자 전술상황판, 교육 웹툰까지 —
     현장지휘관 양성에 필요한 모든 역량강화 시스템을 하나의 포탈에서.
   </p>
 
@@ -791,7 +842,7 @@
 <!-- SERVICES -->
 <section class="services" id="services">
   <div class="section-divider">
-    <span class="section-divider-label">통합 서비스 — FIVE SYSTEMS</span>
+    <span class="section-divider-label">통합 서비스 — SEVEN SYSTEMS</span>
     <div class="section-divider-line"></div>
   </div>
 
@@ -873,6 +924,44 @@
         <li>지휘 노하우 Q&A</li>
         <li>기수별 네트워킹</li>
         <li>교육 자료 아카이브</li>
+      </ul>
+      <span class="card-arrow">→</span>
+    </a>
+
+    <!-- 06 전자 전술상황판 -->
+    <div id="board" class="service-card card-wide" style="--card-color: #f97316;">
+      <div class="card-num">06</div>
+      <div class="card-icon" style="background:rgba(249,115,22,0.1); border-color:rgba(249,115,22,0.2);">🗺️</div>
+      <div class="card-tag">TACTICAL BOARD</div>
+      <h2 class="card-title"><a class="card-main-link" href="https://ictc21.github.io/ic_board/" target="_blank">전자 전술상황판</a></h2>
+      <p class="card-desc">재난현장 표준작전절차(SOP) 기반의 전자 전술상황판. 자원 배치와 대응 진행 상황을 한 화면에서 관리하고 기록·복기까지 지원.</p>
+      <ul class="card-features">
+        <li>투입 자원 현황 관리</li>
+        <li>경과 시간 · 타이머</li>
+        <li>진행 단계 체크</li>
+        <li>기록 · 복기 및 참고자료</li>
+        <li>저장 · 불러오기</li>
+        <li>스크린샷 · 전체화면</li>
+      </ul>
+      <div class="card-actions">
+        <a class="card-action primary" href="https://ictc21.github.io/ic_board/" target="_blank">▶ 바로가기</a>
+        <a class="card-action" href="https://github.com/ictc21/ic_board/archive/refs/heads/main.zip">⬇ 다운로드</a>
+        <a class="card-action" href="https://www.youtube.com/watch?v=WKuO_WkWW8I" target="_blank" rel="noopener">🎬 사용설명</a>
+      </div>
+    </div>
+
+    <!-- 07 ICTC 웹툰 -->
+    <a href="https://ictc-webtoon.vercel.app/" target="_blank" id="webtoon" class="service-card" style="--card-color: #ec4899;">
+      <div class="card-num">07</div>
+      <div class="card-icon" style="background:rgba(236,72,153,0.1); border-color:rgba(236,72,153,0.2);">📖</div>
+      <div class="card-tag">WEBTOON</div>
+      <h2 class="card-title">ICTC 웹툰</h2>
+      <p class="card-desc">지휘통제절차를 이야기로 익히는 교육용 웹툰. 지령 수신부터 디브리핑까지 현장지휘 흐름을 따라가며 학습.</p>
+      <ul class="card-features">
+        <li>시즌 1 「지휘통제절차 편」</li>
+        <li>SOP 100–113 전 과정 스토리</li>
+        <li>지휘권 선언 · 이양 · 조직 구성</li>
+        <li>전 12화 구성</li>
       </ul>
       <span class="card-arrow">→</span>
     </a>
