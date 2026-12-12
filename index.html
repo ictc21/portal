@@ -530,6 +530,31 @@
     .mobile-drawer { display: block; }
   }
 
+  /* ── 상단 메뉴 드롭다운 (실기평가) ── */
+  .nav-dropdown { position: relative; }
+  .nav-submenu {
+    display: none;
+    position: absolute;
+    top: 100%; left: 50%;
+    transform: translateX(-50%);
+    padding-top: 12px;
+    min-width: 200px;
+    z-index: 150;
+  }
+  .nav-submenu a {
+    display: block;
+    padding: 9px 14px;
+    background: rgba(17,24,39,0.98);
+    border: 1px solid var(--border-hover);
+    border-top: none;
+  }
+  .nav-submenu a:first-child { border-top: 1px solid var(--border-hover); border-radius: 2px 2px 0 0; }
+  .nav-submenu a:last-child { border-radius: 0 0 2px 2px; }
+  .nav-submenu a:hover { background: var(--surface-2); }
+  .nav-dropdown:hover .nav-submenu,
+  .nav-dropdown:focus-within .nav-submenu { display: block; }
+  .mobile-drawer a.drawer-sub { padding-left: 3rem; font-size: 13px; color: var(--text-muted); }
+
   /* ── IMAGE PROMPT SECTION ── */
   .img-prompt-section {
     padding: 5rem 2.5rem;
@@ -772,7 +797,13 @@
     <li><a href="https://ictc21.github.io/sop100/index.html" target="_blank">지휘통제절차</a></li>
     <li><a href="https://ictc21.github.io/sop100/chat_vcpa.html" target="_blank">AI 지휘참모</a></li>
     <li><a href="https://ictc21.github.io/dbf/" target="_blank">VR 디브리핑</a></li>
-    <li><a href="https://ictc21.github.io/ev/" target="_blank">실기평가</a></li>
+    <li class="nav-dropdown">
+      <a href="https://ictc21.github.io/ev/ev_new.html" target="_blank">실기평가 ▾</a>
+      <div class="nav-submenu">
+        <a href="https://ictc21.github.io/ev/ev_new.html" target="_blank">실기평가 시스템</a>
+        <a href="https://ictc21.github.io/ev/" target="_blank">2026년 이전 실기평가시스템</a>
+      </div>
+    </li>
     <li><a href="https://ictc21.github.io/sop100/board.html" target="_blank">커뮤니티</a></li>
     <li><a href="https://ictc21.github.io/ic_board/" target="_blank">전술상황판</a></li>
     <li><a href="https://ictc-webtoon.vercel.app/" target="_blank">웹툰</a></li>
@@ -788,7 +819,8 @@
   <a href="https://ictc21.github.io/sop100/index.html" target="_blank">지휘통제절차 <span class="drawer-arrow">→</span></a>
   <a href="https://ictc21.github.io/sop100/chat_vcpa.html" target="_blank">AI 지휘참모 <span class="drawer-arrow">→</span></a>
   <a href="https://ictc21.github.io/dbf/" target="_blank">VR 디브리핑 <span class="drawer-arrow">→</span></a>
-  <a href="https://ictc21.github.io/ev/" target="_blank">실기평가 <span class="drawer-arrow">→</span></a>
+  <a href="https://ictc21.github.io/ev/ev_new.html" target="_blank">실기평가 <span class="drawer-arrow">→</span></a>
+  <a href="https://ictc21.github.io/ev/" target="_blank" class="drawer-sub">└ 2026년 이전 실기평가시스템 <span class="drawer-arrow">→</span></a>
   <a href="https://ictc21.github.io/sop100/board.html" target="_blank">커뮤니티 <span class="drawer-arrow">→</span></a>
   <a href="https://ictc21.github.io/ic_board/" target="_blank">전자 전술상황판 <span class="drawer-arrow">→</span></a>
   <a href="https://ictc-webtoon.vercel.app/" target="_blank">ICTC 웹툰 <span class="drawer-arrow">→</span></a>
@@ -897,11 +929,11 @@
     </a>
 
     <!-- 04 실기평가 -->
-    <a href="https://ictc21.github.io/ev/" target="_blank" id="eval" class="service-card" style="--card-color: #a855f7;">
+    <div id="eval" class="service-card" style="--card-color: #a855f7;">
       <div class="card-num">04</div>
       <div class="card-icon" style="background:rgba(168,85,247,0.1); border-color:rgba(168,85,247,0.2);">📝</div>
       <div class="card-tag" style="color:#a855f7;">EVALUATION</div>
-      <h2 class="card-title">실기평가<br>시스템</h2>
+      <h2 class="card-title"><a class="card-main-link" href="https://ictc21.github.io/ev/ev_new.html" target="_blank">실기평가<br>시스템</a></h2>
       <p class="card-desc">현장지휘관 실기 역량을 체계적으로 평가하고 피드백을 제공하는 평가 관리 시스템.</p>
       <ul class="card-features">
         <li>지휘역량 실기 평가 항목 관리</li>
@@ -909,8 +941,11 @@
         <li>역량 점수 분석 및 리포트</li>
         <li>등급별 인증 발급 관리</li>
       </ul>
-      <span class="card-arrow">→</span>
-    </a>
+      <div class="card-actions">
+        <a class="card-action primary" href="https://ictc21.github.io/ev/ev_new.html" target="_blank">▶ 바로가기</a>
+        <a class="card-action" href="https://ictc21.github.io/ev/" target="_blank">2026년 이전 실기평가시스템</a>
+      </div>
+    </div>
 
     <!-- 05 커뮤니티 -->
     <a href="https://ictc21.github.io/sop100/board.html" target="_blank" id="community" class="service-card" style="--card-color: #22c55e;">
